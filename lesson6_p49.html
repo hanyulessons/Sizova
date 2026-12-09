@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Урок китайского: 正在 / 在…呢</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fbf6ee;--card:#fff;--ink:#241a14;--mute:#7a6a5c;--red:#c4262e;--redl:#fde8e6;--gold:#f2b134;--goldl:#fff3d6;--teal:#14a38b;--teall:#dff6f0;--blue:#2f6fdb;--bluel:#e3edff;--orange:#e9811d;--orangel:#ffecd6;--green:#2e9e5b;--greenl:#dcf5e5;--line:#e6dccd;--sh:0 6px 22px rgba(60,30,10,.12)}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.45}
+body{min-height:100vh;display:flex;flex-direction:column}
+.hz,.big-zh,.hzbig,.sc,.tile .hz{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC","WenQuanYi Micro Hei",sans-serif}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;color:var(--red);letter-spacing:.03em}
+.sectionlabel{flex:1;text-align:center;color:var(--mute);font-size:.9rem}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.switch input{display:none}
+.sl{width:44px;height:24px;border-radius:12px;background:#cfc3b3;position:relative;transition:.2s}
+.sl::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+.sl{background:var(--teal)}
+.switch input:checked+.sl::after{left:23px}
+.swt{font-weight:600;font-size:.95rem}
+.pbar{height:5px;background:#eadfce}
+#pfill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .3s}
+
+/* pinyin */
+.zp{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;vertical-align:bottom}
+.zp .py{font-size:.34em;color:var(--red);font-weight:600;font-family:system-ui,sans-serif;margin-bottom:.15em;white-space:nowrap}
+body.nopy .py{display:none}
+.pyline{color:var(--red);font-weight:600;font-size:1.05rem;margin:4px 0}
+
+/* stage & nav */
+.stage{flex:1;padding:20px 16px 30px;display:flex;justify-content:center}
+.slide{width:100%;max-width:1000px}
+.nav{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;flex:1;max-width:640px}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:#d8ccbb;cursor:pointer;padding:0}
+.dot.on{background:var(--red);transform:scale(1.35)}
+.dot.s1{background:#e8b7b9}.dot.s2{background:#f0d49a}.dot.s3{background:#a9ddd2}
+.dot.on{background:var(--red)}
+.btn{border:0;background:var(--red);color:#fff;font-weight:700;font-size:1rem;padding:11px 22px;border-radius:14px;cursor:pointer;box-shadow:0 3px 0 #8f1a20;transition:transform .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #8f1a20}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.sm{padding:8px 14px;font-size:.92rem;border-radius:12px}
+.btn.big{font-size:1.25rem;padding:15px 36px;border-radius:18px}
+.btn.green{background:var(--green);box-shadow:0 3px 0 #1d6e3c}
+.btn.gold{background:var(--gold);color:#3a2800;box-shadow:0 3px 0 #b9831a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.pulse{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(196,38,46,.5),0 3px 0 #8f1a20}50%{box-shadow:0 0 0 9px rgba(196,38,46,0),0 3px 0 #8f1a20}}
+
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:.3em 0}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:.2em 0 .3em}
+.lead{font-size:1.1rem;color:#4b3b30;max-width:760px}
+.mute{color:var(--mute)}
+.center{text-align:center}
+
+/* hero */
+.hero{text-align:center;padding:10px 0}
+.big-zh{font-size:clamp(3rem,9vw,5.5rem);color:var(--red);font-weight:800;letter-spacing:.05em}
+.hero .lead{margin:0 auto 18px}
+.learn3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.lbox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sh)}
+.lbox .emo{font-size:2rem}
+.lbox span{color:var(--mute);font-size:.92rem}
+.wordchips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 22px;font-size:1.5rem}
+.wordchips .zp{background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 10px}
+
+/* cards */
+.cardwrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cnt{color:var(--mute);font-weight:600;display:flex;gap:10px;align-items:center}
+.tag{padding:3px 10px;border-radius:20px;font-size:.85rem;font-weight:700}
+.tag.ok{background:var(--greenl);color:var(--green)}
+.card{width:min(94vw,640px);min-height:400px;background:var(--card);border:3px solid var(--line);border-radius:28px;box-shadow:var(--sh);padding:22px;cursor:pointer;transition:transform .18s ease;display:flex;align-items:center;justify-content:center;position:relative;user-select:none}
+.card.turn{transform:rotateY(90deg)}
+.card.side0{background:linear-gradient(160deg,#fff,#fff1ec)}
+.card.side1{background:linear-gradient(160deg,#fff,#eefaf6)}
+.card.side2{cursor:default;background:#fffdf8}
+.face{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.face .word{font-size:clamp(5rem,20vw,9rem);font-weight:600;line-height:1.05}
+.face .word.w2{font-size:clamp(4rem,15vw,7rem)}
+.face .word.w3{font-size:clamp(3.4rem,12vw,5.6rem)}
+.face .tap{color:var(--mute);font-size:.9rem}
+.spk{border:0;background:var(--goldl);border-radius:50%;width:48px;height:48px;font-size:1.4rem;cursor:pointer}
+.back-zh{font-size:3.4rem;font-weight:600}
+.back-em{font-size:3rem}
+.back-ru{font-size:1.9rem;font-weight:700;color:var(--ink);max-width:90%}
+.back-ru.long{font-size:1.2rem;font-weight:600}
+.back-pos{color:var(--mute);font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:20px;padding:7px 16px;font-weight:700;cursor:pointer;color:var(--mute)}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.writepane{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.wtabs{display:flex;gap:8px}
+.wtabs button{font-size:1.6rem;width:52px;height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;position:relative}
+.wtabs button.on{border-color:var(--red);background:var(--redl)}
+.wtabs button.dn::after{content:"✓";position:absolute;right:-4px;top:-8px;background:var(--green);color:#fff;font-size:.8rem;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-family:system-ui}
+.wbox{width:280px;height:280px;border:2px solid #cdbfab;border-radius:10px;background:
+ linear-gradient(to right,transparent calc(50% - 1px),#eadcc8 calc(50% - 1px),#eadcc8 calc(50% + 1px),transparent calc(50% + 1px)),
+ linear-gradient(to bottom,transparent calc(50% - 1px),#eadcc8 calc(50% - 1px),#eadcc8 calc(50% + 1px),transparent calc(50% + 1px)),#fffefb}
+.wbox svg{touch-action:none;cursor:crosshair;display:block}
+.wctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.chk{display:flex;gap:6px;align-items:center;font-size:.92rem;color:var(--mute);cursor:pointer}
+.wstat{min-height:26px;font-weight:700;color:var(--teal)}
+.wstat.bad{color:var(--red)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:100%}
+.sthumb{display:flex;flex-direction:column;align-items:center;font-size:.75rem;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px}
+
+/* match */
+.mwrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+.mcol{display:flex;flex-direction:column;gap:9px}
+.mbtn{background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 12px;font-size:1.05rem;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;color:var(--ink);transition:.15s}
+.mbtn .zp{font-size:1.9rem}
+.mbtn .hzbig{font-size:1.9rem}
+.mbtn .pyt{font-size:1.2rem;color:var(--red);font-weight:700}
+.mbtn:hover{border-color:var(--gold)}
+.mbtn.sel{border-color:var(--blue);background:var(--bluel)}
+.mbtn.ok{border-color:var(--green);background:var(--greenl);opacity:.75;cursor:default}
+.mbtn.bad{border-color:var(--red);background:var(--redl);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mstat{display:flex;gap:18px;justify-content:center;font-weight:700;color:var(--mute)}
+.result{margin:14px auto;padding:16px;background:var(--goldl);border:2px solid var(--gold);border-radius:18px;text-align:center;max-width:520px;font-size:1.1rem}
+
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:14px auto}
+.mcard{aspect-ratio:1/.85;border-radius:16px;border:2px solid var(--line);background:linear-gradient(135deg,var(--red),#e8505a);color:#fff;font-size:2.6rem;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800;transition:transform .2s;text-align:center;padding:4px;user-select:none}
+.mcard .face-up{display:none}
+.mcard.up,.mcard.done{background:#fff;color:var(--ink);transform:rotateY(0)}
+.mcard.up .face-up,.mcard.done .face-up{display:flex}
+.mcard.up .face-down,.mcard.done .face-down{display:none}
+.mcard.done{border-color:var(--green);background:var(--greenl)}
+.mcard .face-up{align-items:center;justify-content:center;flex-direction:column;font-size:1rem}
+.mcard .face-up .zp{font-size:2.2rem}
+.mcard .face-up .ru{font-size:1.05rem;font-weight:700}
+
+/* quiz */
+.qprog{color:var(--mute);font-weight:700}
+.qbox{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;margin:10px 0;text-align:center;font-size:1.3rem;box-shadow:var(--sh)}
+.qbox .zh-big{font-size:2.4rem;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:600}
+.qbox .bigemo{font-size:5rem;line-height:1.1}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px;font-size:1.05rem;cursor:pointer;font-weight:600;color:var(--ink);min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center}
+.opt .zp{font-size:1.8rem}
+.opt.emo{font-size:2.6rem}
+.opt:hover{border-color:var(--gold)}
+.opt.ok{background:var(--greenl);border-color:var(--green)}
+.opt.bad{background:var(--redl);border-color:var(--red)}
+.opt:disabled{cursor:default}
+.fb{margin:12px 0;padding:12px 16px;border-radius:14px;font-weight:600}
+.fb.good{background:var(--greenl);color:#1d6e3c}
+.fb.no{background:var(--redl);color:#8f1a20}
+
+/* tiles */
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;min-height:64px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:1.8rem;cursor:pointer;box-shadow:0 3px 0 var(--line);font-weight:600}
+.tile:hover{border-color:var(--gold)}
+.tile.sel{border-color:var(--blue);background:var(--bluel)}
+.tile.ok{border-color:var(--green);background:var(--greenl)}
+.tile.bad{border-color:var(--red);background:var(--redl)}
+.answerline{min-height:84px;border:3px dashed #cdbfab;border-radius:16px;background:#fffdf8;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;margin:8px 0}
+.answerline.ok{border-color:var(--green);background:var(--greenl)}
+.answerline.bad{border-color:var(--red);background:var(--redl)}
+.scene{font-size:4.2rem;line-height:1.1}
+.ctlrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+
+/* grammar */
+.formula{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:stretch;margin:14px 0}
+.fpart{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 16px;border-radius:16px;min-width:120px;text-align:center;border:2px solid}
+.fpart .fz{font-size:2.1rem;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+.fpart .fr{font-size:.85rem;font-weight:700}
+.fp-s{background:var(--bluel);border-color:var(--blue);color:#1d4ba8}
+.fp-m{background:var(--redl);border-color:var(--red);color:#8f1a20}
+.fp-v{background:var(--greenl);border-color:var(--green);color:#1d6e3c}
+.fp-n{background:var(--orangel);border-color:var(--orange);color:#a05510}
+.plus{align-self:center;font-size:1.8rem;font-weight:800;color:var(--mute)}
+.gbox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin:12px 0;box-shadow:var(--sh)}
+.gbox ul{margin:6px 0;padding-left:22px}
+.gbox li{margin:6px 0}
+.rt-s{background:var(--bluel);border-radius:8px;padding:0 6px;font-weight:700}
+.rt-m{background:var(--redl);border-radius:8px;padding:0 6px;font-weight:700}
+.rt-v{background:var(--greenl);border-radius:8px;padding:0 6px;font-weight:700}
+.rt-n{background:var(--orangel);border-radius:8px;padding:0 6px;font-weight:700}
+.ex{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0}
+.exline{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.etile{display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:12px;border:2px solid;min-width:56px}
+.etile .zp{font-size:2rem}
+.etile .gl{font-size:.75rem;font-weight:700;margin-top:2px;max-width:110px;text-align:center}
+.etile.s{background:var(--bluel);border-color:var(--blue)}
+.etile.m{background:var(--redl);border-color:var(--red)}
+.etile.v{background:var(--greenl);border-color:var(--green)}
+.etile.n{background:var(--orangel);border-color:var(--orange)}
+.etile.o{background:#fff;border-color:var(--line)}
+.glhide .gl{display:none}
+.exru{font-size:1.15rem;font-weight:700}
+.pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.pick .lbl{width:100%;text-align:center;color:var(--mute);font-weight:700;font-size:.9rem}
+.pk{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 14px;font-size:1.25rem;cursor:pointer;font-weight:600;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.pk.on{border-color:var(--red);background:var(--redl)}
+.dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:14px 0}
+.drow{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px}
+.drow .zp{font-size:2rem}
+.drow .ru{font-weight:700}
+
+/* writing task */
+.wtask{display:flex;flex-direction:column;align-items:center;gap:8px}
+.sentline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;font-size:3.2rem;margin:6px 0;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:600}
+.sc{display:inline-block}
+.cell{width:160px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cellbox{width:150px;height:150px;border:3px dashed var(--red);border-radius:12px;background:#fffefb}
+.cellbox.done{border-style:solid;border-color:var(--green);background:var(--greenl)}
+.cellbox svg{touch-action:none;cursor:crosshair;display:block}
+.cell .small{font-size:.8rem;color:var(--mute);font-weight:600}
+.hzin{width:150px;font-size:1.3rem;text-align:center;padding:6px;border:2px solid var(--line);border-radius:10px;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.hzin.ok{border-color:var(--green);background:var(--greenl)}
+.blur{filter:blur(7px);cursor:pointer;user-select:none;transition:filter .3s}
+.blurwrap{font-size:1.25rem;font-weight:700;cursor:pointer;padding:8px 14px;border:2px dashed var(--line);border-radius:12px;text-align:center}
+.blurwrap small{display:block;font-weight:600;color:var(--mute);font-size:.8rem}
+.stepdots{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.stepdots span{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer;background:#fff}
+.stepdots span.on{border-color:var(--red);background:var(--redl)}
+.stepdots span.dn{border-color:var(--green);background:var(--greenl);color:var(--green)}
+
+/* final */
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.can{list-style:none;padding:0;margin:0}
+.can li{padding:8px 0 8px 36px;position:relative;font-weight:600}
+.can li::before{content:"✓";position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.scorerow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.confetti{position:fixed;top:-20px;font-size:1.6rem;pointer-events:none;animation:fall 3s linear forwards;z-index:50}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}
+
+@media(max-width:620px){
+ .top{padding:8px 10px;gap:8px}.sectionlabel{display:none}.brand{flex:1}
+ .dots{display:none}.nav{justify-content:space-between}
+ .mem{grid-template-columns:repeat(3,1fr)}
+ .mwrap{gap:8px}.mbtn{font-size:.95rem;padding:6px}
+ .sentline{font-size:2.3rem}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">汉语 · урок</div>
+  <div class="sectionlabel" id="seclabel"></div>
+  <label class="switch" title="Показать или скрыть пиньинь на всех страницах">
+    <input type="checkbox" id="pytoggle" checked>
+    <span class="sl"></span>
+    <span class="swt">Пиньинь</span>
+  </label>
+</header>
+<div class="pbar"><div id="pfill"></div></div>
+<main id="stage" class="stage"></main>
+<footer class="nav">
+  <button id="prev" class="btn ghost">← Назад</button>
+  <div id="dots" class="dots"></div>
+  <button id="next" class="btn">Далее →</button>
+</footer>
+<script>
+/**
+ * Hanzi Writer v3.7.3 | https://chanind.github.io/hanzi-writer
+ */
+
+var HanziWriter=function(){"use strict";var t,e,r;const i="undefined"==typeof window?global:window,s=i.performance&&(()=>i.performance.now())||(()=>Date.now()),o=(null===(t=i.requestAnimationFrame)||void 0===t?void 0:t.bind(i))||(t=>setTimeout(()=>t(s()),1e3/60)),n=(null===(e=i.cancelAnimationFrame)||void 0===e?void 0:e.bind(i))||clearTimeout;function a(t){return t[t.length-1]}const h=(t,e)=>t<0?e+t:t;function l(t,e){const r={...t};for(const i in e){const s=t[i],o=e[i];s!==o&&(s&&o&&"object"==typeof s&&"object"==typeof o&&!Array.isArray(o)?r[i]=l(s,o):r[i]=o)}return r}let c=0;function d(){return c++,c}function u(t){return t.reduce((t,e)=>e+t,0)/t.length}function _(t){const e=t.toUpperCase().trim();if(/^#([A-F0-9]{3}){1,2}$/.test(e)){let t=e.substring(1).split("");3===t.length&&(t=[t[0],t[0],t[1],t[1],t[2],t[2]]);const r=""+t.join("");return{r:parseInt(r.slice(0,2),16),g:parseInt(r.slice(2,4),16),b:parseInt(r.slice(4,6),16),a:1}}const r=e.match(/^RGBA?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*(\d*\.?\d+))?\)$/);if(r)return{r:parseInt(r[1],10),g:parseInt(r[2],10),b:parseInt(r[3],10),a:parseFloat(r[4]||1,10)};throw new Error("Invalid color: "+t)}function p(t,e){const r={};for(let i=0;i<e;i++)r[i]=t;return r}function g(t,e){const r={};for(let i=0;i<t;i++)r[i]=e(i);return r}const k=(null===(r=i.navigator)||void 0===r?void 0:r.userAgent)||"",m=k.indexOf("MSIE ")>0||k.indexOf("Trident/")>0||k.indexOf("Edge/")>0,f=()=>{};class v{constructor(t,e,r=f){this._mutationChains=[],this._onStateChange=r,this.state={options:{drawingFadeDuration:e.drawingFadeDuration,drawingWidth:e.drawingWidth,drawingColor:_(e.drawingColor),strokeColor:_(e.strokeColor),outlineColor:_(e.outlineColor),radicalColor:_(e.radicalColor||e.strokeColor),highlightColor:_(e.highlightColor)},character:{main:{opacity:e.showCharacter?1:0,strokes:{}},outline:{opacity:e.showOutline?1:0,strokes:{}},highlight:{opacity:1,strokes:{}}},userStrokes:null};for(let e=0;e<t.strokes.length;e++)this.state.character.main.strokes[e]={opacity:1,displayPortion:1},this.state.character.outline.strokes[e]={opacity:1,displayPortion:1},this.state.character.highlight.strokes[e]={opacity:0,displayPortion:1}}overwriteOnStateChange(t){this._onStateChange=t}updateState(t){const e=l(this.state,t);this._onStateChange(e,this.state),this.state=e}run(t,e={}){const r=t.map(t=>t.scope);return this.cancelMutations(r),new Promise(i=>{const s={_isActive:!0,_index:0,_resolve:i,_mutations:t,_loop:e.loop,_scopes:r};this._mutationChains.push(s),this._run(s)})}_run(t){if(!t._isActive)return;const e=t._mutations;if(t._index>=e.length){if(!t._loop)return t._isActive=!1,this._mutationChains=this._mutationChains.filter(e=>e!==t),void t._resolve({canceled:!1});t._index=0}t._mutations[t._index].run(this).then(()=>{t._isActive&&(t._index++,this._run(t))})}_getActiveMutations(){return this._mutationChains.map(t=>t._mutations[t._index])}pauseAll(){this._getActiveMutations().forEach(t=>t.pause())}resumeAll(){this._getActiveMutations().forEach(t=>t.resume())}cancelMutations(t){for(const e of this._mutationChains)for(const r of e._scopes)for(const i of t)(r.startsWith(i)||i.startsWith(r))&&this._cancelMutationChain(e)}cancelAll(){this.cancelMutations([""])}_cancelMutationChain(t){var e;t._isActive=!1;for(let e=t._index;e<t._mutations.length;e++)t._mutations[e].cancel(this);null===(e=t._resolve)||void 0===e||e.call(t,{canceled:!0}),this._mutationChains=this._mutationChains.filter(e=>e!==t)}}const y=(t,e)=>({x:t.x-e.x,y:t.y-e.y}),C=t=>Math.sqrt(Math.pow(t.x,2)+Math.pow(t.y,2)),S=(t,e)=>C(y(t,e)),w=(t,e=1)=>{const r=10*e;return{x:Math.round(r*t.x)/r,y:Math.round(r*t.y)/r}},P=t=>{let e=t[0];return t.slice(1).reduce((t,r)=>{const i=S(r,e);return e=r,t+i},0)},D=(t,e,r)=>{const i=y(e,t),s=r/C(i);return{x:e.x+s*i.x,y:e.y+s*i.y}},x=t=>{const e=((t,e=30)=>{const r=P(t)/(e-1),i=[t[0]],s=a(t),o=t.slice(1);for(let t=0;t<e-2;t++){let t=a(i),e=r,s=!1;for(;!s;){const r=S(t,o[0]);if(r<e)e-=r,t=o.shift();else{const n=D(t,o[0],e-r);i.push(n),s=!0}}}return i.push(s),i})(t),r={x:u(e.map(t=>t.x)),y:u(e.map(t=>t.y))},i=e.map(t=>y(t,r)),s=Math.sqrt(u([Math.pow(i[0].x,2)+Math.pow(i[0].y,2),Math.pow(a(i).x,2)+Math.pow(a(i).y,2)]));return((t,e=.05)=>{const r=t.slice(0,1);for(const i of t.slice(1)){const t=r[r.length-1],s=S(i,t);if(s>e){const o=Math.ceil(s/e),n=s/o;for(let e=0;e<o;e++)r.push(D(i,t,-1*n*(e+1)))}else r.push(i)}return r})(i.map(t=>({x:t.x/s,y:t.y/s})))};function M(t,e=!1){const r=w(t[0]),i=t.slice(1);let s=`M ${r.x} ${r.y}`;return i.forEach(t=>{const e=w(t);s+=` L ${e.x} ${e.y}`}),e&&(s+="Z"),s}const R=(t,e)=>{const r=(t=>{if(t.length<3)return t;const e=[t[0],t[1]];return t.slice(2).forEach(t=>{const r=e.length,i=y(t,e[r-1]),s=y(e[r-1],e[r-2]);i.y*s.x-i.x*s.y==0&&e.pop(),e.push(t)}),e})(t);if(r.length<2)return r;const i=r[1],s=r[0],o=D(i,s,e),n=r.slice(1);return n.unshift(o),n};class T{constructor(t,e,r,i=!1){this.path=t,this.points=e,this.strokeNum=r,this.isInRadical=i}getStartingPoint(){return this.points[0]}getEndingPoint(){return this.points[this.points.length-1]}getLength(){return P(this.points)}getVectors(){let t=this.points[0];return this.points.slice(1).map(e=>{const r=y(e,t);return t=e,r})}getDistance(t){const e=this.points.map(e=>S(e,t));return Math.min(...e)}getAverageDistance(t){return t.reduce((t,e)=>t+this.getDistance(e),0)/t.length}}class A{constructor(t,e){this.symbol=t,this.strokes=e}}function O({radStrokes:t,strokes:e,medians:r}){return e.map((e,i)=>{const s=r[i].map(t=>{const[e,r]=t;return{x:e,y:r}});return new T(e,s,i,(o=i,(null!==(n=null==t?void 0:t.indexOf(o))&&void 0!==n?n:-1)>=0));var o,n})}const[b,$]=[{x:0,y:-124},{x:1024,y:900}],z=$.x-b.x,L=$.y-b.y;class E{constructor(t){const{padding:e,width:r,height:i}=t;this.padding=e,this.width=r,this.height=i;const s=r-2*e,o=i-2*e,n=s/z,a=o/L;this.scale=Math.min(n,a);const h=e+(s-this.scale*z)/2,l=e+(o-this.scale*L)/2;this.xOffset=-1*b.x*this.scale+h,this.yOffset=-1*b.y*this.scale+l}convertExternalPoint(t){return{x:(t.x-this.xOffset)/this.scale,y:(this.height-this.yOffset-t.y)/this.scale}}}const W=(t,e)=>{const r=(t=>{const e=[];let r=t[0];return t.slice(1).forEach(t=>{e.push(y(t,r)),r=t}),e})(t),i=e.getVectors();return u(r.map(t=>{const e=i.map(e=>{return i=t,((r=e).x*i.x+r.y*i.y)/C(r)/C(i);var r,i});return Math.max(...e)}))>0},H=t=>{if(t.length<2)return t;const[e,...r]=t,i=[e];for(const t of r)s=t,o=i[i.length-1],(s.x!==o.x||s.y!==o.y)&&i.push(t);var s,o;return i},F=[Math.PI/16,Math.PI/32,0,-1*Math.PI/32,-1*Math.PI/16],I=(t,e,r)=>{const i=x(t),s=x(e);let o=1/0;return F.forEach(t=>{const e=((t,e)=>{const r=t.length>=e.length?t:e,i=t.length>=e.length?e:t,s=(t,e,s,o)=>{if(0===t&&0===e)return S(r[0],i[0]);if(t>0&&0===e)return Math.max(s[0],S(r[t],i[0]));const n=o[o.length-1];return 0===t&&e>0?Math.max(n,S(r[0],i[e])):Math.max(Math.min(s[e],s[e-1],n),S(r[t],i[e]))};let o=[];for(let t=0;t<r.length;t++){const e=[];for(let r=0;r<i.length;r++)e.push(s(t,r,o,e));o=e}return o[i.length-1]})(i,((t,e)=>t.map(t=>({x:Math.cos(e)*t.x-Math.sin(e)*t.y,y:Math.sin(e)*t.x+Math.cos(e)*t.y})))(s,t));e<o&&(o=e)}),o<=.4*r},B=(t,e,r)=>{const{leniency:i=1,isOutlineVisible:s=!1,checkBackwards:o=!0,averageDistanceThreshold:n=350}=r,a=e.getAverageDistance(t),h=a<=n*(s||e.strokeNum>0?.5:1)*i;if(!h)return{isMatch:!1,avgDist:a,meta:{isStrokeBackwards:!1}};const l=((t,e,r)=>{const i=S(e.getStartingPoint(),t[0]),s=S(e.getEndingPoint(),t[t.length-1]);return i<=250*r&&s<=250*r})(t,e,i),c=W(t,e),d=I(t,e.points,i),u=((t,e,r)=>r*(P(t)+25)/(e.getLength()+25)>=.35)(t,e,i),_=h&&l&&c&&d&&u;if(o&&!_){if(B([...t].reverse(),e,{...r,checkBackwards:!1}).isMatch)return{isMatch:_,avgDist:a,meta:{isStrokeBackwards:!0}}}return{isMatch:_,avgDist:a,meta:{isStrokeBackwards:!1}}};class q{constructor(t,e,r){this.id=t,this.points=[e],this.externalPoints=[r]}appendPoint(t,e){this.points.push(t),this.externalPoints.push(e)}}class N{constructor(t,e,r={}){this._tick=t=>{if(null!==this._startPauseTime)return;const e=Math.min(1,(t-this._startTime-this._pausedDuration)/this._duration);if(1===e)this._renderState.updateState(this._values),this._frameHandle=void 0,this.cancel(this._renderState);else{const t=V(e),r=j(this._startState,this._values,t);this._renderState.updateState(r),this._frameHandle=o(this._tick)}},this.scope=t,this._valuesOrCallable=e,this._duration=r.duration||0,this._force=r.force,this._pausedDuration=0,this._startPauseTime=null}run(t){return this._values||this._inflateValues(t),0===this._duration&&t.updateState(this._values),0===this._duration||U(t.state,this._values)?Promise.resolve():(this._renderState=t,this._startState=t.state,this._startTime=performance.now(),this._frameHandle=o(this._tick),new Promise(t=>{this._resolve=t}))}_inflateValues(t){let e=this._valuesOrCallable;"function"==typeof this._valuesOrCallable&&(e=this._valuesOrCallable(t.state)),this._values=function(t,e){const r=t.split("."),i={};let s=i;for(let t=0;t<r.length;t++){const i=t===r.length-1?e:{};s[r[t]]=i,s=i}return i}(this.scope,e)}pause(){null===this._startPauseTime&&(this._frameHandle&&n(this._frameHandle),this._startPauseTime=performance.now())}resume(){null!==this._startPauseTime&&(this._frameHandle=o(this._tick),this._pausedDuration+=performance.now()-this._startPauseTime,this._startPauseTime=null)}cancel(t){var e;null===(e=this._resolve)||void 0===e||e.call(this),this._resolve=void 0,n(this._frameHandle||-1),this._frameHandle=void 0,this._force&&(this._values||this._inflateValues(t),t.updateState(this._values))}}function j(t,e,r){const i={};for(const s in e){const o=e[s],n=null==t?void 0:t[s];i[s]="number"==typeof n&&"number"==typeof o&&o>=0?r*(o-n)+n:j(n,o,r)}return i}function U(t,e){for(const r in e){const i=e[r],s=null==t?void 0:t[r];if(i>=0){if(i!==s)return!1}else if(!U(s,i))return!1}return!0}N.Delay=class{constructor(t){this._duration=t,this._startTime=null,this._paused=!1,this.scope="delay."+t}run(){return this._startTime=s(),this._runningPromise=new Promise(t=>{this._resolve=t,this._timeout=setTimeout(()=>this.cancel(),this._duration)}),this._runningPromise}pause(){if(this._paused)return;const t=performance.now()-(this._startTime||0);this._duration=Math.max(0,this._duration-t),clearTimeout(this._timeout),this._paused=!0}resume(){this._paused&&(this._startTime=performance.now(),this._timeout=setTimeout(()=>this.cancel(),this._duration),this._paused=!1)}cancel(){clearTimeout(this._timeout),this._resolve&&this._resolve(),this._resolve=void 0}};const V=t=>-Math.cos(t*Math.PI)/2+.5,Q=(t,e,r)=>[new N(`character.${t}.strokes`,p({opacity:1,displayPortion:1},e.strokes.length),{duration:r,force:!0})],G=(t,e,r)=>[new N("character."+t,{opacity:1,strokes:p({opacity:1,displayPortion:1},e.strokes.length)},{duration:r,force:!0})],X=(t,e,r)=>[new N(`character.${t}.opacity`,0,{duration:r,force:!0}),...Q(t,e,0)],K=(t,e,r)=>[new N("options."+t,e,{duration:r})],Y=(t,e,r)=>{const i=t.strokeNum,s=(t.getLength()+600)/(3*r);return[new N("options.highlightColor",e),new N("character.highlight",{opacity:1,strokes:{[i]:{displayPortion:0,opacity:0}}}),new N("character.highlight.strokes."+i,{displayPortion:1,opacity:1},{duration:s}),new N(`character.highlight.strokes.${i}.opacity`,0,{duration:s,force:!0})]},J=(t,e,r)=>{const i=e.strokeNum,s=(e.getLength()+600)/(3*r);return[new N("character."+t,{opacity:1,strokes:{[i]:{displayPortion:0,opacity:1}}}),new N(`character.${t}.strokes.${i}.displayPortion`,1,{duration:s})]},Z=(t,e,r,i,s)=>{let o=X(t,e,r);return o=o.concat(Q(t,e,0)),o.push(new N("character."+t,{opacity:1,strokes:p({opacity:0},e.strokes.length)},{force:!0})),e.strokes.forEach((e,r)=>{r>0&&o.push(new N.Delay(s)),o=o.concat(J(t,e,i))}),o},tt=t=>(null==t?void 0:t.map(t=>new N("userStrokes."+t,null,{force:!0})))||[];class et{constructor(t,e,r){this._currentStrokeIndex=0,this._mistakesOnStroke=0,this._totalMistakes=0,this._character=t,this._renderState=e,this._isActive=!1,this._positioner=r}startQuiz(t){this._userStrokesIds&&this._renderState.run(tt(this._userStrokesIds)),this._userStrokesIds=[],this._isActive=!0,this._options=t;const e=h(t.quizStartStrokeNum,this._character.strokes.length);return this._currentStrokeIndex=Math.min(e,this._character.strokes.length-1),this._mistakesOnStroke=0,this._totalMistakes=0,this._renderState.run((r=this._character,i=t.strokeFadeDuration,s=this._currentStrokeIndex,[...X("main",r,i),new N("character.highlight",{opacity:1,strokes:p({opacity:0},r.strokes.length)},{force:!0}),new N("character.main",{opacity:1,strokes:g(r.strokes.length,t=>({opacity:t<s?1:0}))},{force:!0})]));var r,i,s}startUserStroke(t){var e;if(!this._isActive)return null;if(this._userStroke)return this.endUserStroke();const r=this._positioner.convertExternalPoint(t),i=d();return this._userStroke=new q(i,r,t),null===(e=this._userStrokesIds)||void 0===e||e.push(i),this._renderState.run(((t,e)=>[new N("quiz.activeUserStrokeId",t,{force:!0}),new N("userStrokes."+t,{points:[e],opacity:1},{force:!0})])(i,r))}continueUserStroke(t){if(!this._userStroke)return Promise.resolve();const e=this._positioner.convertExternalPoint(t);this._userStroke.appendPoint(e,t);const r=this._userStroke.points.slice(0);return this._renderState.run((i=this._userStroke.id,[new N(`userStrokes.${i}.points`,r,{force:!0})]));var i}setPositioner(t){this._positioner=t}endUserStroke(){var t,e,r;if(!this._userStroke)return;if(this._renderState.run((e=this._userStroke.id,r=null!==(t=this._options.drawingFadeDuration)&&void 0!==t?t:300,[new N(`userStrokes.${e}.opacity`,0,{duration:r})])),1===this._userStroke.points.length)return void(this._userStroke=void 0);const{acceptBackwardsStrokes:i,markStrokeCorrectAfterMisses:s}=this._options,o=this._getCurrentStroke(),{isMatch:n,meta:a}=function(t,e,r,i={}){const s=e.strokes,o=H(t.points);if(o.length<2)return{isMatch:!1,meta:{isStrokeBackwards:!1}};const{isMatch:n,meta:a,avgDist:h}=B(o,s[r],i);if(!n)return{isMatch:n,meta:a};const l=s.slice(r+1);let c=h;for(let t=0;t<l.length;t++){const{isMatch:e,avgDist:r}=B(o,l[t],{...i,checkBackwards:!1});e&&r<c&&(c=r)}if(c<h){const t=.6*(c+h)/(2*h),{isMatch:e,meta:n}=B(o,s[r],{...i,leniency:(i.leniency||1)*t});return{isMatch:e,meta:n}}return{isMatch:n,meta:a}}(this._userStroke,this._character,this._currentStrokeIndex,{isOutlineVisible:this._renderState.state.character.outline.opacity>0,leniency:this._options.leniency,averageDistanceThreshold:this._options.averageDistanceThreshold}),h=s&&this._mistakesOnStroke+1>=s;if(n||h||a.isStrokeBackwards&&i)this._handleSuccess(a);else{this._handleFailure(a);const{showHintAfterMisses:t,highlightColor:e,strokeHighlightSpeed:r}=this._options;!1!==t&&this._mistakesOnStroke>=t&&this._renderState.run(Y(o,_(e),r))}this._userStroke=void 0}cancel(){this._isActive=!1,this._userStrokesIds&&this._renderState.run(tt(this._userStrokesIds))}_getStrokeData({isCorrect:t,meta:e}){return{character:this._character.symbol,strokeNum:this._currentStrokeIndex,mistakesOnStroke:this._mistakesOnStroke,totalMistakes:this._totalMistakes,strokesRemaining:this._character.strokes.length-this._currentStrokeIndex-(t?1:0),drawnPath:(r=this._userStroke,{pathString:M(r.externalPoints),points:r.points.map(t=>w(t))}),isBackwards:e.isStrokeBackwards};var r}nextStroke(){if(!this._options)return;const{strokes:t,symbol:e}=this._character,{onComplete:r,highlightOnComplete:i,strokeFadeDuration:s,highlightCompleteColor:o,highlightColor:n,strokeHighlightDuration:a}=this._options;let h=(l="main",c=this._currentStrokeIndex,[new N(`character.${l}.strokes.${c}`,{displayPortion:1,opacity:1},{duration:s,force:!0})]);var l,c;this._mistakesOnStroke=0,this._currentStrokeIndex+=1;this._currentStrokeIndex===t.length&&(this._isActive=!1,null==r||r({character:e,totalMistakes:this._totalMistakes}),i&&(h=h.concat(((t,e,r)=>[new N("options.highlightColor",e),...X("highlight",t),...G("highlight",t,r/2),...X("highlight",t,r/2)])(this._character,_(o||n),2*(a||0))))),this._renderState.run(h)}_handleSuccess(t){if(!this._options)return;const{onCorrectStroke:e}=this._options;null==e||e({...this._getStrokeData({isCorrect:!0,meta:t})}),this.nextStroke()}_handleFailure(t){var e,r;this._mistakesOnStroke+=1,this._totalMistakes+=1,null===(e=(r=this._options).onMistake)||void 0===e||e.call(r,this._getStrokeData({isCorrect:!1,meta:t}))}_getCurrentStroke(){return this._character.strokes[this._currentStrokeIndex]}}function rt(t){return document.createElementNS("http://www.w3.org/2000/svg",t)}function it(t,e,r){t.setAttributeNS(null,e,r)}function st(t,e){Object.keys(e).forEach(r=>it(t,r,e[r]))}function ot(t){var e;null==t||null===(e=t.parentNode)||void 0===e||e.removeChild(t)}class nt{constructor(t){this.stroke=t,this._pathLength=t.getLength()+nt.STROKE_WIDTH/2}_getStrokeDashoffset(t){return.999*this._pathLength*(1-t)}_getColor({strokeColor:t,radicalColor:e}){return e&&this.stroke.isInRadical?e:t}}nt.STROKE_WIDTH=200;class at extends nt{constructor(t){super(t),this._oldProps=void 0}mount(t){this._animationPath=rt("path"),this._clip=rt("clipPath"),this._strokePath=rt("path");const e="mask-"+d();it(this._clip,"id",e),it(this._strokePath,"d",this.stroke.path),this._animationPath.style.opacity="0",it(this._animationPath,"clip-path",function(t){let e="";return window.location&&window.location.href&&(e=window.location.href.replace(/#[^#]*$/,"").replace(/"/gi,"%22")),`url("${e}#${t}")`}(e));const r=R(this.stroke.points,100);return it(this._animationPath,"d",M(r)),st(this._animationPath,{stroke:"#FFFFFF","stroke-width":200..toString(),fill:"none","stroke-linecap":"round","stroke-linejoin":"miter","stroke-dasharray":`${this._pathLength},${this._pathLength}`}),this._clip.appendChild(this._strokePath),t.defs.appendChild(this._clip),t.svg.appendChild(this._animationPath),this}render(t){var e,r;if(t===this._oldProps||!this._animationPath)return;t.displayPortion!==(null===(e=this._oldProps)||void 0===e?void 0:e.displayPortion)&&(this._animationPath.style.strokeDashoffset=this._getStrokeDashoffset(t.displayPortion).toString());const i=this._getColor(t);if(!this._oldProps||i!==this._getColor(this._oldProps)){const{r:t,g:e,b:r,a:s}=i;st(this._animationPath,{stroke:`rgba(${t},${e},${r},${s})`})}t.opacity!==(null===(r=this._oldProps)||void 0===r?void 0:r.opacity)&&(this._animationPath.style.opacity=t.opacity.toString()),this._oldProps=t}}class ht{constructor(t){this._oldProps=void 0,this._strokeRenderers=t.strokes.map(t=>new at(t))}mount(t){const e=t.createSubRenderTarget();this._group=e.svg,this._strokeRenderers.forEach(t=>{t.mount(e)})}render(t){var e,r;if(t===this._oldProps||!this._group)return;const{opacity:i,strokes:s,strokeColor:o,radicalColor:n=null}=t;var a;i!==(null===(e=this._oldProps)||void 0===e?void 0:e.opacity)&&(this._group.style.opacity=i.toString(),m||(0===i?this._group.style.display="none":0===(null===(a=this._oldProps)||void 0===a?void 0:a.opacity)&&this._group.style.removeProperty("display")));const h=!this._oldProps||o!==this._oldProps.strokeColor||n!==this._oldProps.radicalColor;if(h||s!==(null===(r=this._oldProps)||void 0===r?void 0:r.strokes))for(let t=0;t<this._strokeRenderers.length;t++){var l;!h&&null!==(l=this._oldProps)&&void 0!==l&&l.strokes&&s[t]===this._oldProps.strokes[t]||this._strokeRenderers[t].render({strokeColor:o,radicalColor:n,opacity:s[t].opacity,displayPortion:s[t].displayPortion})}this._oldProps=t}}class lt{constructor(){this._oldProps=void 0}mount(t){this._path=rt("path"),t.svg.appendChild(this._path)}render(t){var e,r,i,s;if(this._path&&t!==this._oldProps){if(t.strokeColor!==(null===(e=this._oldProps)||void 0===e?void 0:e.strokeColor)||t.strokeWidth!==(null===(r=this._oldProps)||void 0===r?void 0:r.strokeWidth)){const{r:e,g:r,b:i,a:s}=t.strokeColor;st(this._path,{fill:"none",stroke:`rgba(${e},${r},${i},${s})`,"stroke-width":t.strokeWidth.toString(),"stroke-linecap":"round","stroke-linejoin":"round"})}t.opacity!==(null===(i=this._oldProps)||void 0===i?void 0:i.opacity)&&it(this._path,"opacity",t.opacity.toString()),t.points!==(null===(s=this._oldProps)||void 0===s?void 0:s.points)&&it(this._path,"d",M(t.points)),this._oldProps=t}}destroy(){ot(this._path)}}class ct{constructor(t){this.node=t}addPointerStartListener(t){this.node.addEventListener("mousedown",e=>{t(this._eventify(e,this._getMousePoint))}),this.node.addEventListener("touchstart",e=>{t(this._eventify(e,this._getTouchPoint))})}addPointerMoveListener(t){this.node.addEventListener("mousemove",e=>{t(this._eventify(e,this._getMousePoint))}),this.node.addEventListener("touchmove",e=>{t(this._eventify(e,this._getTouchPoint))})}addPointerEndListener(t){document.addEventListener("mouseup",t),document.addEventListener("touchend",t)}getBoundingClientRect(){return this.node.getBoundingClientRect()}updateDimensions(t,e){this.node.setAttribute("width",""+t),this.node.setAttribute("height",""+e)}_eventify(t,e){return{getPoint:()=>e.call(this,t),preventDefault:()=>t.preventDefault()}}_getMousePoint(t){const{left:e,top:r}=this.getBoundingClientRect();return{x:t.clientX-e,y:t.clientY-r}}_getTouchPoint(t){const{left:e,top:r}=this.getBoundingClientRect();return{x:t.touches[0].clientX-e,y:t.touches[0].clientY-r}}}class dt extends ct{constructor(t,e){super(t),this.svg=t,this.defs=e,"createSVGPoint"in t&&(this._pt=t.createSVGPoint())}static init(t,e="100%",r="100%"){const i="string"==typeof t?document.getElementById(t):t;if(!i)throw new Error("HanziWriter target element not found: "+t);const s=i.nodeName.toUpperCase(),o=(()=>{if("SVG"===s||"G"===s)return i;{const t=rt("svg");return i.appendChild(t),t}})();st(o,{width:e,height:r});const n=rt("defs");return o.appendChild(n),new dt(o,n)}createSubRenderTarget(){const t=rt("g");return this.svg.appendChild(t),new dt(t,this.defs)}_getMousePoint(t){if(this._pt&&(this._pt.x=t.clientX,this._pt.y=t.clientY,"getScreenCTM"in this.node)){var e;const t=this._pt.matrixTransform(null===(e=this.node.getScreenCTM())||void 0===e?void 0:e.inverse());return{x:t.x,y:t.y}}return super._getMousePoint.call(this,t)}_getTouchPoint(t){if(this._pt&&(this._pt.x=t.touches[0].clientX,this._pt.y=t.touches[0].clientY,"getScreenCTM"in this.node)){var e;const t=this._pt.matrixTransform(null===(e=this.node.getScreenCTM())||void 0===e?void 0:e.inverse());return{x:t.x,y:t.y}}return super._getTouchPoint(t)}}var ut={HanziWriterRenderer:class{constructor(t,e){this._character=t,this._positioner=e,this._mainCharRenderer=new ht(t),this._outlineCharRenderer=new ht(t),this._highlightCharRenderer=new ht(t),this._userStrokeRenderers={}}mount(t){const e=t.createSubRenderTarget(),r=e.svg,{xOffset:i,yOffset:s,height:o,scale:n}=this._positioner;it(r,"transform",`translate(${i}, ${o-s}) scale(${n}, ${-1*n})`),this._outlineCharRenderer.mount(e),this._mainCharRenderer.mount(e),this._highlightCharRenderer.mount(e),this._positionedTarget=e}render(t){const{main:e,outline:r,highlight:i}=t.character,{outlineColor:s,radicalColor:o,highlightColor:n,strokeColor:a,drawingWidth:h,drawingColor:l}=t.options;this._outlineCharRenderer.render({opacity:r.opacity,strokes:r.strokes,strokeColor:s}),this._mainCharRenderer.render({opacity:e.opacity,strokes:e.strokes,strokeColor:a,radicalColor:o}),this._highlightCharRenderer.render({opacity:i.opacity,strokes:i.strokes,strokeColor:n});const c=t.userStrokes||{};for(const t in this._userStrokeRenderers){var d;if(!c[t])null===(d=this._userStrokeRenderers[t])||void 0===d||d.destroy(),delete this._userStrokeRenderers[t]}for(const t in c){const e=c[t];if(!e)continue;const r={strokeWidth:h,strokeColor:l,...e};(()=>{if(this._userStrokeRenderers[t])return this._userStrokeRenderers[t];const e=new lt;return e.mount(this._positionedTarget),this._userStrokeRenderers[t]=e,e})().render(r)}}destroy(){ot(this._positionedTarget.svg),this._positionedTarget.defs.innerHTML=""}},createRenderTarget:dt.init};const _t=(t,e)=>{t.beginPath();const r=e[0],i=e.slice(1);t.moveTo(r.x,r.y);for(const e of i)t.lineTo(e.x,e.y);t.stroke()};class pt extends nt{constructor(t,e=!0){super(t),e&&Path2D?this._path2D=new Path2D(this.stroke.path):this._pathCmd=(t=>{const e=t.split(/(^|\s+)(?=[A-Z])/).filter(t=>" "!==t),r=[t=>t.beginPath()];for(const t of e){const[e,...i]=t.split(/\s+/),s=i.map(t=>parseFloat(t));"M"===e?r.push(t=>t.moveTo(...s)):"L"===e?r.push(t=>t.lineTo(...s)):"C"===e?r.push(t=>t.bezierCurveTo(...s)):"Q"===e&&r.push(t=>t.quadraticCurveTo(...s))}return t=>r.forEach(e=>e(t))})(this.stroke.path),this._extendedMaskPoints=R(this.stroke.points,nt.STROKE_WIDTH/2)}render(t,e){if(e.opacity<.05)return;var r;(t.save(),this._path2D)?t.clip(this._path2D):(null===(r=this._pathCmd)||void 0===r||r.call(this,t),t.globalAlpha=0,t.stroke(),t.clip());const{r:i,g:s,b:o,a:n}=this._getColor(e),a=1===n?`rgb(${i},${s},${o})`:`rgb(${i},${s},${o},${n})`,h=this._getStrokeDashoffset(e.displayPortion);t.globalAlpha=e.opacity,t.strokeStyle=a,t.fillStyle=a,t.lineWidth=nt.STROKE_WIDTH,t.lineCap="round",t.lineJoin="round",t.setLineDash([this._pathLength,this._pathLength],h),t.lineDashOffset=h,_t(t,this._extendedMaskPoints),t.restore()}}class gt{constructor(t){this._strokeRenderers=t.strokes.map(t=>new pt(t))}render(t,e){if(e.opacity<.05)return;const{opacity:r,strokeColor:i,radicalColor:s,strokes:o}=e;for(let e=0;e<this._strokeRenderers.length;e++)this._strokeRenderers[e].render(t,{strokeColor:i,radicalColor:s,opacity:o[e].opacity*r,displayPortion:o[e].displayPortion||0})}}function kt(t,e){if(e.opacity<.05)return;const{opacity:r,strokeWidth:i,strokeColor:s,points:o}=e,{r:n,g:a,b:h,a:l}=s;t.save(),t.globalAlpha=r,t.lineWidth=i,t.strokeStyle=`rgba(${n},${a},${h},${l})`,t.lineCap="round",t.lineJoin="round",_t(t,o),t.restore()}class mt extends ct{constructor(t){super(t)}static init(t,e="100%",r="100%"){const i="string"==typeof t?document.getElementById(t):t;if(!i)throw new Error("HanziWriter target element not found: "+t);const s=i.nodeName.toUpperCase(),o=(()=>{if("CANVAS"===s)return i;const t=document.createElement("canvas");return i.appendChild(t),t})();return o.setAttribute("width",e),o.setAttribute("height",r),new mt(o)}getContext(){return this.node.getContext("2d")}}var ft={HanziWriterRenderer:class{constructor(t,e){this.destroy=f,this._character=t,this._positioner=e,this._mainCharRenderer=new gt(t),this._outlineCharRenderer=new gt(t),this._highlightCharRenderer=new gt(t)}mount(t){this._target=t}_animationFrame(t){const{width:e,height:r,scale:i,xOffset:s,yOffset:o}=this._positioner,n=this._target.getContext();n.clearRect(0,0,e,r),n.save(),n.translate(s,r-o),n.transform(1,0,0,-1,0,0),n.scale(i,i),t(n),n.restore(),n.draw&&n.draw()}render(t){const{outline:e,main:r,highlight:i}=t.character,{outlineColor:s,strokeColor:o,radicalColor:n,highlightColor:a,drawingColor:h,drawingWidth:l}=t.options;this._animationFrame(c=>{this._outlineCharRenderer.render(c,{opacity:e.opacity,strokes:e.strokes,strokeColor:s}),this._mainCharRenderer.render(c,{opacity:r.opacity,strokes:r.strokes,strokeColor:o,radicalColor:n}),this._highlightCharRenderer.render(c,{opacity:i.opacity,strokes:i.strokes,strokeColor:a});const d=t.userStrokes||{};for(const t in d){const e=d[t];if(e){kt(c,{strokeWidth:l,strokeColor:h,...e})}}})}},createRenderTarget:mt.init};const vt={charDataLoader:(t,e,r)=>{const i=new XMLHttpRequest;i.overrideMimeType&&i.overrideMimeType("application/json"),i.open("GET",(t=>`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${t}.json`)(t),!0),i.onerror=t=>{r(i,t)},i.onreadystatechange=()=>{4===i.readyState&&(200===i.status?e(JSON.parse(i.responseText)):0!==i.status&&r&&r(i))},i.send(null)},onLoadCharDataError:null,onLoadCharDataSuccess:null,showOutline:!0,showCharacter:!0,renderer:"svg",width:0,height:0,padding:20,strokeAnimationSpeed:1,strokeFadeDuration:400,strokeHighlightDuration:200,strokeHighlightSpeed:2,delayBetweenStrokes:1e3,delayBetweenLoops:2e3,strokeColor:"#555",radicalColor:null,highlightColor:"#AAF",outlineColor:"#DDD",drawingColor:"#333",leniency:1,showHintAfterMisses:3,highlightOnComplete:!0,highlightCompleteColor:null,markStrokeCorrectAfterMisses:!1,acceptBackwardsStrokes:!1,quizStartStrokeNum:0,averageDistanceThreshold:350,drawingFadeDuration:300,drawingWidth:4,strokeWidth:2,outlineWidth:2,rendererOverride:{}};class yt{constructor(t){this._loadCounter=0,this._isLoading=!1,this.loadingFailed=!1,this._options=t}_debouncedLoad(t,e){const r=t=>{var r;e===this._loadCounter&&(null===(r=this._resolve)||void 0===r||r.call(this,t))},i=t=>{var r;e===this._loadCounter&&(null===(r=this._reject)||void 0===r||r.call(this,t))},s=this._options.charDataLoader(t,r,i);s&&("then"in s?s.then(r).catch(i):r(s))}_setupLoadingPromise(){return new Promise((t,e)=>{this._resolve=t,this._reject=e}).then(t=>{var e,r;return this._isLoading=!1,null===(e=(r=this._options).onLoadCharDataSuccess)||void 0===e||e.call(r,t),t}).catch(t=>{if(this._isLoading=!1,this.loadingFailed=!0,this._options.onLoadCharDataError)return void this._options.onLoadCharDataError(t);if(t instanceof Error)throw t;const e=new Error("Failed to load char data for "+this._loadingChar);throw e.reason=t,e})}loadCharData(t){this._loadingChar=t;const e=this._setupLoadingPromise();return this.loadingFailed=!1,this._isLoading=!0,this._loadCounter++,this._debouncedLoad(t,this._loadCounter),e}}class Ct{constructor(t,e={}){const{HanziWriterRenderer:r,createRenderTarget:i}="canvas"===e.renderer?ft:ut,s=e.rendererOverride||{};this._renderer={HanziWriterRenderer:s.HanziWriterRenderer||r,createRenderTarget:s.createRenderTarget||i},this.target=this._renderer.createRenderTarget(t,e.width,e.height),this._options=this._assignOptions(e),this._loadingManager=new yt(this._options),this._setupListeners()}static create(t,e,r){const i=new Ct(t,r);return i.setCharacter(e),i}static loadCharacterData(t,e={}){const r=(()=>{const{_loadingManager:r,_loadingOptions:i}=Ct;return(null==r?void 0:r._loadingChar)===t&&i===e?r:new yt({...vt,...e})})();return Ct._loadingManager=r,Ct._loadingOptions=e,r.loadCharData(t)}static getScalingTransform(t,e,r=0){const i=new E({width:t,height:e,padding:r});return{x:i.xOffset,y:i.yOffset,scale:i.scale,transform:(s=`\n        translate(${i.xOffset}, ${i.height-i.yOffset})\n        scale(${i.scale}, ${-1*i.scale})\n      `,s.replace(/^\s+/,"").replace(/\s+$/,"")).replace(/\s+/g," ")};var s}showCharacter(t={}){return this._options.showCharacter=!0,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(G("main",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}hideCharacter(t={}){return this._options.showCharacter=!1,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(X("main",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}animateCharacter(t={}){return this.cancelQuiz(),this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(Z("main",this._character,this._options.strokeFadeDuration,this._options.strokeAnimationSpeed,this._options.delayBetweenStrokes)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}animateStroke(t,e={}){return this.cancelQuiz(),this._withData(()=>{var r;return null===(r=this._renderState)||void 0===r?void 0:r.run(((t,e,r,i)=>{const s=e.strokes[r];return[new N("character."+t,r=>{const i=r.character[t],s={opacity:1,strokes:{}};for(let t=0;t<e.strokes.length;t++)s.strokes[t]={opacity:i.opacity*i.strokes[t].opacity};return s}),...J(t,s,i)]})("main",this._character,h(t,this._character.strokes.length),this._options.strokeAnimationSpeed)).then(t=>{var r;return null===(r=e.onComplete)||void 0===r||r.call(e,t),t})})}highlightStroke(t,e={}){return this._withData(()=>{var r,i;if(this._character&&this._renderState)return this._renderState.run(Y((r=this._character.strokes,i=t,r[h(i,r.length)]),_(this._options.highlightColor),this._options.strokeHighlightSpeed)).then(t=>{var r;return null===(r=e.onComplete)||void 0===r||r.call(e,t),t})})}async loopCharacterAnimation(){return this.cancelQuiz(),this._withData(()=>this._renderState.run(((t,e,r,i,s,o)=>{const n=Z(t,e,r,i,s);return n.push(new N.Delay(o)),n})("main",this._character,this._options.strokeFadeDuration,this._options.strokeAnimationSpeed,this._options.delayBetweenStrokes,this._options.delayBetweenLoops),{loop:!0}))}pauseAnimation(){return this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.pauseAll()})}resumeAnimation(){return this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.resumeAll()})}showOutline(t={}){return this._options.showOutline=!0,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(G("outline",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}hideOutline(t={}){return this._options.showOutline=!1,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(X("outline",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}updateDimensions({width:t,height:e,padding:r}){if(void 0!==t&&(this._options.width=t),void 0!==e&&(this._options.height=e),void 0!==r&&(this._options.padding=r),this.target.updateDimensions(this._options.width,this._options.height),this._character&&this._renderState&&this._hanziWriterRenderer&&this._positioner){this._hanziWriterRenderer.destroy();const t=this._initAndMountHanziWriterRenderer(this._character);this._renderState.overwriteOnStateChange(e=>t.render(e)),t.render(this._renderState.state),this._quiz&&this._quiz.setPositioner(this._positioner)}}updateColor(t,e,r={}){var i;let s=[];const o=_((()=>"radicalColor"!==t||e?e:this._options.strokeColor)());this._options[t]=e;const n=null!==(i=r.duration)&&void 0!==i?i:this._options.strokeFadeDuration;return s=s.concat(K(t,o,n)),"radicalColor"!==t||e||(s=s.concat(K(t,null,0))),this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.run(s).then(t=>{var e;return null===(e=r.onComplete)||void 0===e||e.call(r,t),t})})}quiz(t={}){return this._withData(async()=>{this._character&&this._renderState&&this._positioner&&(this.cancelQuiz(),this._quiz=new et(this._character,this._renderState,this._positioner),this._options={...this._options,...t},this._quiz.startQuiz(this._options))})}skipQuizStroke(){this._quiz&&this._quiz.nextStroke()}cancelQuiz(){this._quiz&&(this._quiz.cancel(),this._quiz=void 0)}setCharacter(t){return this.cancelQuiz(),this._char=t,this._hanziWriterRenderer&&this._hanziWriterRenderer.destroy(),this._renderState&&this._renderState.cancelAll(),this._hanziWriterRenderer=null,this._withDataPromise=this._loadingManager.loadCharData(t).then(e=>{if(!e||this._loadingManager.loadingFailed)return;this._character=function(t,e){const r=O(e);return new A(t,r)}(t,e),this._renderState=new v(this._character,this._options,t=>r.render(t));const r=this._initAndMountHanziWriterRenderer(this._character);r.render(this._renderState.state)}),this._withDataPromise}_initAndMountHanziWriterRenderer(t){const{width:e,height:r,padding:i}=this._options;this._positioner=new E({width:e,height:r,padding:i});const s=new this._renderer.HanziWriterRenderer(t,this._positioner);return s.mount(this.target),this._hanziWriterRenderer=s,s}async getCharacterData(){if(!this._char)throw new Error("setCharacter() must be called before calling getCharacterData()");return await this._withData(()=>this._character)}_assignOptions(t){const e={...vt,...t};return t.strokeAnimationDuration&&!t.strokeAnimationSpeed&&(e.strokeAnimationSpeed=500/t.strokeAnimationDuration),t.strokeHighlightDuration&&!t.strokeHighlightSpeed&&(e.strokeHighlightSpeed=500/e.strokeHighlightDuration),t.highlightCompleteColor||(e.highlightCompleteColor=e.highlightColor),this._fillWidthAndHeight(e)}_fillWidthAndHeight(t){const e={...t};if(e.width&&!e.height)e.height=e.width;else if(e.height&&!e.width)e.width=e.height;else if(!e.width&&!e.height){const{width:t,height:r}=this.target.getBoundingClientRect(),i=Math.min(t,r);e.width=i,e.height=i}return e}_withData(t){if(this._loadingManager.loadingFailed)throw Error("Failed to load character data. Call setCharacter and try again.");return this._withDataPromise?this._withDataPromise.then(()=>{if(!this._loadingManager.loadingFailed)return t()}):Promise.resolve().then(t)}_setupListeners(){this.target.addPointerStartListener(t=>{this._quiz&&(t.preventDefault(),this._quiz.startUserStroke(t.getPoint()))}),this.target.addPointerMoveListener(t=>{this._quiz&&(t.preventDefault(),this._quiz.continueUserStroke(t.getPoint()))}),this.target.addPointerEndListener(()=>{var t;null===(t=this._quiz)||void 0===t||t.endUserStroke()})}}return Ct._loadingManager=null,Ct._loadingOptions=null,Ct}();
+//# sourceMappingURL=hanzi-writer.min.js.map
+
+</script>
+<script>
+const DATA = {"姐":{"strokes":["M 295 461 Q 320 558 344 656 Q 354 704 372 728 Q 385 750 377 763 Q 364 781 317 808 Q 296 821 280 812 Q 267 805 277 789 Q 311 738 251 452 L 240 406 Q 231 346 199 291 Q 189 269 211 251 Q 263 226 305 192 L 340 164 Q 365 145 397 115 Q 413 102 423 100 Q 432 101 437 112 Q 443 124 436 154 Q 427 187 372 213 L 331 233 Q 301 246 263 263 Q 242 272 243 292 Q 264 355 283 419 L 295 461 Z","M 305 192 Q 299 186 294 178 Q 269 145 152 63 Q 139 54 151 52 Q 227 45 337 161 Q 338 162 340 164 L 372 213 Q 402 268 432 369 Q 447 444 464 472 Q 474 490 458 499 Q 413 535 389 527 Q 376 523 381 509 Q 387 496 390 481 L 390 452 Q 378 317 331 233 L 305 192 Z","M 390 481 Q 344 472 295 461 L 251 452 Q 187 442 119 429 Q 97 425 63 429 Q 50 429 47 420 Q 44 407 52 398 Q 73 379 103 357 Q 113 353 126 360 Q 192 399 240 406 L 283 419 Q 326 434 373 447 Q 380 450 390 452 C 419 459 419 487 390 481 Z","M 581 627 Q 562 643 543 651 Q 530 655 520 650 Q 511 646 515 634 Q 542 577 542 533 Q 543 487 541 90 C 541 60 589 65 589 95 Q 590 183 591 264 L 591 298 Q 592 362 593 421 L 593 455 Q 594 498 595 537 Q 596 589 599 592 C 602 611 602 611 581 627 Z","M 813 124 Q 812 371 822 534 Q 825 576 844 602 Q 857 618 842 637 Q 832 649 777 678 Q 759 690 697 659 Q 594 631 581 627 C 552 619 570 583 599 592 Q 606 593 618 598 Q 744 637 754 628 Q 766 606 756 115 C 755 85 813 94 813 124 Z","M 593 421 Q 656 434 703 441 Q 728 447 718 460 Q 705 475 678 477 Q 633 480 593 455 C 567 439 564 415 593 421 Z","M 591 264 Q 658 276 710 282 Q 735 286 725 300 Q 713 315 687 319 Q 648 323 591 298 C 563 286 561 259 591 264 Z","M 541 90 Q 480 86 413 78 Q 392 77 407 59 Q 420 44 439 39 Q 460 33 476 37 Q 683 88 942 68 Q 943 69 945 68 Q 964 68 970 76 Q 976 88 960 102 Q 900 150 845 130 Q 830 129 813 124 L 756 115 Q 714 111 665 104 Q 628 100 589 95 L 541 90 Z"],"medians":[[[286,799],[312,780],[332,746],[267,431],[220,277],[241,255],[390,165],[406,148],[422,114]],[[391,515],[410,502],[426,478],[401,350],[376,274],[350,219],[315,167],[272,126],[220,88],[157,57]],[[61,415],[114,393],[190,418],[360,459],[385,474]],[[525,640],[558,608],[570,549],[566,117],[546,104]],[[585,622],[609,615],[626,618],[689,640],[758,655],[774,649],[799,618],[789,473],[785,148],[761,130]],[[601,427],[621,448],[683,458],[707,453]],[[599,270],[610,286],[635,293],[680,299],[715,293]],[[410,68],[460,59],[675,88],[879,104],[959,83]]]},"还":{"strokes":["M 635 632 Q 701 645 830 661 Q 842 660 852 674 Q 853 687 828 699 Q 789 723 707 698 Q 577 670 421 649 Q 388 645 413 625 Q 450 595 481 602 Q 532 612 591 624 L 635 632 Z","M 612 498 Q 631 528 653 564 Q 660 577 667 583 Q 674 589 672 598 Q 669 619 635 632 C 608 644 588 653 591 624 Q 598 594 573 536 L 555 497 Q 495 400 410 314 Q 386 292 357 263 Q 350 259 359 256 Q 419 266 521 373 Q 560 422 571 436 L 612 498 Z","M 571 436 Q 577 321 556 223 Q 544 172 578 133 Q 579 130 582 128 Q 598 112 610 138 Q 625 178 624 223 Q 620 409 624 451 Q 631 478 622 488 Q 616 494 612 498 L 573 536 Q 569 540 562 543 Q 552 544 549 538 Q 543 523 555 497 L 571 436 Z","M 690 414 Q 745 369 813 303 Q 829 284 845 281 Q 854 280 861 291 Q 871 304 857 347 Q 842 402 690 445 Q 680 449 679 437 Q 679 424 690 414 Z","M 253 732 Q 280 710 309 682 Q 324 669 340 670 Q 352 670 357 685 Q 361 700 351 731 Q 345 750 313 765 Q 238 790 224 783 Q 218 779 221 765 Q 225 755 253 732 Z","M 301 177 Q 316 189 324 207 Q 342 252 300 316 Q 258 358 325 445 Q 331 454 338 461 Q 360 480 340 495 Q 319 510 284 523 Q 265 535 228 506 Q 150 455 111 457 Q 104 458 102 453 Q 101 447 109 443 Q 149 425 236 463 Q 246 467 255 456 Q 274 437 256 412 Q 214 370 261 299 Q 288 245 283 215 Q 279 193 271 179 C 259 152 280 156 301 177 Z","M 271 179 Q 231 180 188 165 Q 152 150 98 145 Q 92 145 88 136 Q 85 129 94 119 Q 112 101 136 90 Q 148 84 166 99 Q 235 150 305 137 Q 371 124 504 65 Q 723 -35 812 -12 Q 813 -11 816 -11 Q 879 11 931 50 Q 955 65 931 65 Q 702 56 543 103 Q 468 124 377 158 Q 340 174 301 177 L 271 179 Z"],"medians":[[[415,638],[472,628],[772,683],[840,676]],[[599,620],[628,593],[608,544],[556,455],[471,349],[410,293],[363,261]],[[559,530],[596,464],[597,321],[588,198],[594,138]],[[690,433],[752,397],[814,351],[845,298]],[[229,776],[305,732],[339,688]],[[109,450],[147,449],[251,491],[267,491],[291,476],[294,453],[288,429],[260,368],[265,333],[295,280],[306,240],[295,193],[279,182]],[[101,132],[145,122],[240,157],[321,155],[587,60],[677,37],[757,25],[810,26],[892,45],[922,58]]]},"有":{"strokes":["M 472 626 Q 601 647 868 646 Q 890 646 896 656 Q 902 669 883 684 Q 817 730 754 712 Q 714 705 486 666 L 435 659 Q 306 644 162 625 Q 138 622 156 603 Q 190 572 233 581 Q 321 606 421 619 L 472 626 Z","M 411 492 Q 442 549 472 626 L 486 666 Q 513 750 539 800 Q 546 810 540 821 Q 533 831 500 849 Q 476 861 466 857 Q 453 853 455 837 Q 465 753 437 664 Q 436 663 435 659 L 421 619 Q 354 462 198 305 Q 149 259 79 199 Q 72 190 78 188 Q 87 185 98 191 Q 291 290 388 451 L 411 492 Z","M 426 226 Q 430 283 435 324 L 438 351 Q 442 421 448 444 Q 449 451 449 456 C 451 474 451 474 427 485 Q 418 491 411 492 C 383 504 381 480 388 451 Q 418 337 366 150 Q 356 120 344 99 Q 323 63 353 17 L 355 15 Q 362 0 372 6 Q 408 27 424 197 L 426 226 Z","M 449 456 Q 525 472 604 489 Q 625 495 630 484 Q 651 429 649 119 Q 643 50 639 43 Q 635 37 615 41 Q 587 48 559 55 Q 540 61 540 51 Q 598 2 631 -35 Q 644 -54 660 -58 Q 670 -62 678 -52 Q 717 -1 716 52 Q 680 424 707 473 Q 719 492 707 503 Q 685 522 648 536 Q 629 543 614 536 Q 542 497 427 485 C 397 481 420 450 449 456 Z","M 435 324 Q 441 323 452 324 Q 531 337 590 346 Q 615 350 605 364 Q 593 379 567 383 Q 536 386 438 351 C 410 341 405 326 435 324 Z","M 424 197 Q 428 197 435 197 Q 526 209 593 215 Q 618 218 609 232 Q 599 248 572 253 Q 539 259 426 226 C 397 218 394 197 424 197 Z"],"medians":[[[159,614],[213,605],[502,652],[789,682],[883,663]],[[470,842],[497,805],[484,745],[443,612],[386,497],[329,411],[251,324],[169,252],[83,193]],[[412,482],[418,471],[420,419],[414,294],[397,163],[370,73],[367,16]],[[436,484],[456,474],[484,478],[626,515],[656,500],[670,483],[671,314],[681,115],[677,34],[659,2],[628,10],[550,48]],[[439,330],[454,342],[548,361],[595,357]],[[430,204],[442,213],[482,223],[552,233],[598,226]]]},"很":{"strokes":["M 290 802 Q 302 766 218 660 Q 178 611 126 560 Q 116 551 113 546 Q 109 536 121 537 Q 170 537 316 695 Q 334 722 361 742 Q 371 751 368 764 Q 367 777 343 801 Q 321 820 303 823 Q 285 824 290 802 Z","M 261 379 Q 289 412 319 450 Q 347 490 372 509 Q 382 519 379 533 Q 376 546 350 573 Q 325 594 305 596 Q 286 596 292 573 Q 301 546 283 508 Q 205 372 58 226 Q 46 217 44 211 Q 40 201 54 201 Q 93 205 193 308 Q 212 327 233 348 L 261 379 Z","M 233 348 Q 251 330 246 245 Q 245 169 224 91 Q 220 72 228 40 Q 238 6 250 -4 Q 266 -20 278 6 Q 293 46 292 91 Q 296 260 304 299 Q 311 326 302 336 Q 278 361 261 379 C 240 401 217 373 233 348 Z","M 652 482 Q 653 475 656 468 Q 663 452 676 453 Q 691 456 698 472 Q 716 499 738 625 Q 753 680 789 713 Q 808 731 791 747 Q 772 763 718 789 Q 702 798 645 779 Q 624 779 491 735 C 463 726 488 695 517 704 Q 665 753 685 745 Q 698 738 693 695 Q 671 551 658 511 L 652 482 Z","M 508 582 Q 512 581 521 582 Q 579 595 621 604 Q 643 610 634 621 Q 622 634 598 636 Q 561 636 507 606 C 481 592 478 585 508 582 Z","M 537 462 Q 576 472 652 482 C 682 486 682 494 658 511 Q 654 514 649 517 Q 636 524 609 515 Q 554 499 509 488 C 480 481 508 455 537 462 Z","M 491 735 Q 475 748 459 756 Q 440 763 430 757 Q 420 750 429 733 Q 496 592 443 156 Q 433 116 398 73 Q 385 57 393 32 Q 403 4 417 -9 Q 430 -18 444 0 Q 462 28 621 140 Q 642 152 647 161 Q 653 171 642 173 Q 629 173 515 124 Q 496 115 496 134 Q 506 302 508 442 L 509 488 Q 508 537 508 582 L 507 606 Q 507 673 517 704 C 519 715 516 718 491 735 Z","M 670 325 Q 721 355 752 376 Q 836 434 854 440 Q 878 450 866 470 Q 853 489 825 506 Q 800 522 785 519 Q 772 518 775 503 Q 779 470 715 403 Q 687 375 655 340 C 635 318 644 310 670 325 Z","M 655 340 Q 604 389 545 453 Q 541 459 537 462 C 501 502 456 480 508 442 Q 533 426 553 398 Q 760 128 798 117 Q 840 110 958 131 Q 976 134 981 142 Q 985 149 974 153 Q 797 214 704 295 Q 686 310 670 325 L 655 340 Z"],"medians":[[[301,810],[319,785],[326,763],[287,704],[188,596],[121,545]],[[304,581],[320,565],[334,530],[291,462],[170,313],[111,253],[53,210]],[[261,370],[261,345],[276,312],[257,75],[262,6]],[[503,737],[526,725],[601,750],[695,768],[714,759],[736,732],[675,472]],[[515,588],[524,598],[569,613],[593,618],[624,615]],[[516,487],[550,481],[648,506]],[[439,746],[454,734],[478,698],[487,559],[487,407],[477,225],[465,124],[468,87],[488,87],[524,100],[641,166]],[[785,508],[810,469],[805,458],[749,402],[673,341],[664,342]],[[511,480],[524,450],[672,287],[727,233],[798,176],[822,163],[856,156],[972,144]]]},"多":{"strokes":["M 371 636 Q 419 669 477 726 L 493 742 Q 512 761 532 779 Q 545 788 535 806 Q 502 848 476 850 Q 466 851 464 836 Q 449 728 308 638 Q 274 617 256 603 Q 244 590 260 592 Q 278 592 352 625 L 371 636 Z","M 477 726 Q 476 726 477 725 Q 502 698 593 715 Q 612 716 618 708 Q 621 701 605 681 Q 553 605 464 527 Q 389 463 247 377 Q 231 367 246 364 Q 336 364 535 524 Q 538 528 543 531 Q 604 583 666 650 Q 690 677 729 701 Q 747 710 742 721 Q 741 731 681 764 Q 666 776 611 755 Q 512 743 493 742 C 463 739 458 739 477 726 Z","M 352 625 Q 355 618 373 599 Q 391 580 411 555 Q 420 545 432 543 Q 441 543 445 553 Q 449 563 446 587 Q 443 603 421 616 Q 400 625 371 636 C 343 647 339 648 352 625 Z","M 400 284 Q 499 359 524 381 L 552 409 Q 588 446 606 461 Q 616 471 614 481 Q 613 493 589 502 Q 564 512 551 511 Q 544 510 541 498 Q 511 405 285 251 Q 264 238 290 240 Q 324 243 375 270 L 400 284 Z","M 524 381 Q 564 360 646 388 Q 671 392 681 385 Q 688 378 658 323 Q 529 64 193 -47 Q 181 -50 182 -56 Q 182 -62 191 -62 Q 219 -66 283 -52 Q 344 -39 410 -4 Q 489 36 569 111 Q 648 184 734 311 Q 756 341 788 358 Q 807 365 808 376 Q 809 391 779 414 Q 742 445 725 447 Q 712 447 698 439 Q 641 424 552 409 C 522 404 495 389 524 381 Z","M 375 270 Q 375 267 460 175 Q 470 162 485 162 Q 495 161 501 173 Q 507 186 501 214 Q 495 247 400 284 C 372 295 358 294 375 270 Z"],"medians":[[[476,838],[494,796],[452,737],[366,655],[336,634],[262,599]],[[484,726],[630,734],[666,717],[645,678],[606,630],[494,520],[354,421],[250,370]],[[358,625],[407,597],[421,583],[432,557]],[[596,478],[567,472],[505,397],[398,306],[331,264],[295,249]],[[531,383],[672,411],[722,402],[734,384],[682,294],[619,204],[510,93],[428,34],[338,-13],[270,-39],[190,-54]],[[382,273],[402,266],[460,220],[486,178]]]},"贺":{"strokes":["M 355 701 Q 383 708 412 712 Q 431 715 436 709 Q 443 699 437 672 Q 427 599 408 567 Q 389 537 361 544 Q 340 550 323 556 Q 299 565 315 541 Q 349 501 365 471 Q 378 453 394 465 Q 448 493 488 633 Q 497 682 517 702 Q 530 714 524 724 Q 517 734 468 758 Q 449 767 431 755 Q 415 746 366 732 L 312 719 Q 230 700 162 695 Q 146 694 143 686 Q 142 679 164 668 Q 186 655 204 661 Q 255 677 301 688 L 355 701 Z","M 301 688 Q 256 580 134 460 Q 128 453 134 450 Q 141 449 151 454 Q 206 484 250 528 Q 314 588 355 701 L 366 732 Q 375 768 392 804 Q 399 814 392 822 Q 386 831 357 844 Q 336 853 328 850 Q 316 846 319 832 Q 325 793 312 719 L 301 688 Z","M 590 740 Q 580 744 557 749 Q 544 753 541 748 Q 534 742 542 726 Q 567 674 579 587 Q 582 562 596 544 Q 612 522 619 537 Q 623 547 623 563 L 621 596 Q 611 687 610 711 C 609 733 609 733 590 740 Z","M 802 622 Q 824 694 855 712 Q 871 731 857 748 Q 841 761 789 785 Q 771 792 750 784 Q 710 768 672 758 Q 632 748 590 740 C 561 734 581 704 610 711 Q 617 712 628 716 Q 686 726 741 738 Q 754 741 761 735 Q 773 723 748 622 C 741 593 793 593 802 622 Z","M 623 563 Q 632 562 643 564 Q 698 576 820 586 Q 830 587 832 596 Q 832 603 802 622 C 788 631 777 629 748 622 Q 678 606 621 596 C 591 591 593 564 623 563 Z","M 370 442 Q 352 455 332 460 Q 323 461 317 454 Q 314 448 322 438 Q 352 329 324 225 Q 312 213 321 177 Q 330 144 341 132 Q 351 119 361 132 Q 385 159 386 259 Q 386 412 405 413 C 409 417 395 426 370 442 Z","M 625 208 Q 618 186 632 165 Q 645 137 654 138 Q 667 139 683 171 Q 696 196 695 216 Q 676 378 704 425 Q 714 441 707 451 Q 679 476 629 497 Q 613 503 589 494 Q 478 446 370 442 C 340 440 376 406 405 413 Q 457 425 500 432 Q 593 454 614 441 Q 621 425 627 377 Q 633 236 625 208 Z","M 469 319 Q 470 99 373 25 Q 342 -2 270 -35 Q 257 -39 254 -43 Q 250 -47 264 -51 Q 336 -57 438 18 Q 445 27 454 36 Q 506 102 524 289 Q 525 317 537 347 Q 543 357 534 366 Q 518 382 483 396 Q 464 406 447 401 Q 428 394 443 377 Q 468 349 469 319 Z","M 559 116 Q 610 62 670 -14 Q 685 -36 700 -41 Q 709 -42 717 -33 Q 730 -21 721 25 Q 711 82 563 147 Q 554 153 551 141 Q 550 128 559 116 Z"],"medians":[[[150,685],[206,680],[412,730],[448,734],[463,726],[476,712],[459,630],[448,592],[420,535],[388,507],[316,550]],[[332,837],[352,813],[353,794],[331,700],[304,639],[274,589],[231,536],[138,455]],[[548,740],[570,722],[582,702],[608,544]],[[598,738],[618,729],[751,761],[786,754],[808,728],[782,649],[755,633]],[[628,569],[644,583],[745,601],[801,603],[823,595]],[[325,450],[335,446],[363,405],[362,274],[349,191],[351,136]],[[377,439],[409,429],[604,472],[626,468],[650,448],[661,433],[657,320],[662,224],[655,149]],[[449,388],[469,379],[500,348],[493,240],[481,169],[451,80],[423,38],[372,-2],[306,-34],[260,-46]],[[561,136],[665,49],[687,21],[702,-25]]]},"卡":{"strokes":["M 529 495 Q 535 571 540 641 L 542 670 Q 545 733 559 778 Q 563 790 542 804 Q 506 823 482 827 Q 466 831 458 822 Q 451 815 459 799 Q 478 772 479 754 Q 489 633 487 490 C 487 460 527 465 529 495 Z","M 540 641 Q 591 623 645 640 Q 690 650 737 663 Q 758 669 761 672 Q 771 682 765 691 Q 755 704 722 709 Q 697 712 609 683 Q 579 676 544 671 Q 541 671 542 670 C 513 663 511 650 540 641 Z","M 516 453 Q 610 463 898 463 Q 922 463 927 473 Q 934 486 914 503 Q 847 555 779 535 Q 679 517 529 495 L 487 490 Q 322 471 131 450 Q 106 447 124 427 Q 140 411 162 404 Q 187 397 206 403 Q 324 433 458 447 Q 465 448 473 448 L 516 453 Z","M 473 448 Q 497 405 472 131 Q 471 121 469 109 Q 468 84 464 71 Q 449 32 498 -33 Q 502 -39 508 -42 Q 520 -43 525 -30 Q 538 1 534 33 Q 528 333 539 419 Q 542 432 535 438 Q 525 447 516 453 C 492 471 463 476 473 448 Z","M 578 330 Q 627 296 688 244 Q 709 225 725 223 Q 735 223 741 235 Q 751 251 732 295 Q 716 337 644 350 Q 598 360 574 363 Q 564 367 564 353 Q 565 340 578 330 Z"],"medians":[[[470,813],[516,773],[510,519],[493,498]],[[547,662],[566,654],[605,656],[704,682],[753,684]],[[128,438],[186,428],[424,464],[806,502],[850,499],[914,480]],[[480,448],[510,419],[497,52],[510,-29]],[[577,350],[682,298],[706,273],[724,241]]]},"手":{"strokes":["M 502 718 Q 550 731 590 746 Q 641 759 683 764 Q 701 763 706 771 Q 710 781 700 795 Q 679 814 634 837 Q 619 847 605 847 Q 596 844 594 832 Q 591 802 411 730 Q 365 714 310 696 Q 303 687 310 684 Q 328 678 449 707 Q 458 708 468 711 L 502 718 Z","M 555 563 Q 697 591 706 599 Q 716 606 711 616 Q 704 628 674 636 Q 644 643 547 611 L 506 600 Q 496 599 486 596 Q 413 580 327 574 Q 290 568 315 550 Q 358 528 428 540 Q 468 549 513 554 L 555 563 Z","M 575 389 Q 687 398 843 397 Q 927 394 935 406 Q 942 419 923 436 Q 863 479 820 471 Q 723 452 571 429 L 525 422 Q 513 422 503 420 Q 325 398 115 373 Q 90 372 108 351 Q 124 335 145 329 Q 169 322 187 328 Q 352 373 527 385 L 575 389 Z","M 527 385 Q 536 154 492 78 Q 488 69 479 66 Q 467 62 376 87 Q 369 88 366 85 Q 365 81 373 73 Q 437 19 470 -22 Q 482 -35 489 -33 Q 505 -32 532 -3 Q 590 57 589 171 Q 590 237 575 389 L 571 429 Q 562 519 555 563 L 547 611 Q 541 650 540 680 Q 540 699 528 706 Q 515 713 502 718 C 475 730 454 737 468 711 Q 486 687 506 600 L 513 554 Q 520 493 525 422 L 527 385 Z"],"medians":[[[696,777],[623,796],[504,743],[388,705],[314,690]],[[319,563],[387,557],[515,578],[654,611],[700,610]],[[111,362],[168,352],[395,390],[830,435],[869,430],[926,412]],[[474,710],[512,683],[538,532],[557,281],[556,186],[548,115],[520,46],[492,22],[372,81]]]},"套":{"strokes":["M 468 648 Q 514 657 565 664 L 594 668 Q 747 698 753 703 Q 763 710 759 720 Q 752 733 722 741 Q 692 748 661 738 Q 582 714 495 697 Q 492 697 491 696 L 433 686 Q 363 679 288 673 Q 251 669 276 650 Q 316 626 391 637 Q 398 638 410 639 L 468 648 Z","M 392 522 Q 396 529 401 535 Q 435 581 468 648 L 491 696 Q 507 741 542 795 Q 551 805 545 815 Q 539 825 509 845 Q 487 858 477 856 Q 464 853 464 838 Q 468 768 437 694 Q 436 691 433 686 L 410 639 Q 320 491 136 353 Q 120 343 104 330 Q 97 323 103 319 Q 110 316 122 321 Q 275 382 372 496 L 392 522 Z","M 565 664 Q 564 664 565 663 Q 650 542 760 416 Q 779 395 810 397 Q 916 400 949 406 Q 959 407 960 413 Q 960 419 946 425 Q 793 480 727 541 Q 664 596 594 668 C 573 689 549 689 565 664 Z","M 435 486 Q 484 486 622 520 Q 622 521 623 521 Q 630 528 627 535 Q 620 544 597 549 Q 573 553 549 544 Q 521 534 491 526 Q 457 519 418 514 Q 411 513 410 511 C 383 499 405 485 435 486 Z","M 436 247 Q 435 275 435 302 L 434 327 Q 434 358 434 387 L 434 412 Q 434 442 434 471 Q 435 480 435 486 C 435 493 435 494 410 511 Q 401 518 392 522 C 365 536 364 525 372 496 Q 379 489 396 242 C 398 212 437 217 436 247 Z","M 434 387 Q 438 386 449 388 Q 536 404 599 413 Q 621 417 613 429 Q 603 442 579 446 Q 552 449 434 412 C 405 403 404 388 434 387 Z","M 435 302 Q 439 301 447 302 Q 541 317 611 325 Q 633 329 625 341 Q 615 354 591 360 Q 555 364 434 327 C 405 318 405 304 435 302 Z","M 462 217 Q 546 229 821 228 Q 842 228 846 236 Q 852 248 836 262 Q 770 310 733 291 Q 639 275 483 253 Q 459 252 436 247 L 396 242 Q 284 232 161 218 Q 140 217 155 199 Q 168 186 187 179 Q 208 173 224 178 Q 312 200 410 211 L 462 217 Z","M 641 100 Q 520 82 393 62 Q 383 61 380 63 Q 379 66 384 71 Q 456 156 483 178 Q 498 191 489 201 Q 482 211 462 217 C 434 229 412 238 410 211 Q 410 157 356 95 Q 352 92 348 87 Q 329 68 295 53 Q 267 43 266 32 Q 265 16 274 -6 Q 283 -25 296 -31 Q 303 -35 314 -30 Q 416 30 654 81 C 683 87 671 104 641 100 Z","M 654 81 Q 718 -18 728 -23 Q 735 -26 745 -18 Q 760 -8 755 38 Q 752 89 610 181 Q 603 188 598 176 Q 595 163 604 152 Q 622 128 641 100 L 654 81 Z"],"medians":[[[280,663],[321,655],[379,657],[602,694],[699,717],[747,715]],[[480,840],[499,812],[498,790],[450,664],[392,565],[347,508],[276,437],[206,382],[108,324]],[[572,664],[590,653],[736,492],[794,444],[842,430],[952,413]],[[416,508],[448,502],[570,529],[617,530]],[[394,514],[406,464],[414,265],[428,254]],[[441,393],[450,404],[526,421],[570,428],[603,423]],[[441,309],[450,318],[537,336],[593,341],[615,335]],[[158,208],[214,200],[476,237],[750,262],[796,256],[835,243]],[[477,192],[461,192],[439,182],[357,66],[349,35],[384,34],[635,89],[643,81]],[[608,170],[710,58],[732,11],[732,-14]]]},"破":{"strokes":["M 289 597 Q 422 630 428 635 Q 437 644 432 652 Q 423 664 394 670 Q 363 674 332 662 Q 295 647 255 636 Q 209 626 156 618 Q 119 611 147 595 Q 183 577 236 584 L 289 597 Z","M 240 393 Q 268 450 302 538 Q 317 571 316 575 Q 309 590 289 597 C 262 610 230 613 236 584 Q 254 524 194 392 L 171 347 Q 134 283 51 175 Q 44 168 54 168 Q 99 183 187 298 L 240 393 Z","M 194 392 Q 185 395 173 397 Q 163 400 159 395 Q 152 389 161 374 Q 165 362 171 347 L 187 298 Q 197 259 205 210 Q 208 179 225 159 Q 241 138 246 153 Q 253 172 248 207 L 243 238 Q 227 332 225 361 L 194 392 Z","M 374 261 Q 390 345 412 371 Q 433 396 410 408 Q 391 418 366 434 Q 345 444 307 417 Q 271 404 240 393 C 212 383 193 362 223 363 L 225 361 Q 240 365 309 384 Q 333 391 339 381 Q 346 375 341 340 Q 335 306 328 267 C 323 237 368 232 374 261 Z","M 248 207 Q 255 206 265 209 Q 302 221 384 235 Q 394 236 394 245 Q 394 252 374 261 C 348 273 348 273 328 267 Q 324 266 320 264 Q 277 248 243 238 C 214 229 218 208 248 207 Z","M 675 585 Q 721 598 769 609 Q 803 615 805 600 Q 806 588 787 539 Q 780 524 787 521 Q 794 517 806 530 Q 872 581 899 591 Q 920 597 918 609 Q 917 622 844 654 Q 822 663 797 655 Q 731 634 677 618 L 627 606 Q 572 594 504 579 C 475 573 502 534 530 544 Q 545 551 627 572 L 675 585 Z","M 504 579 Q 470 595 459 593 Q 440 589 455 569 Q 489 506 463 311 Q 454 259 428 196 Q 398 126 319 53 Q 306 41 303 35 Q 302 28 312 29 Q 349 29 415 101 Q 488 180 509 313 Q 522 395 526 516 Q 527 535 530 544 C 534 566 532 567 504 579 Z","M 665 421 Q 669 506 675 585 L 677 618 Q 678 705 699 790 Q 703 800 682 816 Q 646 835 622 839 Q 606 843 598 834 Q 591 827 599 811 Q 623 777 623 753 Q 626 683 627 606 L 627 572 Q 627 496 623 411 C 622 381 664 391 665 421 Z","M 713 195 Q 747 259 779 355 Q 789 383 808 401 Q 826 417 813 429 Q 800 439 770 449 Q 748 456 722 442 Q 697 432 665 421 L 623 411 Q 539 396 538 393 Q 534 386 551 379 Q 585 366 631 381 Q 694 403 705 402 Q 729 401 723 374 Q 707 289 677 229 L 655 191 Q 589 98 459 55 Q 446 51 458 44 Q 464 38 505 41 Q 604 53 685 152 L 713 195 Z","M 685 152 Q 737 88 786 33 Q 802 14 829 14 Q 970 26 982 38 Q 986 45 975 49 Q 810 112 747 166 Q 731 181 713 195 L 677 229 Q 632 272 581 330 Q 569 346 552 348 Q 530 348 525 341 Q 522 337 529 332 Q 565 313 587 279 Q 621 233 655 191 L 685 152 Z"],"medians":[[[148,608],[171,603],[225,606],[372,645],[421,646]],[[244,581],[274,558],[257,489],[230,420],[166,300],[106,223],[56,173]],[[167,387],[185,372],[200,345],[236,158]],[[227,365],[251,383],[325,407],[352,407],[368,396],[377,385],[358,295],[337,273]],[[252,216],[262,226],[331,246],[385,244]],[[513,577],[544,568],[762,626],[810,632],[828,625],[845,609],[791,527]],[[460,580],[485,563],[499,527],[496,392],[483,291],[461,216],[422,141],[367,75],[310,36]],[[610,825],[648,795],[658,774],[646,445],[629,418]],[[541,390],[606,391],[708,419],[740,418],[760,408],[724,276],[669,170],[594,97],[535,66],[493,51],[464,49]],[[532,339],[567,325],[733,139],[824,62],[977,42]]]},"围":{"strokes":["M 259 727 Q 247 739 225 747 Q 213 754 200 749 Q 190 743 197 728 Q 219 641 222 630 Q 222 290 188 153 Q 167 71 207 23 Q 219 7 232 21 Q 242 34 246 49 L 251 87 Q 255 124 256 180 Q 274 642 278 672 Q 279 679 279 684 C 281 711 281 711 259 727 Z","M 745 76 Q 769 46 788 8 Q 798 -14 813 -14 Q 826 -13 834 8 Q 865 59 843 249 Q 825 669 841 691 Q 844 697 849 702 Q 859 717 860 725 Q 859 738 826 760 Q 774 796 760 794 Q 750 794 742 790 Q 726 783 673 775 Q 513 760 323 730 Q 290 727 259 727 C 229 726 250 678 279 684 Q 528 732 722 742 Q 747 743 754 731 Q 779 706 780 403 Q 783 219 786 177 Q 789 129 779 110 Q 775 97 769 97 Q 766 97 764 97 C 747 73 743 79 745 76 Z","M 538 567 Q 665 594 671 598 Q 678 605 675 613 Q 668 623 642 631 Q 617 637 540 611 L 491 598 Q 436 588 373 582 Q 339 576 363 561 Q 394 540 465 553 Q 477 556 491 557 L 538 567 Z","M 537 466 Q 651 490 658 493 Q 665 500 662 506 Q 656 516 633 523 Q 608 529 537 506 L 491 495 Q 437 485 376 481 Q 346 478 367 463 Q 395 445 460 455 Q 473 458 491 459 L 537 466 Z","M 536 381 Q 656 402 674 385 Q 681 379 678 368 Q 662 286 654 276 Q 645 263 631 268 Q 606 272 578 278 Q 553 282 571 264 Q 622 218 642 184 Q 646 174 656 177 Q 683 195 719 305 Q 729 339 745 353 Q 760 372 754 379 Q 747 392 703 424 Q 687 439 672 433 Q 644 424 595 420 Q 564 417 536 412 L 490 406 Q 424 399 392 390 Q 349 380 317 377 Q 296 376 293 366 Q 290 359 306 351 Q 336 332 365 342 Q 450 375 489 374 L 536 381 Z","M 536 412 Q 536 437 537 466 L 537 506 Q 537 534 538 567 L 540 611 Q 543 633 549 657 Q 550 673 539 681 Q 511 700 497 702 Q 487 706 472 699 Q 465 692 470 682 Q 491 649 491 598 L 491 557 Q 491 529 491 495 L 491 459 Q 490 434 490 406 L 489 374 Q 489 148 501 129 Q 501 128 503 126 Q 507 120 514 122 Q 526 131 533 182 Q 534 209 536 381 L 536 412 Z","M 246 49 Q 264 46 290 47 Q 552 68 745 76 C 775 77 784 78 764 97 Q 755 110 733 117 Q 709 124 664 119 Q 444 100 251 87 C 221 85 216 52 246 49 Z"],"medians":[[[208,737],[235,707],[249,634],[238,306],[216,96],[220,29]],[[265,721],[291,708],[320,710],[492,738],[747,765],[762,764],[796,735],[806,717],[805,497],[819,150],[818,117],[806,65],[812,2]],[[365,573],[406,566],[435,568],[620,609],[665,608]],[[369,473],[429,468],[547,486],[620,505],[653,502]],[[302,364],[344,359],[465,389],[624,409],[681,410],[697,399],[713,371],[683,277],[665,245],[651,232],[583,267]],[[481,689],[504,673],[516,656],[511,130]],[[253,54],[275,68],[690,98],[755,96]]]},"巾":{"strokes":["M 300 555 Q 281 574 244 572 Q 231 566 237 554 Q 279 473 246 325 Q 219 261 257 217 Q 264 204 276 210 Q 309 234 309 331 Q 310 473 313 513 C 315 543 315 543 300 555 Z","M 542 555 Q 593 562 656 568 Q 677 569 689 558 Q 707 552 711 526 Q 718 462 711 341 Q 712 313 686 313 Q 649 314 620 317 Q 601 318 607 309 Q 611 297 643 278 Q 689 247 717 212 Q 730 202 743 209 Q 771 228 784 319 Q 785 337 785 354 Q 770 540 785 563 Q 797 578 787 590 Q 774 602 724 620 Q 702 627 685 617 Q 660 610 591 601 Q 566 598 543 594 L 481 583 Q 447 579 418 573 Q 349 561 300 555 C 270 551 285 502 313 513 Q 323 514 334 522 Q 385 535 481 548 L 542 555 Z","M 481 548 Q 480 481 480 395 Q 477 -10 486 -34 Q 487 -38 491 -44 Q 507 -60 517 -38 Q 536 16 537 342 Q 538 466 542 555 L 543 594 Q 546 720 569 755 Q 576 773 555 789 Q 528 811 482 823 Q 461 829 447 813 Q 437 804 450 791 Q 478 766 481 731 Q 481 673 481 583 L 481 548 Z"],"medians":[[[247,561],[275,538],[285,493],[284,386],[270,280],[269,221]],[[307,550],[324,539],[604,584],[674,591],[721,583],[741,567],[743,556],[746,314],[725,274],[616,309]],[[456,803],[469,803],[494,788],[521,759],[511,592],[503,-37]]]},"丢":{"strokes":["M 515 687 Q 552 697 585 710 Q 634 723 675 726 Q 691 725 697 732 Q 701 742 691 755 Q 672 774 629 797 Q 614 807 600 807 Q 593 804 590 793 Q 584 744 302 660 Q 296 651 302 648 Q 320 642 442 671 Q 451 672 461 674 L 515 687 Z","M 489 546 Q 387 527 281 521 Q 239 517 268 496 Q 314 466 378 478 Q 433 487 491 496 L 542 503 Q 599 516 658 523 Q 724 536 733 544 Q 743 553 739 562 Q 732 577 699 586 Q 665 595 630 583 Q 587 571 546 559 L 489 546 Z","M 461 674 Q 479 656 486 599 Q 486 574 489 546 L 491 496 Q 492 435 492 367 C 492 337 531 343 533 373 Q 537 440 542 503 L 546 559 Q 547 569 548 580 Q 555 629 562 648 Q 565 658 545 673 Q 529 682 515 687 C 487 698 443 698 461 674 Z","M 492 367 Q 491 368 489 367 Q 365 351 300 342 Q 230 329 124 326 Q 109 325 109 313 Q 108 300 128 286 Q 146 273 179 262 Q 189 258 208 267 Q 226 273 300 287 Q 372 306 459 317 L 528 325 Q 768 355 877 345 Q 934 345 937 347 Q 937 350 939 350 Q 946 363 934 376 Q 903 404 857 424 Q 841 430 815 420 Q 733 402 533 373 L 492 367 Z","M 459 317 Q 459 245 365 151 Q 337 120 282 95 Q 251 83 250 72 Q 247 53 258 29 Q 268 7 282 0 Q 291 -4 304 2 Q 391 50 649 105 Q 671 109 691 111 C 721 115 705 139 675 135 Q 539 119 397 101 Q 385 98 383 102 Q 380 106 389 114 Q 503 249 545 282 Q 563 297 553 309 Q 546 318 528 325 C 502 339 462 347 459 317 Z","M 691 111 Q 715 77 740 37 Q 753 12 770 4 Q 779 1 790 10 Q 806 23 801 74 Q 797 140 633 238 Q 623 245 619 232 Q 615 217 625 203 Q 649 172 675 135 L 691 111 Z"],"medians":[[[688,738],[663,749],[615,757],[569,732],[477,697],[331,657],[317,662],[306,654]],[[271,510],[296,502],[350,500],[494,521],[656,556],[725,557]],[[468,673],[519,642],[514,397],[498,375]],[[122,313],[187,295],[407,334],[844,387],[916,366],[934,351]],[[538,299],[492,284],[436,199],[357,109],[344,73],[381,69],[623,115],[668,121],[684,115]],[[631,224],[746,102],[763,73],[775,23]]]},"条":{"strokes":["M 434 709 Q 453 739 489 759 Q 499 766 497 780 Q 496 792 475 817 Q 454 839 438 842 Q 422 843 424 823 Q 439 751 207 558 Q 197 551 194 546 Q 188 536 201 536 Q 240 536 350 632 L 362 642 Q 387 664 415 690 L 434 709 Z","M 542 538 Q 587 587 636 651 Q 654 675 678 689 Q 693 695 693 703 Q 694 715 670 732 Q 640 756 627 757 Q 617 757 606 751 Q 509 718 440 711 Q 436 711 434 709 C 404 704 386 699 415 690 Q 460 666 569 705 Q 585 708 591 702 Q 595 698 576 663 Q 548 614 503 566 L 479 542 Q 361 425 175 371 Q 166 370 166 365 Q 166 361 173 359 Q 278 341 438 447 Q 468 471 515 511 L 542 538 Z","M 515 511 Q 534 496 553 478 Q 703 349 751 350 Q 811 350 913 381 Q 950 391 946 400 Q 945 404 906 411 Q 735 435 679 458 Q 630 479 542 538 L 503 566 Q 472 590 440 615 Q 401 648 368 644 Q 364 644 362 642 C 339 640 339 640 350 632 Q 353 628 364 622 Q 400 607 479 542 L 515 511 Z","M 534 269 Q 573 275 695 285 Q 705 284 715 296 Q 716 309 694 320 Q 654 344 580 323 Q 556 320 535 313 L 482 303 Q 413 296 270 282 Q 239 279 262 260 Q 295 232 325 238 Q 395 251 483 262 L 534 269 Z","M 440 64 Q 401 71 362 80 Q 349 81 351 74 Q 352 67 363 60 Q 445 0 476 -38 Q 491 -54 506 -41 Q 542 -4 538 64 Q 537 92 534 269 L 535 313 Q 538 341 546 363 Q 555 381 539 394 Q 514 416 484 427 Q 465 434 457 426 Q 451 419 462 404 Q 480 371 482 303 L 483 262 Q 484 81 465 67 Q 455 60 440 64 Z","M 302 189 Q 265 140 219 99 Q 191 72 200 35 Q 203 16 226 23 Q 287 48 313 127 Q 326 158 325 183 Q 322 193 317 195 Q 308 196 302 189 Z","M 639 184 Q 700 132 774 54 Q 792 33 808 29 Q 817 28 825 39 Q 838 52 823 99 Q 808 160 639 217 Q 629 221 627 209 Q 627 194 639 184 Z"],"medians":[[[436,828],[451,805],[456,782],[411,722],[297,610],[202,544]],[[422,693],[498,701],[586,725],[624,719],[633,708],[600,649],[547,579],[438,475],[384,438],[293,392],[215,369],[172,365]],[[357,635],[409,617],[616,459],[721,402],[750,393],[815,390],[941,398]],[[264,272],[310,261],[639,307],[704,299]],[[466,420],[483,407],[511,368],[509,129],[502,54],[490,28],[478,24],[358,73]],[[314,184],[286,127],[234,66],[217,37]],[[639,204],[765,117],[788,92],[809,46]]]},"知":{"strokes":["M 271 565 Q 304 608 327 654 Q 354 709 380 754 Q 390 767 373 782 Q 327 815 299 809 Q 287 805 291 790 Q 312 679 194 529 Q 188 526 144 469 Q 137 453 152 458 Q 188 468 259 549 L 271 565 Z","M 373 537 Q 535 579 540 583 Q 549 592 544 600 Q 537 612 506 618 Q 475 622 444 609 Q 410 596 370 584 Q 327 574 276 566 Q 273 566 271 565 C 245 560 245 560 259 549 Q 278 530 326 529 L 373 537 Z","M 387 342 Q 454 358 535 369 Q 553 370 554 379 Q 555 392 536 403 Q 500 418 395 388 L 338 376 Q 191 345 98 334 Q 85 333 81 324 Q 77 312 94 300 Q 139 270 181 285 Q 268 315 329 329 L 387 342 Z","M 329 329 Q 293 152 119 41 Q 106 31 119 28 Q 134 28 169 43 Q 224 68 264 108 Q 310 148 333 193 Q 343 214 353 233 Q 377 284 387 342 L 395 388 Q 407 460 421 486 Q 430 505 413 514 Q 398 524 373 537 C 347 551 315 557 326 529 Q 326 526 329 520 Q 350 484 338 376 L 329 329 Z","M 410 240 Q 447 197 492 135 Q 505 113 520 107 Q 529 106 537 114 Q 550 126 543 170 Q 537 212 476 242 Q 436 261 414 271 Q 407 277 403 265 Q 402 252 410 240 Z","M 601 466 Q 591 472 564 478 Q 551 482 547 477 Q 540 470 548 453 Q 582 362 596 218 Q 597 175 620 145 Q 636 121 643 137 Q 652 159 649 197 L 645 235 Q 623 392 619 434 C 616 459 616 459 601 466 Z","M 848 260 Q 869 398 912 442 Q 930 463 913 481 Q 826 541 775 510 Q 706 485 601 466 C 572 461 589 432 619 434 Q 635 434 656 440 Q 798 467 805 460 Q 821 447 819 419 Q 810 335 796 267 C 790 238 843 230 848 260 Z","M 649 197 Q 658 196 670 198 Q 731 211 862 221 Q 874 222 876 233 Q 876 242 848 260 L 796 267 Q 792 268 788 266 Q 709 245 645 235 C 615 230 619 198 649 197 Z"],"medians":[[[303,796],[335,756],[307,672],[238,553],[153,467]],[[267,550],[330,552],[382,561],[460,588],[510,596],[534,593]],[[93,319],[126,311],[166,312],[452,380],[519,387],[542,382]],[[334,527],[368,504],[379,486],[357,326],[333,250],[286,164],[226,99],[170,58],[123,35]],[[413,260],[498,186],[515,157],[522,122]],[[554,469],[581,443],[593,410],[632,143]],[[610,464],[634,453],[809,491],[851,470],[862,457],[827,289],[803,273]],[[654,204],[666,218],[786,240],[839,241],[866,233]]]},"道":{"strokes":["M 482 766 Q 533 697 557 694 Q 570 693 577 709 Q 580 722 571 742 Q 562 758 539 769 Q 503 788 488 791 Q 479 792 478 782 Q 477 775 482 766 Z","M 699 802 Q 684 772 633 701 Q 626 685 641 690 Q 686 720 740 764 Q 756 780 777 791 Q 796 801 785 817 Q 772 832 747 843 Q 725 853 713 850 Q 701 849 706 836 Q 710 820 699 802 Z","M 598 615 Q 682 630 819 635 Q 868 635 876 645 Q 880 655 865 667 Q 814 703 747 682 Q 597 651 398 616 Q 379 613 394 599 Q 407 587 423 583 Q 442 579 457 584 Q 508 600 566 609 L 598 615 Z","M 576 516 Q 589 529 602 546 Q 609 553 619 562 Q 632 571 626 581 Q 620 596 598 615 C 575 635 565 639 566 609 Q 569 594 537 508 C 527 480 555 495 576 516 Z","M 506 502 Q 505 505 500 506 Q 493 513 480 517 Q 471 521 461 518 Q 455 514 460 502 Q 475 439 475 353 Q 474 340 474 323 Q 474 292 464 252 Q 451 203 483 165 Q 493 153 502 164 Q 509 174 511 186 L 515 219 Q 515 256 515 294 L 515 320 Q 516 357 517 385 L 518 406 Q 519 458 521 463 Q 522 470 522 475 C 523 489 523 489 506 502 Z","M 686 203 Q 713 169 733 135 Q 742 119 753 119 Q 768 120 783 152 Q 799 189 795 233 Q 788 308 779 446 Q 778 474 793 495 Q 802 507 793 516 Q 775 534 728 555 Q 712 564 697 555 Q 654 534 587 519 Q 580 518 576 516 L 537 508 Q 518 505 506 502 C 477 496 493 468 522 475 Q 534 478 551 482 Q 620 495 678 510 Q 702 514 713 506 Q 743 470 727 238 Q 727 237 727 235 Q 723 216 705 225 Q 704 226 701 227 C 671 232 668 227 686 203 Z","M 517 385 L 664 405 Q 686 409 677 421 Q 667 434 643 438 Q 615 441 518 406 C 490 396 487 381 517 385 Z","M 515 294 Q 519 294 524 294 Q 609 307 671 313 Q 693 317 685 329 Q 675 342 651 348 Q 621 352 515 320 C 486 311 485 294 515 294 Z","M 511 186 Q 518 186 524 187 Q 576 197 686 203 C 716 205 725 208 701 227 Q 671 254 595 232 Q 552 225 515 219 C 485 214 481 185 511 186 Z","M 236 706 Q 261 679 289 647 Q 302 632 319 632 Q 329 631 337 645 Q 343 660 336 692 Q 332 713 301 730 Q 228 766 212 759 Q 206 755 207 742 Q 210 730 236 706 Z","M 302 180 Q 320 190 328 209 Q 340 246 300 309 Q 267 364 346 465 Q 368 483 348 499 Q 329 514 293 528 Q 271 541 253 523 Q 225 502 187 488 Q 136 467 120 470 Q 113 470 110 465 Q 109 461 117 456 Q 154 438 243 470 Q 253 473 262 460 Q 284 438 264 409 Q 218 360 264 289 Q 289 241 288 216 Q 285 200 281 182 C 276 161 278 162 302 180 Z","M 281 182 Q 239 183 200 170 Q 161 157 101 154 Q 94 154 90 146 Q 87 139 95 128 Q 111 109 135 96 Q 147 90 165 103 Q 246 154 315 138 Q 379 125 510 69 Q 735 -33 815 -5 Q 873 16 924 52 Q 946 67 923 66 Q 721 59 562 100 Q 483 122 384 159 Q 344 177 302 180 L 281 182 Z"],"medians":[[[489,779],[541,737],[558,712]],[[718,839],[732,824],[738,805],[643,700]],[[396,608],[440,602],[618,638],[776,661],[812,662],[868,650]],[[572,606],[592,579],[566,534],[554,522],[541,519]],[[467,511],[489,483],[495,454],[495,314],[488,239],[493,170]],[[514,498],[540,493],[713,534],[740,518],[755,501],[761,224],[749,191],[717,199],[700,219]],[[524,390],[530,400],[602,415],[646,421],[668,415]],[[520,301],[552,316],[630,329],[653,330],[675,323]],[[517,191],[530,205],[692,224]],[[217,751],[290,697],[318,652]],[[117,463],[173,465],[263,496],[277,496],[302,477],[297,433],[266,359],[270,323],[302,260],[308,236],[308,212],[287,187]],[[102,142],[145,127],[249,160],[332,156],[594,63],[752,29],[824,33],[914,58]]]},"需":{"strokes":["M 514 758 Q 688 785 698 793 Q 707 800 702 808 Q 696 821 668 828 Q 640 835 610 825 Q 562 812 510 801 Q 453 791 387 787 Q 351 783 376 765 Q 415 740 470 751 Q 473 752 478 751 L 514 758 Z","M 264 641 Q 252 663 242 672 Q 223 687 221 661 Q 225 630 178 572 Q 142 545 171 479 Q 186 452 206 479 Q 212 491 263 611 Q 264 614 265 616 C 270 629 270 629 264 641 Z","M 540 650 Q 720 680 759 672 Q 775 662 773 654 Q 773 653 741 578 Q 734 565 741 561 Q 748 557 764 569 Q 819 606 864 620 Q 901 632 900 641 Q 899 651 828 702 Q 806 720 722 704 Q 674 698 541 679 L 494 672 Q 442 666 380 656 Q 326 647 264 641 C 234 638 237 628 265 616 Q 289 600 328 608 Q 430 638 495 643 L 540 650 Z","M 495 643 Q 495 586 482 501 Q 473 465 500 434 Q 509 424 518 434 Q 539 467 538 510 Q 537 541 540 636 Q 540 643 540 650 L 541 679 Q 542 698 546 715 Q 553 736 534 746 Q 524 753 514 758 C 488 772 471 780 478 751 Q 478 748 479 744 Q 488 726 494 672 L 495 643 Z","M 328 555 Q 388 513 409 517 Q 421 518 421 536 Q 420 548 407 562 Q 379 583 326 578 Q 317 578 319 568 Q 320 561 328 555 Z","M 316 459 Q 382 417 401 421 Q 413 422 413 440 Q 412 452 398 466 Q 385 478 363 479 Q 327 483 314 483 Q 305 482 307 472 Q 308 465 316 459 Z","M 599 589 Q 666 556 686 563 Q 696 567 696 584 Q 692 594 677 607 Q 653 625 593 612 Q 584 611 588 600 Q 589 593 599 589 Z","M 601 495 Q 671 452 693 457 Q 705 458 705 476 Q 704 488 689 502 Q 676 514 651 515 Q 612 521 597 519 Q 590 518 592 508 Q 592 501 601 495 Z","M 479 347 Q 549 362 627 374 Q 670 383 678 389 Q 687 396 683 404 Q 676 416 648 424 Q 624 430 514 399 Q 412 380 354 375 Q 318 371 343 354 Q 382 327 437 340 Q 438 341 440 340 L 479 347 Z","M 431 253 Q 468 292 487 304 Q 500 311 495 321 Q 491 333 479 347 C 460 370 443 370 440 340 Q 440 325 411 270 Q 401 258 399 248 C 391 219 410 231 431 253 Z","M 269 226 Q 242 242 229 244 Q 223 245 220 240 Q 216 233 221 222 Q 246 180 245 72 Q 242 50 252 32 Q 265 14 280 4 Q 293 -3 295 7 Q 305 16 299 85 Q 292 158 291 185 C 290 214 290 214 269 226 Z","M 565 239 Q 634 246 716 249 Q 735 248 742 236 Q 749 229 744 216 Q 728 72 715 53 Q 711 44 698 49 Q 674 53 649 61 Q 621 67 638 46 Q 693 -14 713 -53 Q 722 -68 734 -59 Q 762 -38 781 43 Q 802 187 822 207 Q 838 226 832 236 Q 825 249 775 284 Q 757 300 741 294 Q 711 284 658 278 Q 513 266 431 253 L 399 248 Q 380 247 365 242 Q 310 232 269 226 C 239 221 262 177 291 185 Q 298 186 308 189 Q 335 199 374 208 L 409 216 Q 460 231 520 234 L 565 239 Z","M 374 208 Q 389 193 393 83 Q 393 61 403 44 Q 416 22 423 36 Q 430 49 432 82 Q 433 169 435 187 Q 436 199 432 204 Q 426 210 409 216 C 381 227 357 233 374 208 Z","M 535 15 Q 539 -4 544 -13 Q 548 -19 554 -17 Q 569 -8 582 127 Q 585 184 592 204 Q 595 217 584 226 Q 574 235 565 239 C 539 253 506 260 520 234 Q 520 231 526 224 Q 532 214 533 79 Q 533 31 535 15 Z"],"medians":[[[379,777],[402,770],[443,769],[551,785],[624,803],[691,803]],[[232,666],[242,634],[240,622],[195,540],[187,483]],[[272,635],[281,626],[319,627],[535,665],[759,692],[800,678],[815,661],[817,649],[746,568]],[[485,748],[510,732],[517,715],[509,440]],[[331,567],[382,549],[406,532]],[[318,473],[374,453],[398,436]],[[601,602],[648,594],[680,577]],[[602,510],[671,486],[690,472]],[[345,366],[383,357],[409,358],[607,397],[671,400]],[[484,316],[461,318],[424,265],[404,252]],[[228,234],[253,209],[266,169],[272,64],[285,16]],[[276,221],[307,210],[488,247],[701,267],[753,265],[786,226],[752,59],[737,22],[721,9],[641,55]],[[380,208],[408,191],[414,42]],[[528,232],[560,204],[551,-11]]]},"要":{"strokes":["M 593 768 Q 707 792 709 793 Q 718 800 714 808 Q 708 821 680 829 Q 650 838 550 808 Q 424 787 347 783 Q 311 779 336 761 Q 375 736 429 745 Q 486 754 546 762 L 593 768 Z","M 300 617 Q 285 623 248 627 Q 235 628 233 623 Q 227 616 237 601 Q 270 550 295 464 Q 301 437 319 422 Q 338 403 342 418 Q 343 422 343 429 L 341 456 Q 340 466 337 476 Q 318 546 310 579 C 303 608 301 617 300 617 Z","M 656 459 Q 672 431 688 421 Q 698 412 716 433 Q 728 449 761 540 Q 773 573 798 598 Q 813 611 802 626 Q 786 645 742 675 Q 721 685 704 679 Q 661 670 606 662 L 558 656 Q 507 649 452 640 L 405 633 Q 347 624 300 617 C 270 613 281 571 310 579 Q 353 591 410 600 L 453 608 Q 499 617 556 624 L 600 628 Q 619 632 641 634 Q 689 640 703 623 Q 712 613 709 601 Q 684 493 667 486 C 652 466 652 466 656 459 Z","M 452 640 Q 452 665 454 673 Q 457 692 444 704 Q 425 719 400 727 Q 388 731 380 726 Q 373 720 379 707 Q 391 685 405 633 L 410 600 Q 414 554 423 466 C 426 436 459 440 458 470 Q 454 552 453 607 Q 452 608 453 608 L 452 640 Z","M 606 662 Q 607 668 608 673 Q 611 688 627 733 Q 631 742 616 755 Q 604 762 593 768 C 567 783 531 788 546 762 Q 558 750 560 689 Q 559 674 558 656 L 556 624 Q 550 557 541 482 C 537 452 571 457 576 487 Q 588 560 600 628 L 606 662 Z","M 450 438 Q 562 453 656 459 C 686 461 694 474 667 486 Q 660 490 652 492 Q 619 499 576 487 L 541 482 Q 498 478 458 470 L 423 466 Q 380 462 341 456 C 311 452 313 430 343 429 Q 355 428 372 429 Q 394 433 419 434 L 450 438 Z","M 456 329 Q 465 353 485 381 Q 494 388 491 397 Q 487 410 450 438 C 427 457 414 464 419 434 Q 428 413 415 357 Q 409 341 404 324 L 388 283 Q 370 243 352 217 Q 342 199 345 187 Q 348 177 365 173 Q 447 152 483 125 L 526 101 Q 596 61 695 -17 Q 720 -38 738 -37 Q 759 -37 759 -17 Q 759 2 730 48 Q 714 79 561 138 L 513 157 Q 453 182 409 193 Q 388 197 400 217 Q 419 257 434 287 L 456 329 Z","M 643 351 Q 631 367 616 376 Q 597 391 587 389 Q 577 386 578 375 Q 579 360 579 343 L 573 299 Q 563 232 513 157 L 483 125 Q 480 124 479 122 Q 398 62 240 39 Q 230 39 225 36 Q 218 33 227 27 Q 231 24 246 23 Q 340 17 413 39 Q 468 54 526 101 L 561 138 Q 604 196 633 278 Q 637 291 642 301 C 653 329 656 336 643 351 Z","M 642 301 Q 730 305 839 301 Q 872 300 901 300 Q 925 299 930 309 Q 937 322 918 339 Q 855 388 784 373 Q 723 364 643 351 L 579 343 Q 491 337 456 329 L 404 324 Q 271 312 124 298 Q 99 297 116 275 Q 152 239 197 249 Q 288 271 388 283 L 434 287 Q 443 290 454 290 Q 506 297 573 299 L 642 301 Z"],"medians":[[[339,773],[403,764],[536,782],[659,807],[705,803]],[[243,616],[277,591],[331,423]],[[308,612],[325,602],[661,654],[724,648],[753,613],[695,464],[696,440]],[[387,718],[424,680],[439,484],[428,476]],[[554,762],[591,730],[561,503],[546,490]],[[349,450],[357,443],[410,448],[660,481]],[[427,431],[445,415],[454,392],[371,198],[398,179],[482,150],[625,77],[687,38],[741,-19]],[[590,377],[611,340],[602,280],[580,221],[545,158],[505,114],[447,75],[375,49],[303,35],[233,33]],[[120,286],[176,275],[499,316],[798,339],[869,333],[917,316]]]},"上":{"strokes":["M 520 133 Q 523 296 525 442 L 525 479 Q 525 654 543 722 Q 556 746 540 761 Q 498 792 465 802 Q 449 805 432 791 Q 425 782 432 770 Q 462 727 462 629 Q 462 394 466 128 C 466 98 519 103 520 133 Z","M 525 442 Q 573 436 682 459 Q 769 477 776 484 Q 786 493 780 503 Q 771 516 738 523 Q 704 529 670 514 Q 637 502 601 493 Q 564 484 525 479 C 495 475 495 445 525 442 Z","M 528 82 Q 582 83 633 88 Q 781 100 911 81 Q 938 78 945 88 Q 954 103 940 116 Q 907 147 859 171 Q 843 178 813 169 Q 707 150 520 133 L 466 128 Q 363 121 309 114 Q 239 104 137 106 Q 121 106 120 93 Q 119 80 139 63 Q 184 30 234 41 Q 289 56 416 71 Q 468 78 528 82 Z"],"medians":[[[446,781],[462,775],[498,734],[493,159],[472,136]],[[531,448],[551,462],[627,473],[698,493],[768,496]],[[134,92],[171,76],[212,72],[458,103],[841,132],[932,99]]]},"网":{"strokes":["M 266 678 Q 241 699 212 708 Q 202 711 194 701 Q 190 694 199 682 Q 226 616 226 544 Q 232 259 188 121 Q 178 93 184 70 Q 194 33 207 17 Q 220 2 230 18 Q 267 57 268 275 Q 268 533 280 634 C 283 664 283 665 266 678 Z","M 280 634 Q 287 634 295 635 Q 476 672 695 696 Q 722 700 734 685 Q 749 676 755 609 Q 773 383 762 126 Q 762 87 748 77 Q 729 64 635 83 Q 616 86 618 75 Q 619 68 635 61 Q 719 13 764 -26 Q 788 -47 801 -43 Q 814 -39 826 -8 Q 842 43 838 115 Q 805 613 829 663 Q 842 687 831 700 Q 819 716 768 742 Q 746 752 725 748 Q 563 700 266 678 C 236 676 250 629 280 634 Z","M 425 361 Q 435 389 472 519 Q 473 529 478 539 Q 485 549 481 561 Q 471 576 447 589 Q 434 599 422 596 Q 412 592 416 580 Q 420 574 422 565 Q 422 502 396 397 L 381 355 Q 378 351 377 345 Q 352 288 299 220 Q 295 216 293 211 Q 290 204 298 204 Q 328 204 391 294 Q 391 295 404 317 L 425 361 Z","M 404 317 Q 452 224 462 219 Q 466 218 473 222 Q 482 226 482 255 Q 483 283 425 361 L 396 397 Q 344 460 313 492 Q 309 496 305 490 Q 302 483 307 474 Q 341 422 381 355 L 404 317 Z","M 633 370 Q 634 371 635 373 Q 647 412 675 541 Q 678 554 682 566 Q 691 578 685 590 Q 672 606 645 620 Q 629 630 617 628 Q 607 622 611 610 Q 624 586 618 532 Q 617 531 617 526 Q 608 445 597 409 L 583 361 Q 547 268 480 171 Q 474 165 473 160 Q 469 151 479 152 Q 512 156 578 252 Q 599 291 612 316 L 633 370 Z","M 612 316 Q 684 199 691 194 Q 698 191 705 198 Q 717 205 715 240 Q 715 279 633 370 L 597 409 Q 546 464 515 493 Q 509 497 506 489 Q 503 479 509 470 Q 545 421 583 361 L 612 316 Z"],"medians":[[[205,696],[240,660],[250,590],[245,286],[235,174],[218,88],[218,22]],[[276,673],[289,661],[312,660],[715,721],[750,714],[776,695],[788,678],[801,127],[793,59],[780,32],[765,33],[716,44],[627,76]],[[426,585],[451,551],[410,377],[360,275],[301,211]],[[310,485],[437,306],[461,257],[466,227]],[[623,617],[652,578],[636,474],[610,371],[585,309],[543,233],[502,178],[481,160]],[[514,484],[623,346],[674,271],[694,230],[696,201]]]},"资":{"strokes":["M 277 726 Q 305 707 336 684 Q 352 674 367 676 Q 377 677 381 692 Q 384 708 370 736 Q 363 754 331 764 Q 253 779 244 771 Q 240 767 242 754 Q 248 744 277 726 Z","M 218 507 Q 208 507 207 493 Q 203 436 225 413 Q 229 406 237 406 Q 244 406 249 425 Q 258 447 364 604 Q 373 614 373 619 Q 374 626 366 623 Q 357 622 251 526 Q 239 516 218 507 Z","M 529 740 Q 529 746 568 803 Q 575 813 564 825 Q 525 852 507 847 Q 498 846 500 833 Q 513 763 442 678 Q 426 659 416 646 Q 410 633 422 638 Q 455 641 513 716 L 529 740 Z","M 513 716 Q 528 704 573 718 Q 697 758 730 747 Q 740 738 736 731 Q 736 728 704 670 Q 697 663 701 657 Q 704 653 715 661 Q 797 713 834 725 Q 843 726 844 733 Q 845 745 820 759 Q 801 771 782 784 Q 758 797 745 791 Q 663 760 529 740 C 499 735 485 727 513 716 Z","M 601 614 Q 604 618 607 624 Q 614 637 623 649 Q 630 656 626 665 Q 622 672 598 688 Q 582 698 574 697 Q 564 696 564 683 Q 565 613 503 548 Q 482 526 436 490 Q 430 484 435 482 Q 441 479 450 483 Q 540 510 591 597 L 601 614 Z","M 591 597 L 592 597 Q 668 522 751 455 Q 773 439 804 440 Q 862 443 922 462 Q 937 465 938 469 Q 939 475 926 479 Q 746 525 694 556 Q 670 569 647 583 Q 616 605 601 614 C 576 630 568 617 591 597 Z","M 384 442 Q 365 458 342 465 Q 335 466 329 459 Q 326 455 332 445 Q 359 375 337 254 Q 322 212 328 193 Q 335 163 346 152 Q 356 139 365 152 Q 389 176 389 258 Q 389 375 397 414 C 400 430 400 430 384 442 Z","M 637 220 Q 630 198 643 177 Q 656 149 666 150 Q 679 151 694 183 Q 707 208 707 228 Q 683 381 713 425 Q 728 449 676 477 Q 661 486 643 493 Q 627 497 605 490 Q 508 447 384 442 C 354 440 367 409 397 414 Q 401 414 406 415 Q 602 455 623 442 Q 632 426 636 381 Q 643 246 637 220 Z","M 483 316 Q 486 157 442 97 Q 405 43 274 -6 Q 262 -7 259 -11 Q 253 -15 267 -20 Q 339 -26 445 31 Q 458 41 469 52 Q 520 110 531 254 Q 534 311 547 342 Q 551 352 544 360 Q 528 375 496 388 Q 477 397 462 391 Q 444 385 459 369 Q 484 344 483 316 Z","M 580 105 Q 632 56 695 -17 Q 710 -36 725 -42 Q 732 -43 741 -33 Q 754 -21 742 23 Q 732 77 582 136 Q 573 140 571 129 Q 570 116 580 105 Z"],"medians":[[[249,765],[335,727],[363,693]],[[235,416],[232,435],[241,480],[367,617]],[[513,835],[534,807],[509,745],[481,700],[425,646]],[[520,720],[690,761],[733,767],[762,759],[775,742],[770,732],[707,662]],[[575,685],[592,656],[561,588],[502,524],[442,485]],[[603,607],[605,598],[689,534],[782,480],[851,471],[931,473]],[[339,454],[365,425],[369,411],[366,269],[356,209],[356,156]],[[392,437],[418,427],[426,433],[469,436],[621,469],[638,465],[656,450],[670,429],[666,348],[673,225],[666,161]],[[463,380],[483,372],[512,343],[498,175],[471,97],[447,64],[410,36],[337,2],[298,-10],[268,-11]],[[582,124],[687,44],[715,7],[726,-29]]]},"料":{"strokes":["M 180 613 Q 219 550 244 536 Q 257 532 267 541 Q 274 551 275 568 Q 272 607 218 635 Q 187 653 174 651 Q 168 651 169 639 Q 168 629 180 613 Z","M 439 652 Q 430 628 400 579 Q 394 566 407 570 Q 437 591 475 623 Q 488 636 505 647 Q 520 657 510 669 Q 498 681 477 689 Q 458 696 449 693 Q 439 692 444 681 Q 448 668 439 652 Z","M 364 463 Q 413 473 473 481 Q 489 482 489 490 Q 490 502 474 510 Q 446 523 365 502 L 320 492 Q 164 461 81 453 Q 68 452 66 444 Q 63 434 77 423 Q 114 396 153 409 Q 240 437 298 450 Q 299 451 302 450 L 364 463 Z","M 362 355 Q 362 404 364 463 L 365 502 Q 365 683 386 760 Q 402 784 375 804 Q 359 816 330 833 Q 306 851 285 835 Q 281 829 286 814 Q 319 765 319 716 Q 320 644 322 563 Q 321 529 320 492 L 316 367 Q 312 204 294 136 Q 275 81 303 14 Q 310 -4 318 -7 Q 324 -14 332 -5 Q 339 -1 350 20 Q 360 45 359 77 Q 358 111 361 325 L 362 355 Z","M 302 450 Q 245 314 78 161 Q 72 157 66 151 Q 56 138 64 137 Q 73 133 85 139 Q 208 199 312 362 Q 312 365 316 367 C 387 465 314 478 302 450 Z","M 361 325 Q 388 307 432 272 Q 445 262 457 264 Q 466 265 469 276 Q 472 289 463 312 Q 451 342 366 355 Q 363 356 362 355 C 332 355 336 342 361 325 Z","M 566 641 Q 596 605 627 591 Q 640 590 648 601 Q 652 611 650 626 Q 638 660 592 671 Q 558 677 553 675 Q 547 674 550 663 Q 551 653 566 641 Z","M 547 502 Q 584 466 615 453 Q 628 452 636 464 Q 640 476 636 490 Q 629 511 612 520 Q 599 529 555 536 Q 540 540 532 535 Q 528 534 530 523 Q 533 513 547 502 Z","M 756 381 Q 823 390 921 392 Q 975 392 980 402 Q 984 414 969 426 Q 912 465 853 445 Q 811 436 756 424 L 701 413 Q 604 397 491 378 Q 472 375 487 359 Q 500 346 518 342 Q 539 338 554 342 Q 623 363 702 374 L 756 381 Z","M 702 374 Q 702 -28 714 -57 Q 715 -63 720 -68 Q 735 -84 744 -62 Q 765 -16 757 348 Q 756 364 756 381 L 756 424 Q 755 632 760 728 Q 761 764 780 795 Q 787 811 766 827 Q 739 848 695 858 Q 674 864 662 849 Q 652 840 665 828 Q 696 801 699 763 Q 700 648 701 413 L 702 374 Z"],"medians":[[[179,642],[233,589],[253,555]],[[455,683],[472,657],[409,579]],[[77,440],[129,431],[401,491],[457,497],[478,493]],[[297,828],[349,774],[339,312],[322,98],[323,7]],[[316,446],[307,441],[287,367],[236,295],[162,214],[70,143]],[[364,347],[430,308],[455,278]],[[557,668],[605,639],[632,611]],[[539,528],[601,494],[617,472]],[[490,368],[527,362],[555,365],[669,389],[890,422],[971,407]],[[670,839],[697,832],[734,798],[727,523],[731,-62]]]},"正":{"strokes":["M 505 667 Q 590 683 683 699 Q 744 712 754 720 Q 764 729 759 738 Q 752 751 719 761 Q 686 768 574 734 Q 421 701 321 693 Q 279 689 308 668 Q 354 641 431 655 Q 444 658 460 659 L 505 667 Z","M 534 154 Q 537 298 539 420 L 540 457 Q 543 634 544 635 Q 543 638 542 638 Q 523 657 505 667 C 480 683 449 687 460 659 Q 484 596 485 591 Q 485 231 484 149 C 484 119 533 124 534 154 Z","M 539 420 Q 578 411 616 422 Q 757 452 767 457 Q 777 466 772 475 Q 763 488 732 495 Q 699 501 667 487 Q 636 477 603 468 Q 573 462 540 457 C 510 452 510 426 539 420 Z","M 346 135 Q 322 345 327 402 Q 328 427 312 441 Q 285 459 254 468 Q 238 472 228 465 Q 221 458 228 441 Q 253 399 266 354 Q 276 309 300 131 C 304 101 349 105 346 135 Z","M 300 131 Q 203 124 100 114 Q 75 113 93 91 Q 109 73 131 66 Q 156 59 176 64 Q 467 131 884 110 Q 885 111 888 110 Q 912 109 918 119 Q 925 134 906 151 Q 839 203 784 190 Q 687 174 534 154 L 484 149 Q 417 143 346 135 L 300 131 Z"],"medians":[[[311,682],[345,674],[386,674],[699,733],[747,732]],[[469,649],[499,636],[510,620],[514,597],[510,177],[490,152]],[[549,451],[560,438],[577,439],[703,469],[761,468]],[[238,456],[287,410],[321,154],[337,146]],[[97,102],[133,91],[165,91],[448,126],[797,153],[831,151],[905,127]]]},"在":{"strokes":["M 448 583 Q 554 605 668 624 Q 743 640 754 649 Q 764 658 759 667 Q 752 680 720 689 Q 689 696 655 684 Q 570 656 478 635 Q 474 634 471 633 L 415 623 Q 339 611 256 603 Q 216 599 244 579 Q 284 554 362 568 Q 375 571 391 572 L 448 583 Z","M 327 374 Q 385 452 448 583 L 471 633 Q 520 736 550 769 Q 566 785 560 799 Q 551 830 496 853 Q 480 862 461 855 Q 448 846 457 833 Q 475 808 474 781 Q 474 747 415 623 L 391 572 Q 346 484 297 414 L 266 372 Q 262 368 259 363 Q 192 281 47 162 Q 34 147 46 144 Q 52 141 66 149 Q 178 203 273 306 L 327 374 Z","M 273 306 Q 273 180 248 79 Q 236 28 270 -11 Q 271 -14 274 -16 Q 290 -32 302 -6 Q 317 34 316 79 Q 317 302 324 351 Q 327 364 327 374 C 327 377 316 391 297 414 Q 285 432 262 443 Q 252 444 249 438 Q 243 426 266 372 L 273 306 Z","M 623 312 Q 671 324 721 333 Q 767 345 775 351 Q 784 358 779 368 Q 772 380 742 387 Q 718 393 625 363 L 572 348 Q 571 349 569 348 Q 505 333 430 326 Q 393 319 419 302 Q 464 278 522 293 Q 544 299 573 302 L 623 312 Z","M 614 133 Q 618 226 623 312 L 625 363 Q 628 423 643 486 Q 647 498 626 512 Q 590 531 566 535 Q 550 538 542 529 Q 535 522 543 507 Q 567 473 567 449 Q 570 400 572 348 L 573 302 Q 574 220 571 128 C 570 98 613 103 614 133 Z","M 571 128 Q 477 118 370 104 Q 348 101 364 83 Q 379 68 398 62 Q 420 56 438 61 Q 567 94 842 93 Q 855 93 872 92 Q 894 92 899 101 Q 905 114 887 129 Q 824 177 763 157 Q 702 148 614 133 L 571 128 Z"],"medians":[[[247,593],[289,585],[349,589],[497,615],[681,659],[747,661]],[[467,843],[483,835],[511,802],[511,780],[424,585],[340,435],[278,348],[218,282],[127,204],[49,153]],[[258,433],[297,362],[291,159],[280,54],[286,-6]],[[422,315],[495,310],[699,357],[768,362]],[[555,519],[592,491],[602,470],[594,157],[577,136]],[[368,93],[420,84],[522,100],[801,128],[849,121],[887,108]]]},"聊":{"strokes":["M 358 738 Q 398 745 432 751 Q 442 750 450 763 Q 451 773 429 783 Q 396 801 339 781 Q 314 775 289 767 Q 250 758 127 735 Q 100 731 121 715 Q 152 696 165 696 L 205 705 Q 257 720 324 733 L 358 738 Z","M 165 696 Q 183 654 183 620 Q 184 583 180 275 C 180 245 221 259 221 289 Q 222 358 224 420 L 225 456 Q 226 508 228 556 L 229 592 Q 229 625 232 659 Q 241 683 205 705 C 180 722 154 724 165 696 Z","M 377 344 L 380 722 Q 377 725 376 726 Q 369 732 358 738 C 333 755 317 762 324 733 Q 339 709 331 327 L 329 292 Q 317 94 329 74 Q 332 67 340 58 Q 350 45 361 61 Q 385 106 380 152 Q 377 182 377 317 L 377 344 Z","M 228 556 Q 267 566 298 572 Q 320 578 310 589 Q 298 602 274 602 Q 255 602 229 592 C 201 581 199 549 228 556 Z","M 224 420 Q 263 430 294 436 Q 316 442 306 453 Q 294 466 270 466 Q 251 466 225 456 C 197 445 195 413 224 420 Z","M 377 317 Q 410 341 410 348 Q 404 354 392 350 Q 385 349 377 344 L 331 327 Q 277 309 221 289 L 180 275 Q 152 268 126 258 Q 107 251 76 251 Q 63 250 62 239 Q 61 226 70 218 Q 92 202 126 185 Q 136 182 148 192 Q 178 217 329 292 L 377 317 Z","M 494 635 Q 533 662 628 734 Q 647 750 671 761 Q 693 771 682 789 Q 669 805 642 821 Q 617 834 604 831 Q 591 830 596 816 Q 600 783 538 715 Q 510 684 479 649 C 459 627 469 618 494 635 Z","M 590 457 Q 557 439 522 418 Q 504 408 496 410 Q 489 414 490 432 Q 491 574 499 610 Q 502 626 494 635 L 479 649 Q 463 662 451 663 Q 439 666 434 661 Q 425 654 436 643 Q 464 588 451 441 Q 445 398 433 380 Q 421 361 429 341 Q 439 313 454 301 Q 464 294 475 312 Q 502 346 589 427 C 611 447 616 471 590 457 Z","M 589 427 Q 577 283 436 142 Q 426 132 438 131 Q 451 132 480 151 Q 526 182 559 224 Q 634 311 638 462 Q 638 562 648 596 Q 654 614 638 620 Q 587 644 566 632 Q 554 626 563 613 Q 593 573 590 457 L 589 427 Z","M 762 589 Q 820 611 861 623 Q 870 624 872 622 Q 882 612 881 579 Q 882 491 865 450 Q 853 422 829 423 Q 810 427 795 433 Q 771 440 787 417 Q 824 378 840 348 Q 859 332 873 347 Q 924 389 936 534 Q 936 603 953 631 Q 963 644 957 652 Q 947 662 898 677 Q 879 683 863 669 Q 839 651 746 623 C 717 614 734 578 762 589 Z","M 703 -8 Q 707 -32 714 -41 Q 720 -48 727 -46 Q 740 -37 747 19 Q 754 98 753 178 Q 753 193 752 513 Q 752 552 762 589 C 767 610 767 610 746 623 Q 719 641 707 642 Q 695 646 680 638 Q 671 631 679 620 Q 700 568 703 557 Q 703 290 700 178 Q 699 39 703 -8 Z"],"medians":[[[122,726],[167,719],[384,768],[439,764]],[[173,690],[200,677],[206,654],[201,304],[183,289]],[[331,731],[353,713],[356,699],[350,64]],[[235,562],[241,574],[257,582],[302,582]],[[231,426],[237,438],[253,446],[298,446]],[[75,238],[130,223],[381,331],[405,347]],[[603,822],[616,811],[630,783],[574,721],[495,650],[494,643]],[[441,653],[462,636],[473,618],[474,487],[468,407],[476,374],[525,395],[573,429],[585,450]],[[570,622],[602,604],[612,589],[615,454],[604,371],[586,314],[555,254],[501,187],[442,137]],[[758,622],[771,612],[884,649],[911,630],[906,505],[896,452],[880,413],[860,390],[831,400],[788,426]],[[687,629],[720,602],[729,569],[723,-37]]]},"天":{"strokes":["M 499 681 Q 581 697 671 713 Q 726 725 734 732 Q 744 741 739 750 Q 732 763 699 773 Q 666 780 562 747 Q 439 719 336 709 Q 294 703 324 684 Q 369 659 430 668 L 499 681 Z","M 509 439 Q 615 454 771 455 Q 843 455 848 465 Q 854 478 836 493 Q 781 532 739 524 Q 652 505 506 478 L 447 470 Q 323 452 181 432 Q 159 429 175 411 Q 208 381 250 391 Q 340 416 442 430 L 509 439 Z","M 506 478 Q 512 583 534 637 Q 540 650 530 658 Q 518 670 499 681 C 474 698 413 693 430 668 Q 455 637 455 606 Q 454 531 447 470 L 442 430 Q 412 253 320 176 Q 232 113 145 75 Q 130 71 127 66 Q 121 60 138 57 Q 214 51 362 143 Q 390 167 413 194 Q 470 267 494 405 L 506 478 Z","M 494 405 Q 629 144 722 51 Q 740 33 762 31 Q 847 30 920 27 Q 951 26 952 33 Q 953 42 920 59 Q 752 134 710 180 Q 601 294 515 430 Q 511 434 509 439 C 493 464 473 446 494 405 Z"],"medians":[[[326,698],[350,691],[403,691],[654,741],[700,747],[727,744]],[[179,421],[204,414],[238,414],[519,462],[749,490],[800,484],[839,472]],[[438,664],[485,643],[491,633],[466,401],[450,336],[424,268],[394,216],[340,158],[212,87],[134,63]],[[505,431],[510,408],[533,366],[596,270],[714,122],[771,78],[947,35]]]},"儿":{"strokes":["M 310 637 Q 340 577 311 357 Q 299 300 269 232 Q 236 163 146 80 Q 130 67 125 59 Q 122 50 136 50 Q 178 50 258 125 Q 354 224 386 446 Q 395 524 405 602 Q 412 627 389 639 Q 334 669 315 667 Q 293 663 310 637 Z","M 979 84 Q 954 144 939 247 Q 936 265 930 272 Q 920 279 916 262 Q 903 201 887 155 Q 880 124 852 105 Q 825 78 707 87 Q 641 96 622 132 Q 595 201 620 515 Q 627 621 641 666 Q 653 697 566 747 Q 547 760 526 749 Q 513 742 536 711 Q 564 671 565 570 Q 565 489 557 329 Q 542 128 591 71 Q 630 32 708 20 Q 753 16 816 16 Q 895 17 953 42 Q 993 54 979 84 Z"],"medians":[[[317,651],[326,648],[363,606],[351,422],[330,317],[293,219],[259,165],[191,94],[134,59]],[[535,738],[564,719],[598,671],[580,233],[590,142],[613,93],[659,65],[704,53],[744,51],[839,55],[905,80],[917,89],[922,130],[925,264]]]},"先":{"strokes":["M 365 586 Q 368 598 406 663 Q 415 676 399 688 Q 354 718 332 710 Q 322 707 325 693 Q 343 618 271 511 Q 268 511 240 468 Q 233 452 247 458 Q 290 471 351 562 L 365 586 Z","M 538 574 Q 700 613 707 619 Q 717 628 711 636 Q 704 648 674 655 Q 643 659 613 647 Q 579 635 542 623 L 489 608 Q 429 595 365 586 C 335 582 323 574 351 562 Q 387 543 463 557 Q 473 560 488 562 L 538 574 Z","M 526 433 Q 532 506 538 574 L 542 623 Q 546 695 567 784 Q 571 794 550 811 Q 514 830 489 836 Q 473 840 464 831 Q 457 824 464 807 Q 486 774 486 752 Q 489 683 489 608 L 488 562 Q 487 498 482 425 C 480 395 524 403 526 433 Z","M 570 401 Q 592 404 812 419 Q 833 420 837 428 Q 841 441 825 453 Q 771 489 733 480 Q 654 459 526 433 L 482 425 Q 346 401 191 375 Q 170 372 187 355 Q 217 328 257 338 Q 368 375 520 395 L 570 401 Z","M 388 341 Q 388 227 260 111 Q 257 110 255 107 Q 219 73 134 18 Q 125 11 131 7 Q 162 -5 263 57 Q 357 111 432 250 Q 445 272 462 293 Q 472 302 467 313 Q 463 325 433 345 Q 412 361 402 359 Q 389 358 388 341 Z","M 974 49 Q 956 101 947 192 Q 946 208 938 214 Q 929 220 925 198 Q 906 87 890 67 Q 857 31 729 31 Q 659 32 628 45 Q 603 58 596 76 Q 572 143 590 261 Q 594 306 607 332 Q 622 371 570 401 C 546 419 508 422 520 395 Q 544 353 539 295 Q 533 79 563 34 Q 606 -32 831 -22 Q 919 -18 955 0 Q 986 16 974 49 Z"],"medians":[[[336,698],[365,666],[341,592],[298,519],[249,467]],[[358,566],[478,582],[653,630],[701,629]],[[476,821],[515,789],[524,768],[507,459],[488,433]],[[189,365],[246,360],[449,403],[736,447],[788,445],[826,434]],[[404,343],[422,311],[421,298],[387,225],[343,160],[305,119],[243,67],[175,26],[136,12]],[[527,391],[564,369],[573,352],[560,214],[561,139],[580,53],[616,23],[695,6],[772,3],[877,16],[925,37],[933,98],[935,205]]]},"我":{"strokes":["M 350 571 Q 380 593 449 614 Q 465 615 468 623 Q 471 633 458 643 Q 439 656 396 668 Q 381 674 370 672 Q 363 668 363 657 Q 364 621 200 527 Q 196 518 201 516 Q 213 516 290 546 Q 303 550 316 556 L 350 571 Z","M 584 466 Q 666 485 734 497 Q 746 496 754 511 Q 755 524 729 533 Q 693 554 622 527 Q 598 520 575 511 L 537 499 Q 518 495 500 488 Q 442 472 386 457 L 337 446 Q 327 446 179 416 Q 148 409 173 392 Q 212 365 241 376 Q 287 389 339 404 L 387 416 Q 460 438 545 457 L 584 466 Z","M 386 457 Q 387 493 398 517 Q 405 535 390 548 Q 371 564 350 571 C 323 583 303 583 316 556 Q 315 556 316 555 Q 338 519 337 478 Q 337 462 337 446 L 339 404 Q 340 343 339 289 L 338 241 Q 337 180 334 133 Q 333 115 323 109 Q 317 105 250 119 Q 238 122 239 114 Q 240 108 249 100 Q 309 42 328 6 Q 341 -10 357 3 Q 390 36 390 126 Q 387 169 387 265 L 387 306 Q 387 355 387 416 L 386 457 Z","M 339 289 Q 254 261 161 229 Q 139 222 101 221 Q 86 220 85 207 Q 84 192 94 184 Q 119 166 157 147 Q 169 144 182 154 Q 239 199 338 241 L 387 265 Q 477 314 484 318 Q 499 327 498 337 Q 492 343 479 340 Q 434 324 387 306 L 339 289 Z","M 635 195 Q 690 75 797 -14 Q 876 -62 898 -47 Q 920 -37 914 3 Q 905 34 899 152 Q 900 174 894 178 Q 890 179 884 160 Q 857 75 838 60 Q 823 56 785 88 Q 710 155 670 226 L 644 279 Q 599 381 584 466 L 575 511 Q 547 659 576 752 Q 586 779 543 805 Q 509 827 489 825 Q 470 824 479 795 Q 503 752 507 707 Q 517 601 537 499 L 545 457 Q 573 334 612 245 L 635 195 Z","M 612 245 Q 558 197 452 138 Q 442 132 448 128 Q 455 124 468 126 Q 523 135 574 160 Q 608 175 635 195 L 670 226 Q 706 260 747 317 Q 762 336 778 354 Q 788 361 785 374 Q 781 386 753 410 Q 734 428 723 428 Q 708 427 707 411 Q 701 354 644 279 L 612 245 Z","M 687 669 Q 718 648 754 623 Q 770 613 786 615 Q 798 618 801 632 Q 802 648 789 678 Q 780 697 746 708 Q 665 726 651 715 Q 647 711 651 697 Q 655 687 687 669 Z"],"medians":[[[458,627],[392,631],[336,588],[274,552],[258,550],[253,542],[220,530],[212,532],[203,522]],[[174,404],[215,398],[241,402],[672,514],[742,512]],[[323,556],[351,542],[365,522],[361,116],[340,67],[246,113]],[[100,206],[124,195],[163,189],[492,334]],[[492,807],[537,760],[538,627],[569,435],[612,299],[676,170],[717,112],[779,48],[817,22],[859,12],[880,78],[891,140],[886,147],[894,173]],[[723,412],[737,365],[664,259],[594,198],[489,142],[454,132]],[[657,710],[750,668],[781,634]]]},"他":{"strokes":["M 250 530 Q 287 585 330 658 Q 354 707 377 731 Q 386 743 381 756 Q 377 769 346 791 Q 318 809 299 808 Q 280 805 289 783 Q 305 752 293 724 Q 236 568 86 372 Q 76 362 74 354 Q 71 344 85 346 Q 118 355 224 495 L 250 530 Z","M 224 495 Q 243 435 245 429 Q 244 428 245 425 Q 251 260 220 131 Q 208 80 242 41 Q 243 38 246 36 Q 262 20 274 46 Q 289 86 288 131 Q 284 393 292 451 Q 299 478 290 488 Q 266 513 250 530 C 229 552 215 524 224 495 Z","M 468 401 Q 507 423 573 456 L 618 479 Q 672 507 742 542 Q 760 549 765 539 Q 772 526 760 488 Q 745 436 725 372 Q 715 330 687 344 Q 668 353 650 360 Q 637 364 638 356 Q 642 344 698 279 Q 717 251 737 272 Q 777 312 791 377 Q 806 434 820 491 Q 830 527 860 557 Q 873 573 858 585 Q 839 598 789 608 Q 770 612 756 599 Q 726 571 668 540 Q 646 528 621 515 L 576 493 Q 477 451 475 448 L 423 426 Q 368 405 333 393 Q 320 392 319 381 Q 318 374 361 362 Q 385 355 422 376 L 468 401 Z","M 573 456 Q 567 368 560 302 Q 560 274 567 252 Q 573 240 582 246 Q 600 261 610 381 Q 613 432 618 479 L 621 515 Q 633 689 644 729 Q 654 748 641 761 Q 626 777 598 791 Q 576 801 552 792 Q 540 785 554 767 Q 581 713 581 592 Q 580 547 576 493 L 573 456 Z","M 960 171 Q 944 223 938 313 Q 937 329 930 334 Q 921 340 917 319 Q 898 210 880 191 Q 838 143 661 143 Q 564 147 523 164 Q 487 183 480 207 Q 453 273 468 401 L 475 448 Q 479 479 489 498 Q 501 529 482 546 Q 431 583 416 579 Q 401 573 408 556 Q 427 519 424 463 Q 423 444 423 426 L 422 376 Q 421 240 432 203 Q 444 157 478 133 Q 548 82 789 95 Q 898 102 941 126 Q 972 139 960 171 Z"],"medians":[[[300,793],[317,780],[338,747],[308,679],[201,496],[136,410],[83,355]],[[250,521],[267,436],[266,292],[252,106],[258,46]],[[326,383],[378,384],[429,404],[756,569],[782,572],[804,560],[768,406],[739,327],[715,309],[677,329],[645,356]],[[562,780],[583,769],[606,740],[603,552],[576,254]],[[420,566],[442,543],[457,515],[441,364],[444,266],[453,212],[473,171],[509,143],[601,121],[710,117],[817,126],[895,150],[916,163],[927,326]]]},"妈":{"strokes":["M 319 161 Q 353 133 395 87 Q 411 71 420 70 Q 429 70 435 81 Q 442 91 438 122 Q 432 156 349 204 L 307 228 Q 285 241 257 256 Q 236 266 239 288 Q 258 352 276 416 L 286 456 Q 308 546 328 636 Q 335 684 354 709 Q 366 731 358 744 Q 345 762 297 788 Q 276 800 260 791 Q 247 784 257 767 Q 290 719 241 447 L 233 402 Q 230 392 228 378 Q 218 326 195 287 Q 185 265 205 248 Q 248 223 284 192 L 319 161 Z","M 284 192 Q 281 189 279 185 Q 245 140 144 68 Q 131 58 143 56 Q 215 49 319 161 L 349 204 Q 391 291 404 342 Q 404 384 424 437 Q 428 455 438 471 Q 448 489 432 498 Q 384 534 358 526 Q 345 522 351 507 Q 360 491 361 472 L 361 442 Q 361 430 360 416 Q 357 326 307 228 L 284 192 Z","M 361 472 Q 324 465 286 456 L 241 447 Q 180 437 116 424 Q 95 420 63 423 Q 50 423 47 414 Q 44 401 52 393 Q 71 375 101 354 Q 111 350 123 357 Q 183 393 233 402 L 276 416 Q 316 429 361 442 C 390 450 390 478 361 472 Z","M 723 412 Q 747 437 767 617 Q 779 672 814 706 Q 832 725 814 739 Q 795 755 740 777 Q 725 784 665 766 Q 644 766 561 741 Q 515 728 486 723 Q 470 722 467 716 Q 463 712 481 700 Q 515 684 536 693 Q 581 709 685 728 Q 703 729 710 727 Q 726 720 721 671 Q 703 490 691 453 Q 682 426 698 409 C 709 388 709 388 723 412 Z","M 698 409 Q 652 403 585 389 Q 561 385 561 405 Q 564 567 580 605 Q 586 621 579 632 Q 563 648 539 659 Q 523 666 514 658 Q 507 654 515 642 Q 533 603 514 412 Q 510 396 506 378 Q 500 359 514 343 Q 533 327 552 339 Q 571 352 610 360 Q 691 379 776 385 Q 807 386 819 374 Q 829 362 816 321 Q 807 252 793 179 Q 784 124 758 87 Q 748 75 724 78 Q 690 87 662 94 Q 646 98 647 91 Q 647 85 656 78 Q 710 27 729 -8 Q 738 -27 756 -18 Q 820 18 834 88 Q 855 185 871 294 Q 878 330 898 360 Q 911 376 899 388 Q 883 409 847 430 Q 826 442 798 430 Q 762 417 729 413 Q 725 413 723 412 L 698 409 Z","M 425 224 Q 412 223 409 214 Q 405 204 421 192 Q 463 162 505 178 Q 625 218 752 238 Q 770 239 770 248 Q 771 261 752 270 Q 724 283 701 277 Q 509 234 425 224 Z"],"medians":[[[267,778],[292,759],[313,726],[259,427],[216,272],[232,251],[345,176],[396,133],[420,84]],[[361,514],[391,489],[398,476],[372,322],[332,223],[304,179],[267,138],[202,87],[149,62]],[[61,409],[111,389],[161,407],[335,450],[355,465]],[[473,714],[518,709],[701,753],[737,745],[765,717],[747,656],[724,488],[703,421]],[[521,650],[531,645],[552,616],[536,401],[541,370],[579,370],[798,407],[838,400],[861,373],[844,308],[816,143],[795,77],[783,58],[755,36],[656,87]],[[421,210],[472,201],[718,256],[758,251]]]},"看":{"strokes":["M 493 738 Q 622 771 657 772 Q 675 771 679 777 Q 685 787 674 800 Q 629 848 588 853 Q 581 850 578 839 Q 574 808 393 748 Q 347 735 291 719 Q 284 712 289 708 Q 307 702 428 726 Q 435 727 444 728 L 493 738 Z","M 478 589 Q 554 605 635 618 Q 690 630 698 637 Q 707 644 703 652 Q 696 664 668 672 Q 640 679 610 668 Q 553 650 495 636 L 429 624 Q 377 617 318 611 Q 282 607 307 590 Q 346 563 401 576 Q 407 577 414 577 L 478 589 Z","M 427 456 Q 463 474 691 483 Q 746 486 809 487 Q 890 487 896 497 Q 902 510 884 525 Q 821 568 756 549 Q 650 528 486 500 Q 464 497 442 492 L 380 484 Q 256 468 117 448 Q 95 445 112 427 Q 127 412 146 407 Q 168 401 186 407 Q 271 432 364 447 L 427 456 Z","M 391 383 Q 410 420 427 456 L 442 492 Q 460 540 478 589 L 495 636 Q 495 637 496 637 Q 503 656 515 676 Q 527 688 523 703 Q 513 722 493 738 C 471 759 442 758 444 728 Q 450 692 434 642 Q 431 635 429 624 L 414 577 Q 398 529 380 484 L 364 447 Q 295 278 154 141 Q 118 104 82 69 Q 75 65 71 58 Q 67 48 77 47 Q 110 46 222 146 Q 252 176 283 212 Q 331 273 374 350 L 391 383 Z","M 417 368 Q 405 378 391 383 C 366 394 369 380 374 350 Q 402 194 368 76 Q 353 27 386 -8 Q 396 -21 405 -8 Q 415 4 420 26 L 426 59 Q 429 89 430 127 L 430 152 Q 430 189 431 228 L 431 254 Q 431 317 435 337 C 437 353 437 353 417 368 Z","M 604 46 Q 637 9 660 -28 Q 670 -46 681 -45 Q 697 -44 711 -9 Q 727 30 723 76 Q 713 157 702 306 Q 701 337 716 360 Q 725 373 715 382 Q 696 401 644 424 Q 625 433 611 423 Q 554 396 417 368 C 388 362 405 332 435 337 Q 453 338 597 372 Q 619 376 631 368 Q 650 352 651 79 Q 651 78 651 76 Q 648 66 640 63 C 624 38 589 63 604 46 Z","M 431 228 Q 435 227 444 228 Q 526 243 587 251 Q 609 255 601 268 Q 591 283 565 287 Q 540 290 431 254 C 403 245 401 231 431 228 Z","M 430 127 Q 436 126 448 127 Q 530 140 590 148 Q 614 152 605 164 Q 595 179 569 183 Q 547 187 430 152 C 401 143 400 129 430 127 Z","M 420 26 Q 426 26 432 27 Q 487 39 604 46 C 634 48 652 49 640 63 Q 636 70 616 84 Q 601 93 572 86 Q 493 68 426 59 C 396 55 390 24 420 26 Z"],"medians":[[[670,784],[605,805],[499,761],[389,730],[293,713]],[[309,602],[334,595],[388,595],[646,648],[691,648]],[[115,437],[167,429],[515,490],[793,521],[851,515],[888,504]],[[451,723],[483,697],[481,687],[410,484],[349,355],[277,243],[231,188],[148,106],[80,56]],[[395,374],[406,327],[409,264],[407,160],[393,37],[396,-4]],[[428,367],[437,359],[456,358],[629,399],[655,386],[673,367],[687,67],[675,31],[613,43]],[[438,235],[448,245],[523,262],[556,267],[591,262]],[[434,133],[447,144],[527,159],[573,165],[595,158]],[[426,31],[440,45],[477,52],[584,67],[632,64]]]},"书":{"strokes":["M 681 421 Q 708 524 748 557 Q 766 576 750 596 Q 674 654 614 629 Q 572 616 534 604 L 483 593 Q 398 578 312 571 Q 294 570 295 560 Q 298 550 318 544 Q 345 531 383 542 Q 431 551 482 559 L 534 568 Q 570 575 607 582 Q 635 588 646 576 Q 658 566 655 543 Q 645 474 629 418 C 621 389 673 392 681 421 Z","M 531 375 Q 769 399 794 379 Q 801 372 800 357 Q 760 191 741 170 Q 731 154 714 161 Q 683 167 649 174 Q 619 178 640 158 Q 701 103 726 65 Q 733 49 749 56 Q 779 72 807 151 Q 853 319 877 339 Q 896 361 889 370 Q 882 386 826 427 Q 807 445 788 439 Q 754 429 694 423 Q 687 423 681 421 L 629 418 Q 577 415 531 410 L 478 405 Q 375 398 323 385 Q 245 372 188 368 Q 161 367 156 355 Q 153 348 173 335 Q 210 310 246 322 Q 319 346 453 367 Q 463 368 477 369 L 531 375 Z","M 472 -11 Q 478 -39 485 -49 Q 491 -56 499 -54 Q 514 -45 523 20 Q 535 123 532 224 Q 529 267 531 375 L 531 410 Q 531 480 534 568 L 534 604 Q 534 671 551 757 Q 555 776 539 787 Q 505 811 487 814 Q 474 820 456 810 Q 446 801 454 789 Q 484 741 484 647 Q 483 622 483 593 L 482 559 Q 481 489 478 405 L 477 369 Q 464 71 472 -11 Z","M 739 695 Q 764 670 790 642 Q 802 629 817 628 Q 827 628 833 641 Q 837 654 831 684 Q 825 711 737 741 Q 722 745 716 743 Q 712 739 712 727 Q 715 717 739 695 Z"],"medians":[[[304,560],[359,556],[525,583],[628,609],[660,605],[699,574],[666,457],[660,443],[635,424]],[[165,353],[233,345],[431,384],[705,407],[789,411],[818,398],[841,362],[789,196],[760,135],[739,118],[641,168]],[[465,799],[499,773],[511,756],[512,738],[495,-44]],[[721,737],[797,680],[816,646]]]},"吃":{"strokes":["M 145 546 Q 133 552 105 557 Q 92 561 89 555 Q 82 549 91 533 Q 122 457 138 334 Q 139 297 160 272 Q 178 250 183 265 Q 192 289 186 331 L 181 363 Q 162 484 158 518 C 155 542 155 542 145 546 Z","M 317 391 Q 332 499 360 531 Q 382 559 358 572 Q 337 582 308 600 Q 287 612 247 583 Q 217 568 145 546 C 116 537 130 508 158 518 Q 158 519 162 520 Q 208 533 246 544 Q 273 551 280 541 Q 289 534 281 492 Q 274 446 264 392 C 259 362 313 361 317 391 Z","M 186 331 Q 225 344 328 363 Q 338 364 338 373 Q 338 380 317 391 C 294 404 292 403 264 392 Q 218 374 181 363 C 152 354 157 322 186 331 Z","M 525 594 Q 556 637 578 683 Q 606 741 634 787 Q 644 803 627 818 Q 570 851 548 845 Q 535 842 539 826 Q 563 715 445 559 Q 418 532 388 490 Q 381 472 397 478 Q 439 490 506 571 L 525 594 Z","M 506 571 Q 515 562 554 554 Q 578 551 674 572 Q 821 611 824 612 Q 834 621 828 631 Q 819 644 786 651 Q 752 657 718 642 Q 676 626 631 614 Q 582 602 525 594 C 495 590 481 587 506 571 Z","M 455 390 Q 439 387 437 379 Q 436 372 444 368 Q 481 361 514 369 Q 536 382 565 390 Q 589 396 591 389 Q 594 383 557 325 Q 398 115 487 36 Q 488 36 491 33 Q 525 5 597 -11 Q 760 -50 946 31 Q 976 43 970 65 Q 954 128 949 226 Q 945 241 938 241 Q 932 242 925 225 Q 915 189 903 150 Q 887 95 841 76 Q 798 52 698 48 Q 598 44 560 62 Q 526 78 514 112 Q 498 187 618 320 Q 655 363 692 381 Q 717 394 709 407 Q 702 423 648 451 Q 627 464 599 449 Q 523 406 455 390 Z"],"medians":[[[98,547],[124,524],[130,511],[172,271]],[[157,526],[167,536],[196,547],[285,573],[322,546],[295,417],[271,399]],[[189,337],[199,352],[270,373],[329,372]],[[551,832],[586,791],[550,687],[533,650],[484,575],[399,489]],[[513,575],[636,588],[766,625],[805,627],[820,621]],[[446,377],[504,385],[587,417],[621,416],[637,403],[615,361],[515,222],[486,141],[485,106],[500,69],[530,43],[566,28],[653,13],[754,15],[829,30],[889,54],[917,73],[938,234]]]},"饭":{"strokes":["M 259 579 Q 341 729 351 738 Q 360 750 354 764 Q 350 777 318 799 Q 288 815 269 815 Q 250 811 259 789 Q 277 756 265 727 Q 205 553 53 349 Q 43 337 41 331 Q 38 318 53 322 Q 119 349 250 565 L 259 579 Z","M 250 565 Q 265 555 340 570 Q 376 585 381 577 Q 385 574 381 566 Q 356 499 337 467 Q 331 454 330 448 Q 329 438 340 444 Q 352 450 405 514 Q 438 554 470 578 Q 486 588 475 600 Q 462 610 426 629 Q 410 633 397 623 Q 387 619 310 591 Q 288 584 259 579 C 229 574 225 573 250 565 Z","M 302 405 Q 308 418 298 429 Q 276 451 254 463 Q 236 470 227 466 Q 217 460 225 445 Q 258 369 237 208 Q 233 160 192 112 Q 180 97 187 75 Q 196 48 208 37 Q 221 28 233 45 Q 249 72 389 185 Q 407 197 412 206 Q 416 216 406 216 Q 390 215 291 163 Q 281 157 280 166 Q 293 275 296 359 Q 297 384 302 405 Z","M 593 603 Q 686 634 736 662 Q 779 684 817 694 Q 833 695 837 704 Q 840 714 827 725 Q 767 761 731 757 Q 724 753 724 741 Q 725 710 578 619 C 553 603 565 593 593 603 Z","M 575 424 Q 588 569 592 589 Q 593 596 593 603 C 594 611 594 611 578 619 Q 532 644 516 642 Q 497 638 512 616 Q 528 586 529 547 Q 533 493 521 383 Q 514 308 475 220 Q 439 141 356 71 Q 341 58 338 52 Q 337 45 348 45 Q 387 45 460 120 Q 544 210 572 405 L 575 424 Z","M 736 193 Q 773 244 818 385 Q 828 413 847 433 Q 865 451 851 463 Q 838 475 805 484 Q 787 488 717 458 Q 633 434 582 426 Q 578 426 575 424 C 546 418 543 413 572 405 Q 576 405 579 403 Q 616 390 663 407 Q 727 432 738 432 Q 763 431 758 403 Q 743 319 699 230 L 676 196 Q 610 118 503 80 Q 490 74 502 68 Q 508 62 548 65 Q 629 74 707 156 L 736 193 Z","M 707 156 Q 761 87 809 32 Q 824 14 847 15 Q 974 27 982 38 Q 986 44 976 47 Q 823 111 736 193 L 699 230 Q 671 261 637 300 Q 627 313 612 315 Q 587 316 579 308 Q 576 302 585 297 Q 615 281 676 196 L 707 156 Z"],"medians":[[[271,799],[288,786],[311,753],[256,627],[155,457],[91,371],[50,331]],[[255,567],[367,596],[396,597],[419,588],[371,495],[337,450]],[[234,455],[256,433],[270,404],[269,285],[253,165],[258,130],[297,139],[405,208]],[[826,708],[809,714],[756,714],[718,683],[631,632],[599,619],[591,624]],[[518,628],[555,596],[558,586],[553,439],[527,295],[502,224],[464,156],[399,86],[346,52]],[[577,409],[670,425],[733,450],[756,451],[797,440],[759,298],[726,226],[693,177],[600,101],[536,76],[509,73]],[[586,305],[620,293],[730,164],[844,60],[977,41]]]},"写":{"strokes":["M 306 718 Q 306 719 306 720 Q 293 745 279 755 Q 257 771 256 742 Q 260 712 238 672 Q 187 603 188 593 Q 182 571 207 527 Q 225 499 246 530 Q 265 560 278 603 Q 293 657 307 691 L 306 718 Z","M 307 691 Q 328 675 377 683 Q 465 711 671 730 Q 699 733 711 730 Q 729 723 728 715 Q 728 709 683 638 Q 676 625 681 620 Q 688 616 705 626 Q 766 660 813 670 Q 853 680 853 689 Q 852 699 783 759 Q 761 780 687 768 Q 659 765 402 730 Q 356 723 308 720 Q 307 720 306 718 C 276 713 280 703 307 691 Z","M 426 496 Q 475 484 516 496 Q 672 535 676 537 Q 686 547 680 555 Q 671 568 640 574 Q 607 580 575 565 Q 544 553 507 544 Q 473 537 434 529 C 405 523 397 503 426 496 Z","M 387 308 Q 471 353 680 366 Q 705 367 714 359 Q 733 340 727 301 Q 702 102 661 70 Q 649 64 566 94 Q 550 103 547 94 Q 546 84 565 67 Q 608 18 625 -21 Q 644 -52 668 -33 Q 720 1 732 28 Q 750 68 788 276 Q 795 319 815 339 Q 831 355 824 367 Q 793 398 749 413 Q 731 419 655 405 Q 568 399 427 367 Q 400 363 406 380 Q 416 447 426 496 L 434 529 Q 441 565 452 588 Q 459 604 449 616 Q 433 632 416 639 Q 392 649 383 644 Q 374 638 380 625 Q 401 588 365 413 Q 362 397 328 361 Q 316 346 325 333 Q 335 321 357 305 Q 369 295 387 308 Z","M 407 180 Q 435 183 463 188 Q 541 200 610 196 Q 632 195 637 204 Q 643 217 631 226 Q 601 248 560 263 Q 547 267 523 258 Q 480 246 357 222 Q 293 212 261 204 Q 225 195 171 191 Q 158 190 158 180 Q 159 168 177 157 Q 216 133 252 145 Q 294 163 407 180 Z"],"medians":[[[268,748],[281,716],[279,695],[228,582],[225,533]],[[314,712],[328,702],[366,703],[495,728],[699,752],[745,743],[759,733],[773,707],[686,625]],[[435,500],[451,511],[524,521],[621,550],[672,546]],[[389,634],[412,612],[420,594],[373,347],[428,346],[542,372],[692,389],[735,383],[768,354],[730,141],[709,73],[690,39],[659,20],[554,91]],[[169,180],[194,171],[239,170],[320,191],[551,230],[625,212]]]},"呢":{"strokes":["M 166 606 Q 153 613 120 622 Q 107 626 103 622 Q 96 615 104 598 Q 132 522 141 400 Q 142 363 160 337 Q 176 313 184 329 Q 191 348 191 382 L 188 417 Q 175 541 174 576 C 173 603 173 603 166 606 Z","M 326 448 Q 344 551 372 582 Q 394 610 370 624 Q 304 657 303 657 Q 293 657 282 651 Q 245 626 166 606 C 137 598 146 565 174 576 Q 184 582 260 598 Q 285 604 291 594 Q 300 587 292 545 Q 283 499 272 443 C 266 414 321 418 326 448 Z","M 191 382 Q 233 397 346 413 Q 356 414 357 424 Q 357 431 326 448 C 312 456 301 452 272 443 Q 224 428 188 417 C 159 408 163 372 191 382 Z","M 746 587 Q 774 672 809 699 Q 825 717 811 735 Q 795 748 742 773 Q 724 780 702 772 Q 630 741 503 714 C 474 708 489 677 518 683 Q 614 704 710 724 Q 711 724 715 721 Q 728 705 693 589 C 684 560 736 559 746 587 Z","M 490 508 Q 502 508 515 509 Q 593 531 761 553 Q 771 554 772 564 Q 772 571 746 587 C 728 599 722 597 693 589 Q 582 558 495 542 C 466 536 460 508 490 508 Z","M 503 714 Q 457 742 443 740 Q 422 739 436 715 Q 467 652 426 428 Q 411 337 354 232 Q 314 154 194 59 Q 178 47 175 41 Q 172 34 184 34 Q 227 31 321 115 Q 447 236 490 508 L 495 542 Q 502 593 509 650 Q 515 669 517 681 Q 517 682 518 683 C 523 702 523 702 503 714 Z","M 569 248 Q 651 288 700 317 Q 785 372 823 381 Q 847 388 838 409 Q 828 428 802 448 Q 780 466 766 465 Q 753 465 755 450 Q 755 414 652 335 Q 612 305 572 271 C 549 252 542 235 569 248 Z","M 959 82 Q 940 137 927 233 Q 926 249 917 254 Q 910 258 906 238 Q 896 120 879 97 Q 849 61 714 60 Q 641 61 610 74 Q 582 87 576 106 Q 558 161 569 248 L 572 271 Q 578 326 592 354 Q 605 384 586 401 Q 537 440 520 436 Q 505 430 512 413 Q 531 376 526 320 Q 516 116 541 72 Q 569 30 655 16 Q 718 6 817 11 Q 907 15 942 34 Q 973 50 959 82 Z"],"medians":[[[109,615],[141,584],[144,571],[173,336]],[[174,584],[184,596],[198,601],[291,625],[307,621],[333,598],[303,471],[278,450]],[[194,388],[206,405],[270,422],[321,429],[348,422]],[[513,713],[527,702],[715,750],[739,742],[762,714],[727,614],[700,600]],[[496,513],[511,527],[699,567],[739,569],[762,563]],[[442,727],[467,706],[480,684],[476,598],[455,445],[434,358],[412,297],[371,216],[319,144],[252,81],[182,41]],[[765,454],[774,444],[783,409],[684,332],[584,268],[577,253]],[[524,422],[561,373],[550,306],[543,199],[551,113],[563,81],[600,53],[649,40],[758,35],[846,43],[912,68],[919,119],[916,246]]]}};
+</script>
+<script>
+
+/* ---- a_core.js ---- */
+'use strict';
+/* ============ ДАННЫЕ ============ */
+const WORDS = [
+ {id:1, zh:'姐姐', py:'jiějie', pos:'сущ.', ru:'старшая сестра', rs:'старшая сестра', em:'👧'},
+ {id:2, zh:'还有', py:'háiyǒu', pos:'нареч.', ru:'ещё, также, к тому же', rs:'ещё, также', em:'➕'},
+ {id:3, zh:'很多', py:'hěnduō', pos:'словосоч.', ru:'очень много', rs:'очень много', em:'📚'},
+ {id:4, zh:'贺卡', py:'hèkǎ', pos:'сущ.', ru:'поздравительная открытка', rs:'открытка', em:'💌'},
+ {id:5, zh:'手套', py:'shǒutào', pos:'сущ.', ru:'перчатки, рукавицы', rs:'перчатки', em:'🧤'},
+ {id:6, zh:'破', py:'pò', pos:'гл., прил.', ru:'рваться, ломаться, портиться; рваный', rs:'рваться, портиться; рваный', em:'🕳️'},
+ {id:7, zh:'围巾', py:'wéijīn', pos:'сущ.', ru:'шарф', rs:'шарф', em:'🧣'},
+ {id:8, zh:'丢', py:'diū', pos:'гл.', ru:'терять, утрачивать', rs:'терять', em:'🔍'},
+ {id:9, zh:'条', py:'tiáo', pos:'сущ., счётное слово', ru:'полоса, лента; счётное слово для тонких вытянутых предметов (в том числе одежды, которая в сложенном виде напоминает полосу)', rs:'полоса; счётное слово для тонких вытянутых предметов', em:'📏'},
+ {id:10, zh:'知道', py:'zhīdào', pos:'гл.', ru:'знать, понимать', rs:'знать, понимать', em:'💡'},
+ {id:11, zh:'需要', py:'xūyào', pos:'гл.', ru:'нуждаться, надо', rs:'нуждаться, надо', em:'🤲'},
+ {id:12, zh:'上网', py:'shàngwǎng', pos:'словосоч.', ru:'заходить в Интернет, «сидеть» в Интернете', rs:'сидеть в Интернете', em:'🌐'},
+ {id:13, zh:'资料', py:'zīliào', pos:'сущ.', ru:'материал, данные', rs:'материал, данные', em:'📄'},
+ {id:14, zh:'正在', py:'zhèngzài', pos:'нареч.', ru:'как раз, здесь и сейчас', rs:'как раз, сейчас', em:'⏳'},
+ {id:15, zh:'聊天儿', py:'liáotiānr', pos:'словосоч.', ru:'общаться, болтать', rs:'болтать, общаться', em:'💬'},
+ {id:16, zh:'先', py:'xiān', pos:'нареч.', ru:'сперва, во-первых', rs:'сперва, во-первых', em:'1️⃣'}
+];
+
+/* ============ ХЕЛПЕРЫ ============ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+function E(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function zp(zh,py,cls=''){ return `<span class="zp ${cls}"><span class="py">${py}</span><span class="hz">${zh}</span></span>`; }
+function say(text){ try{ const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; u.rate=.8; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }
+let timers=[];
+function later(fn,ms){ const t=setTimeout(fn,ms); timers.push(t); return t; }
+function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+function confetti(n=40){ const em=['🎉','✨','⭐','🌸','🧧','🐼']; for(let i=0;i<n;i++){ const c=document.createElement('div'); c.className='confetti'; c.textContent=em[i%em.length]; c.style.left=Math.random()*100+'vw'; c.style.animationDelay=Math.random()*1.2+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),4500); } }
+
+/* состояние */
+const S = { written:{}, chars:{}, scores:{} };
+
+/* ============ СЛАЙДЫ И НАВИГАЦИЯ ============ */
+const slides = [];
+function slide(o){ slides.push(o); }
+let cur = 0;
+const SECS = {'Знакомство':0,'Новые слова':1,'Игры со словами':2,'Грамматика':3,'Практика':3,'Итоги':0};
+
+function renderDots(){
+  const d=$('#dots'); d.innerHTML='';
+  slides.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='dot'+(i===cur?' on':'');
+    b.title=(i+1)+'. '+(s.title||'');
+    b.onclick=()=>go(i);
+    d.appendChild(b);
+  });
+}
+function go(n){
+  clearTimers();
+  try{ speechSynthesis.cancel(); }catch(e){}
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  const s=slides[cur];
+  const stage=$('#stage'); stage.innerHTML='';
+  const wrap=E('<div class="slide"></div>'); stage.appendChild(wrap);
+  s.render(wrap);
+  $('#seclabel').textContent=s.section+' · '+s.title;
+  $('#pfill').style.width=((cur+1)/slides.length*100)+'%';
+  $('#prev').style.visibility=cur===0?'hidden':'visible';
+  $('#next').style.visibility=cur===slides.length-1?'hidden':'visible';
+  $('#next').classList.remove('pulse');
+  renderDots();
+  window.scrollTo(0,0);
+}
+$('#prev').onclick=()=>go(cur-1);
+$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  const t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
+  if(e.key==='ArrowRight') go(cur+1);
+  if(e.key==='ArrowLeft') go(cur-1);
+});
+
+/* тумблер пиньиня */
+(function(){
+  const t=$('#pytoggle');
+  try{ if(localStorage.getItem('zz_py')==='0'){ t.checked=false; } }catch(e){}
+  function apply(){ document.body.classList.toggle('nopy',!t.checked); try{ localStorage.setItem('zz_py',t.checked?'1':'0'); }catch(e){} }
+  t.addEventListener('change',apply); apply();
+})();
+
+/* ============ ЗАСТАВКА ============ */
+slide({title:'Что выучим', section:'Знакомство', render(w){
+  w.innerHTML=`<div class="hero">
+    <div class="big-zh">正在 · 在…呢</div>
+    <h1>Что происходит прямо сейчас?</h1>
+    <p class="lead">Сегодня научимся говорить по-китайски: «я <b>сейчас</b> читаю», «старшая сестра <b>сейчас</b> сидит в Интернете». Ничего заранее знать не нужно — начинаем с нуля.</p>
+    <div class="learn3">
+      <div class="lbox"><div class="emo">🃏</div><b>16 новых слов</b><span>карточки и письмо иероглифов по чертам</span></div>
+      <div class="lbox"><div class="emo">🎮</div><b>Игры со словами</b><span>пары, мемори, эмодзи</span></div>
+      <div class="lbox"><div class="emo">🧩</div><b>Грамматика</b><span>как сказать «делаю это прямо сейчас»</span></div>
+      <div class="lbox"><div class="emo">✍️</div><b>Практика</b><span>понимание, письмо, речь</span></div>
+    </div>
+    <div class="wordchips">${WORDS.map(x=>zp(x.zh,x.py)).join('')}</div>
+    <p class="mute">Совет: пиньинь можно включать и выключать тумблером справа вверху.</p>
+    <button class="btn big" id="go1">Поехали! →</button>
+  </div>`;
+  $('#go1',w).onclick=()=>go(1);
+}});
+
+/* ---- b_cards.js ---- */
+/* ============ КАРТОЧКИ СЛОВ (3 стороны) ============ */
+function strokeThumbs(ch){
+  const d=DATA[ch]; if(!d) return '';
+  const n=d.strokes.length; let out='';
+  for(let k=0;k<n;k++){
+    const prev=d.strokes.slice(0,k).map(p=>`<path d="${p}" fill="#b9ab9a"/>`).join('');
+    const m=d.medians[k][0];
+    out+=`<div class="sthumb"><svg viewBox="0 0 1024 1024" width="72" height="72">
+      <rect width="1024" height="1024" fill="#fffefb"/>
+      <g transform="scale(1,-1) translate(0,-900)">${prev}<path d="${d.strokes[k]}" fill="#c4262e"/></g>
+      <circle cx="${m[0]}" cy="${900-m[1]}" r="46" fill="none" stroke="#14a38b" stroke-width="22"/>
+    </svg><span>${k+1}</span></div>`;
+  }
+  return out;
+}
+
+function cardSlide(w, wd, i){
+  let side=0, busy=false, writer=null, ci=0, quizOn=false;
+  const chars=[...wd.zh];
+  w.innerHTML=`<div class="cardwrap">
+    <div class="cnt">Слово ${i+1} из ${WORDS.length} <span class="tag ok" id="wrtag" style="display:none">✓ прописано</span></div>
+    <div class="card side0" id="card"><div class="face" id="face"></div></div>
+    <div class="tabs" id="tabs">
+      <button data-s="0">1 · Слово</button><button data-s="1">2 · Перевод</button><button data-s="2">3 · Прописать</button>
+    </div>
+    <div class="mute" id="hint">Нажми на карточку, чтобы перевернуть</div>
+  </div>`;
+  const card=$('#card',w), face=$('#face',w), tabs=$$('#tabs button',w);
+  function refreshTag(){ $('#wrtag',w).style.display = S.written[wd.id] ? '' : 'none'; }
+  function draw(){
+    card.className='card side'+side;
+    tabs.forEach(b=>b.classList.toggle('on',+b.dataset.s===side));
+    $('#hint',w).style.visibility = side===2 ? 'hidden' : 'visible';
+    face.innerHTML='';
+    if(side===0) front(); else if(side===1) back(); else writePane();
+    refreshTag();
+  }
+  function flipTo(n){
+    if(busy||n===side) return; busy=true;
+    card.classList.add('turn');
+    later(()=>{ side=n; writer=null; draw(); card.classList.remove('turn'); busy=false; },180);
+  }
+  card.onclick=()=>{ if(side===2) return; flipTo(side===0?1:0); };
+  tabs.forEach(b=>b.onclick=()=>flipTo(+b.dataset.s));
+
+  function front(){
+    const cls=chars.length===1?'':(chars.length===2?'w2':'w3');
+    face.innerHTML=`<div class="word ${cls}">${zp(wd.zh,wd.py)}</div>
+      <button class="spk" title="Послушать">🔊</button>
+      <div class="tap">нажми на карточку — увидишь перевод</div>`;
+    $('.spk',face).onclick=e=>{ e.stopPropagation(); say(wd.zh); };
+  }
+  function back(){
+    face.innerHTML=`<div class="back-zh">${zp(wd.zh,wd.py)}</div>
+      <div class="back-em">${wd.em}</div>
+      <div class="back-ru ${wd.ru.length>50?'long':''}">${wd.ru}</div>
+      <div class="back-pos">${wd.pos}</div>
+      <button class="spk" title="Послушать">🔊</button>`;
+    $('.spk',face).onclick=e=>{ e.stopPropagation(); say(wd.zh); };
+  }
+  function writePane(){
+    face.innerHTML=`<div class="writepane">
+      <div class="wtabs" id="wtabs"></div>
+      <div class="wbox" id="wbox"></div>
+      <div class="wctl">
+        <button class="btn sm gold" id="bAnim">▶ Порядок черт</button>
+        <button class="btn sm" id="bQuiz">✍ Пропиши сам</button>
+        <label class="chk"><input type="checkbox" id="cOut" checked> контур-подсказка</label>
+      </div>
+      <div class="wstat" id="wstat">Посмотри, как пишется иероглиф, а потом проведи линии мышкой в том же порядке.</div>
+      <div class="strip" id="strip"></div>
+    </div>`;
+    const wt=$('#wtabs',face);
+    if(chars.length>1){
+      chars.forEach((c,k)=>{ const b=document.createElement('button'); b.textContent=c; b.onclick=()=>mount(k); wt.appendChild(b); });
+    }
+    $('#bAnim',face).onclick=animate;
+    $('#bQuiz',face).onclick=startQuiz;
+    $('#cOut',face).onchange=()=>{ if(!writer) return; $('#cOut',face).checked ? writer.showOutline() : writer.hideOutline(); };
+    mount(0);
+  }
+  function stat(t,bad){ const s=$('#wstat',face); if(!s) return; s.textContent=t; s.classList.toggle('bad',!!bad); }
+  function markTabs(){ $$('#wtabs button',face).forEach((b,k)=>{ b.classList.toggle('on',k===ci); b.classList.toggle('dn',!!S.chars[chars[k]]); }); }
+  function mount(k){
+    ci=k; quizOn=false;
+    const box=$('#wbox',face); box.innerHTML='';
+    const ch=chars[k];
+    writer=HanziWriter.create(box,ch,{
+      width:276,height:276,padding:14,
+      showOutline:$('#cOut',face).checked, showCharacter:true,
+      strokeAnimationSpeed:1.1, delayBetweenStrokes:260,
+      strokeColor:'#241a14', outlineColor:'#d9cdbb', highlightColor:'#c4262e', drawingColor:'#c4262e', drawingWidth:16,
+      showHintAfterMisses:2, leniency:1.15,
+      charDataLoader:(c,ok,bad)=>{ DATA[c]?ok(DATA[c]):bad(); }
+    });
+    $('#strip',face).innerHTML=strokeThumbs(ch);
+    markTabs();
+    stat(chars.length>1?`Иероглиф ${k+1} из ${chars.length}: ${ch}. Нажми «Порядок черт», потом «Пропиши сам».`:'Нажми «Порядок черт», потом «Пропиши сам».');
+  }
+  function animate(){
+    if(!writer) return; writer.cancelQuiz(); quizOn=false;
+    writer.animateCharacter({onComplete:()=>stat('Теперь твоя очередь: нажми «Пропиши сам».')});
+    stat('Смотри на порядок: сверху вниз, слева направо…');
+  }
+  function startQuiz(){
+    if(!writer) return;
+    quizOn=true; stat('Рисуй первый штрих — проведи линию мышкой (или пальцем).');
+    writer.quiz({
+      onMistake:()=>stat('Не тот штрих или не то направление — попробуй ещё раз.',true),
+      onCorrectStroke:d=>stat(`Штрих ${d.strokeNum+1} из ${d.strokeNum+d.strokesRemaining+1} — верно! ✓`),
+      onComplete:()=>{
+        const ch=chars[ci]; S.chars[ch]=true; markTabs();
+        const all=chars.every(c=>S.chars[c]);
+        if(all){
+          S.written[wd.id]=true; refreshTag();
+          stat('🎉 Прописано! Можно переходить к следующему слову.');
+          const nx=$('#next'); if(nx) nx.classList.add('pulse');
+        } else {
+          stat(`Отлично! Теперь второй иероглиф: выбери ${chars[(ci+1)%chars.length]} сверху.`);
+        }
+      }
+    });
+  }
+  draw();
+}
+WORDS.forEach((wd,i)=>slide({title:'Слово '+(i+1)+': '+wd.zh, section:'Новые слова', render(w){ cardSlide(w,wd,i); }}));
+
+/* ---- c_games.js ---- */
+/* ============ ИГРЫ СО СЛОВАМИ ============ */
+
+/* --- универсальное сопоставление пар --- */
+function matchSlide(w, cfg){
+  const per=8; let order=shuffle(WORDS), r=0;
+  function round(){
+    if(r%2===0) order=shuffle(WORDS);
+    const items=order.slice((r%2)*per,(r%2)*per+per);
+    let sel=null, found=0, errs=0;
+    w.innerHTML=`<h2>${cfg.title}</h2><p class="lead">${cfg.lead}</p>
+      <div class="mwrap"><div class="mcol" id="mL"></div><div class="mcol" id="mR"></div></div>
+      <div class="mstat">Найдено пар: <span id="mc">0</span> из ${items.length} · Ошибок: <span id="me">0</span></div>
+      <div id="mres"></div>`;
+    const mk=(wd,side)=>{
+      const b=document.createElement('button'); b.className='mbtn'; b.dataset.id=wd.id; b.dataset.s=side;
+      b.innerHTML = side==='L' ? cfg.L(wd) : cfg.R(wd);
+      b.onclick=()=>click(b); return b;
+    };
+    shuffle(items).forEach(x=>$('#mL',w).appendChild(mk(x,'L')));
+    shuffle(items).forEach(x=>$('#mR',w).appendChild(mk(x,'R')));
+    function upd(){ $('#mc',w).textContent=found; $('#me',w).textContent=errs; }
+    function click(b){
+      if(b.disabled) return;
+      if(!sel){ sel=b; b.classList.add('sel'); return; }
+      if(sel===b){ b.classList.remove('sel'); sel=null; return; }
+      if(sel.dataset.s===b.dataset.s){ sel.classList.remove('sel'); sel=b; b.classList.add('sel'); return; }
+      if(sel.dataset.id===b.dataset.id){
+        [sel,b].forEach(x=>{ x.classList.remove('sel'); x.classList.add('ok'); x.disabled=true; });
+        sel=null; found++; upd();
+        if(found===items.length) finish();
+      } else {
+        errs++; const a=sel; sel=null; a.classList.add('bad'); b.classList.add('bad');
+        later(()=>{ a.classList.remove('bad','sel'); b.classList.remove('bad'); },450); upd();
+      }
+    }
+    function finish(){
+      S.scores[cfg.key]=Math.max(0,items.length-errs);
+      const m=errs===0?'Безошибочно! 🌟':(errs<4?'Отлично!':'Хорошо, но стоит повторить.');
+      $('#mres',w).innerHTML=`<div class="result">${m}<br><button class="btn" id="again" style="margin-top:10px">Ещё раунд ↻</button></div>`;
+      $('#again',w).onclick=()=>{ r++; round(); };
+      confetti(errs===0?30:12);
+    }
+  }
+  round();
+}
+slide({title:'Сопоставь: иероглифы ↔ русский', section:'Игры со словами', render(w){
+  matchSlide(w,{key:'m1',title:'Игра 1. Найди пары: китайский ↔ русский',
+    lead:'Нажми на слово слева, потом на его перевод справа. Пара станет зелёной.',
+    L:wd=>zp(wd.zh,wd.py), R:wd=>wd.rs});
+}});
+
+/* --- мемори --- */
+slide({title:'Мемори', section:'Игры со словами', render(w){
+  function deal(){
+    const pick=shuffle(WORDS).slice(0,6);
+    const cards=shuffle(pick.flatMap(wd=>[{id:wd.id,t:'zh',wd},{id:wd.id,t:'ru',wd}]));
+    let first=null, lock=false, moves=0, pairs=0;
+    w.innerHTML=`<h2>Игра 2. Мемори</h2><p class="lead">Переворачивай по две карточки: найди китайское слово и его русский перевод.</p>
+      <div class="mstat">Ходов: <span id="mv">0</span> · Пар: <span id="pr">0</span> из 6</div>
+      <div class="mem" id="mem"></div><div id="mres"></div>`;
+    cards.forEach(c=>{
+      const el=document.createElement('div'); el.className='mcard';
+      const up = c.t==='zh' ? zp(c.wd.zh,c.wd.py) : `<span class="ru">${c.wd.rs}</span>`;
+      el.innerHTML=`<span class="face-down">?</span><span class="face-up">${up}</span>`;
+      el.onclick=()=>{
+        if(lock||el.classList.contains('up')||el.classList.contains('done')) return;
+        el.classList.add('up');
+        if(c.t==='zh') say(c.wd.zh);
+        if(!first){ first={c,el}; return; }
+        moves++; $('#mv',w).textContent=moves;
+        if(first.c.id===c.id && first.c.t!==c.t){
+          first.el.classList.replace('up','done'); el.classList.replace('up','done'); first=null; pairs++; $('#pr',w).textContent=pairs;
+          if(pairs===6){ S.scores.mem=moves; $('#mres',w).innerHTML=`<div class="result">Все пары найдены за ${moves} ходов! 🎉<br><button class="btn" id="again" style="margin-top:10px">Новая игра ↻</button></div>`; $('#again',w).onclick=deal; confetti(30); }
+        } else {
+          lock=true; const f=first.el; first=null;
+          later(()=>{ f.classList.remove('up'); el.classList.remove('up'); lock=false; },900);
+        }
+      };
+      $('#mem',w).appendChild(el);
+    });
+  }
+  deal();
+}});
+
+/* --- эмодзи-викторина --- */
+slide({title:'Эмодзи-викторина', section:'Игры со словами', render(w){
+  function start(){
+    const qs=shuffle(WORDS).slice(0,12); let i=0, score=0;
+    function next(){
+      if(i>=qs.length){
+        S.scores.emoji=score;
+        w.innerHTML=`<h2>Игра 3. Эмодзи-викторина</h2><div class="result">Результат: ${score} из ${qs.length} ${score>=10?'🌟':score>=7?'👍':'— попробуй ещё!'}<br><button class="btn" id="again" style="margin-top:10px">Ещё раз ↻</button></div>`;
+        $('#again',w).onclick=start; if(score>=10) confetti(30); return;
+      }
+      const wd=qs[i], rev=i%2===1;
+      const others=shuffle(WORDS.filter(x=>x.id!==wd.id)).slice(0,3);
+      const opts=shuffle([wd,...others]);
+      w.innerHTML=`<h2>Игра 3. Эмодзи-викторина</h2>
+        <div class="qprog">Вопрос ${i+1} из ${qs.length} · верно: ${score}</div>
+        <div class="qbox">${rev ? `Какая картинка подходит к слову?<div class="zh-big">${zp(wd.zh,wd.py)}</div>` : `<div class="bigemo">${wd.em}</div>Как это по-китайски?`}</div>
+        <div class="opts" id="opts"></div><div id="fb"></div>`;
+      opts.forEach(o=>{
+        const b=document.createElement('button'); b.className='opt'+(rev?' emo':'');
+        b.innerHTML = rev ? o.em : zp(o.zh,o.py);
+        b.onclick=()=>{
+          $$('.opt',w).forEach(x=>x.disabled=true);
+          const good=o.id===wd.id;
+          if(good){ score++; b.classList.add('ok'); } else { b.classList.add('bad'); $$('.opt',w)[opts.indexOf(wd)].classList.add('ok'); }
+          say(wd.zh);
+          $('#fb',w).innerHTML=`<div class="fb ${good?'good':'no'}">${good?'Верно! ':'Не совсем. '}${wd.em} ${wd.zh} (${wd.py}) — ${wd.rs}</div>`;
+          later(()=>{ i++; next(); }, good?1200:2200);
+        };
+        $('#opts',w).appendChild(b);
+      });
+    }
+    next();
+  }
+  start();
+}});
+
+/* --- иероглифы ↔ пиньинь --- */
+slide({title:'Сопоставь: иероглифы ↔ пиньинь', section:'Игры со словами', render(w){
+  matchSlide(w,{key:'m2',title:'Игра 4. Найди пары: иероглифы ↔ пиньинь',
+    lead:'Здесь пиньинь виден всегда. Нажми на иероглифы слева, потом на их звучание справа.',
+    L:wd=>`<span class="hzbig">${wd.zh}</span>`, R:wd=>`<span class="pyt">${wd.py}</span>`});
+}});
+
+/* --- мини-словарик простых слов из примеров --- */
+const EXTRA = [
+ {zh:'我', py:'wǒ', ru:'я'},
+ {zh:'他', py:'tā', ru:'он'},
+ {zh:'妈妈', py:'māma', ru:'мама'},
+ {zh:'看', py:'kàn', ru:'смотреть, читать'},
+ {zh:'书', py:'shū', ru:'книга'},
+ {zh:'吃饭', py:'chīfàn', ru:'есть, обедать'},
+ {zh:'写', py:'xiě', ru:'писать'},
+ {zh:'呢', py:'ne', ru:'частица: «действие идёт прямо сейчас»'}
+];
+slide({title:'Мини-словарик к примерам', section:'Игры со словами', render(w){
+  w.innerHTML=`<h2>Совсем простые слова из примеров</h2>
+    <p class="lead">В предложениях нам понадобятся ещё несколько самых простых слов. Заучивать не обязательно — они всегда будут с подсказкой. Нажми на слово, чтобы услышать его.</p>
+    <div class="dict">${EXTRA.map((x,k)=>`<div class="drow" data-k="${k}" style="cursor:pointer">${zp(x.zh,x.py)}<span class="ru">${x.ru}</span></div>`).join('')}</div>`;
+  $$('.drow',w).forEach(r=>r.onclick=()=>say(EXTRA[+r.dataset.k].zh));
+}});
+
+/* ---- d_grammar.js ---- */
+/* ============ ГРАММАТИКА: данные ============ */
+const T = {
+ wo:{zh:'我',py:'wǒ',ru:'я',r:'s'},
+ ta:{zh:'他',py:'tā',ru:'он',r:'s'},
+ jj:{zh:'姐姐',py:'jiějie',ru:'старшая сестра',r:'s'},
+ mm:{zh:'妈妈',py:'māma',ru:'мама',r:'s'},
+ zz:{zh:'正在',py:'zhèngzài',ru:'как раз сейчас',r:'m'},
+ zai:{zh:'在',py:'zài',ru:'сейчас, в процессе',r:'m'},
+ kan:{zh:'看',py:'kàn',ru:'смотреть, читать',r:'v'},
+ shu:{zh:'书',py:'shū',ru:'книга',r:'v'},
+ zl:{zh:'资料',py:'zīliào',ru:'материалы',r:'v'},
+ sw:{zh:'上网',py:'shàngwǎng',ru:'сидеть в Интернете',r:'v'},
+ lt:{zh:'聊天儿',py:'liáotiānr',ru:'болтать',r:'v'},
+ chi:{zh:'吃',py:'chī',ru:'есть',r:'v'},
+ fan:{zh:'饭',py:'fàn',ru:'еда',r:'v'},
+ xie:{zh:'写',py:'xiě',ru:'писать',r:'v'},
+ hk:{zh:'贺卡',py:'hèkǎ',ru:'открытка',r:'v'},
+ ne:{zh:'呢',py:'ne',ru:'частица «в процессе»',r:'n'},
+ xian:{zh:'先',py:'xiān',ru:'сперва',r:'o'},
+ hd:{zh:'很多',py:'hěnduō',ru:'очень много',r:'o'},
+ xy:{zh:'需要',py:'xūyào',ru:'нужно',r:'o'}
+};
+const SENT = [
+ {toks:['wo','zz','kan','shu','ne'], ru:'Я сейчас читаю.', scene:'📖🙂'},
+ {toks:['jj','zz','sw','ne'], ru:'Старшая сестра сейчас сидит в Интернете.', scene:'🌐👧'},
+ {toks:['mm','zai','lt','ne'], ru:'Мама сейчас болтает.', scene:'💬👩'},
+ {toks:['ta','zai','kan','zl','ne'], ru:'Он сейчас смотрит материалы.', scene:'📄👦'},
+ {toks:['wo','zai','chi','fan','ne'], ru:'Я сейчас ем.', scene:'🍚🙂'},
+ {toks:['jj','zai','xie','hk','ne'], ru:'Старшая сестра сейчас пишет открытку.', scene:'💌👧'}
+];
+function sentZh(s){ return s.toks.map(k=>T[k].zh).join('')+'。'; }
+function sentPy(s){ const p=s.toks.map(k=>T[k].py).join(' '); return p.charAt(0).toUpperCase()+p.slice(1)+'.'; }
+function sentHtml(toks){ return toks.map(k=>zp(T[k].zh,T[k].py)).join('')+'。'; }
+function sentTiles(toks,gl=true){
+  return `<div class="exline">${toks.map(k=>`<div class="etile ${T[k].r}">${zp(T[k].zh,T[k].py)}<span class="gl">${T[k].ru}</span></div>`).join('')}</div>`;
+}
+
+/* ============ СЛАЙД: объяснение ============ */
+slide({title:'Объяснение: 正在 / 在…呢', section:'Грамматика', render(w){
+  const ex=[SENT[0],SENT[2],SENT[1]];
+  w.innerHTML=`<h2>Как сказать «я сейчас делаю…»</h2>
+  <p class="lead">В русском мы говорим «я читаю» и по смыслу понимаем, что это сейчас. В китайском, чтобы подчеркнуть «<b>прямо в эту минуту</b>», добавляют специальные слова.</p>
+  <div class="formula">
+    <div class="fpart fp-s"><span class="fz">我</span><span class="fr">КТО</span></div><div class="plus">+</div>
+    <div class="fpart fp-m"><span class="fz">正在 / 在</span><span class="fr">СЕЙЧАС</span></div><div class="plus">+</div>
+    <div class="fpart fp-v"><span class="fz">看书</span><span class="fr">ЧТО ДЕЛАЕТ</span></div><div class="plus">+</div>
+    <div class="fpart fp-n"><span class="fz">呢</span><span class="fr">«в процессе» (можно не говорить)</span></div>
+  </div>
+  <div class="gbox"><ul>
+    <li><span class="rt-m">正在 (zhèngzài)</span> и <span class="rt-m">在 (zài)</span> ставятся <b>перед глаголом</b> и показывают: действие идёт <b>прямо сейчас</b>, в данный момент. Они работают как наречие «сейчас».</li>
+    <li><span class="rt-m">正在</span> можно сократить до <span class="rt-m">在</span> — смысл тот же.</li>
+    <li><span class="rt-n">呢 (ne)</span> — маленькая частица в самом конце. Она подчёркивает, что действие в процессе. Её можно добавить, а можно и не говорить.</li>
+    <li>Глагол <b>не меняется</b>: 看 — это и «читаю», и «читает». Меняем только того, кто делает: <span class="rt-s">我</span>, <span class="rt-s">他</span>, <span class="rt-s">姐姐</span>, <span class="rt-s">妈妈</span>.</li>
+    <li>Всё вместе <b>正在…呢</b> особенно часто используют, когда хотят подчеркнуть, что действие идёт именно в этот момент и продолжается.</li>
+  </ul></div>
+  <h3>Примеры</h3>
+  <div class="ctlrow"><button class="btn sm gold" id="glb">Перевод по словам: показать / скрыть</button></div>
+  <div id="exs">${ex.map(s=>`<div class="ex">${sentTiles(s.toks)}<div class="pyline py">${sentPy(s)}</div><div class="exru">${s.ru}</div></div>`).join('')}</div>
+  <div class="gbox"><b>Сравни:</b>
+    <div class="ex"><div class="exline">${zp('我','wǒ')}${zp('看','kàn')}${zp('书','shū')}。</div><div class="exru">«Я читаю» — вообще, как обычно</div></div>
+    <div class="ex"><div class="exline">${zp('我','wǒ')}${zp('正在','zhèngzài')}${zp('看','kàn')}${zp('书','shū')}${zp('呢','ne')}。</div><div class="exru">«Я читаю прямо сейчас!»</div></div>
+  </div>
+  <p class="center mute">Запомни порядок: <span class="rt-s">КТО</span> → <span class="rt-m">正在 / 在</span> → <span class="rt-v">ЧТО ДЕЛАЕТ</span> → <span class="rt-n">呢</span></p>`;
+  $('#glb',w).onclick=()=>$('#exs',w).classList.toggle('glhide');
+}});
+
+/* ============ СЛАЙД: конструктор ============ */
+slide({title:'Конструктор предложений', section:'Грамматика', render(w){
+  const SUBJ=[{k:'wo',ru:'Я',p:0},{k:'jj',ru:'Старшая сестра',p:1},{k:'mm',ru:'Мама',p:1},{k:'ta',ru:'Он',p:1}];
+  const ACT=[
+    {n:'看书',toks:['kan','shu'],ru:['читаю','читает']},
+    {n:'上网',toks:['sw'],ru:['сижу в Интернете','сидит в Интернете']},
+    {n:'聊天儿',toks:['lt'],ru:['болтаю','болтает']},
+    {n:'吃饭',toks:['chi','fan'],ru:['ем','ест']},
+    {n:'写贺卡',toks:['xie','hk'],ru:['пишу открытку','пишет открытку']},
+    {n:'看资料',toks:['kan','zl'],ru:['смотрю материалы','смотрит материалы']}
+  ];
+  const MARK=[{k:'zz',n:'正在'},{k:'zai',n:'在'},{k:null,n:'— (без слова)'}];
+  const END=[{k:'ne',n:'呢'},{k:null,n:'— (без 呢)'}];
+  const st={s:0,a:0,m:0,e:0};
+  w.innerHTML=`<h2>Собери предложение сам</h2>
+    <p class="lead">Выбери, кто, что делает и какие слова добавить. Внизу появится готовое китайское предложение и его перевод. Попробуй разные варианты!</p>
+    <div id="pickers"></div>
+    <div class="gbox center"><div id="out"></div><div class="ctlrow"><button class="btn sm gold" id="spk">🔊 Послушать</button></div></div>`;
+  const pk=$('#pickers',w);
+  function group(label,arr,key,fmt){
+    const d=document.createElement('div'); d.className='pick'; d.innerHTML=`<div class="lbl">${label}</div>`;
+    arr.forEach((o,i)=>{ const b=document.createElement('button'); b.className='pk'+(st[key]===i?' on':''); b.textContent=fmt(o); b.onclick=()=>{ st[key]=i; $$('.pk',d).forEach((x,j)=>x.classList.toggle('on',j===i)); out(); }; d.appendChild(b); });
+    pk.appendChild(d);
+  }
+  group('КТО?',SUBJ,'s',o=>T[o.k].zh);
+  group('СЕЙЧАС?',MARK,'m',o=>o.n);
+  group('ЧТО ДЕЛАЕТ?',ACT,'a',o=>o.n);
+  group('В КОНЦЕ?',END,'e',o=>o.n);
+  let curZh='';
+  function out(){
+    const s=SUBJ[st.s], a=ACT[st.a], m=MARK[st.m], e=END[st.e];
+    const toks=[s.k, ...(m.k?[m.k]:[]), ...a.toks, ...(e.k?[e.k]:[])];
+    let adv='';
+    if(m.k==='zz') adv=' прямо сейчас'; else if(m.k==='zai') adv=' сейчас'; else if(e.k) adv=' сейчас';
+    const note = (!m.k && !e.k) ? '<div class="mute">Без 正在/在 и 呢 — это просто «делаю» (вообще, не обязательно сейчас).</div>' : (!m.k && e.k ? '<div class="mute">Одна 呢 тоже намекает на «сейчас», но лучше добавить 正在 или 在.</div>' : '');
+    curZh=toks.map(k=>T[k].zh).join('');
+    $('#out',w).innerHTML=`<div class="ex">${sentTiles(toks,true)}<div class="pyline py">${(()=>{const p=toks.map(k=>T[k].py).join(' ');return p.charAt(0).toUpperCase()+p.slice(1)+'.';})()}</div><div class="exru">${s.ru}${adv} ${a.ru[s.p]}.</div>${note}</div>`;
+  }
+  $('#spk',w).onclick=()=>say(curZh);
+  out();
+}});
+
+/* ---- e_practice.js ---- */
+/* ============ ДВИЖКИ УПРАЖНЕНИЙ ============ */
+function resultBox(score,total,againId){
+  return `<div class="result">Результат: ${score} из ${total} ${score===total?'🌟':score>=total*0.7?'👍':'— повтори и попробуй ещё!'}<br><button class="btn" id="${againId}" style="margin-top:10px">Ещё раз ↻</button></div>`;
+}
+
+/* --- выбор ответа --- */
+function quizSlide(w,cfg){
+  let i=0,score=0;
+  function render(){
+    if(i>=cfg.qs.length){
+      S.scores[cfg.key]=score;
+      w.innerHTML=`<h2>${cfg.title}</h2>${resultBox(score,cfg.qs.length,'again')}`;
+      $('#again',w).onclick=()=>{ i=0; score=0; render(); };
+      if(score===cfg.qs.length) confetti(30);
+      return;
+    }
+    const q=cfg.qs[i], opts=shuffle(q.opts);
+    w.innerHTML=`<h2>${cfg.title}</h2><div class="qprog">Вопрос ${i+1} из ${cfg.qs.length}</div>
+      <div class="qbox">${q.q}</div><div class="opts" id="opts"></div><div id="fb"></div>`;
+    opts.forEach(o=>{
+      const b=document.createElement('button'); b.className='opt'+(q.emo?' emo':''); b.innerHTML=o.h;
+      b.onclick=()=>{
+        $$('.opt',w).forEach(x=>x.disabled=true);
+        if(o.ok){ score++; b.classList.add('ok'); } else { b.classList.add('bad'); $$('.opt',w)[opts.findIndex(x=>x.ok)].classList.add('ok'); }
+        $('#fb',w).innerHTML=`<div class="fb ${o.ok?'good':'no'}">${o.ok?'Верно! ':'Не совсем. '}${q.why||''}</div>
+          <div class="ctlrow"><button class="btn" id="nq">${i+1<cfg.qs.length?'Дальше →':'Результат →'}</button></div>`;
+        $('#nq',w).onclick=()=>{ i++; render(); };
+      };
+      $('#opts',w).appendChild(b);
+    });
+  }
+  render();
+}
+
+/* --- найди слова-маркеры --- */
+function tapSlide(w,cfg){
+  let i=0,score=0;
+  function render(){
+    if(i>=cfg.items.length){
+      S.scores[cfg.key]=score;
+      w.innerHTML=`<h2>${cfg.title}</h2>${resultBox(score,cfg.items.length,'again')}`;
+      $('#again',w).onclick=()=>{ i=0; score=0; render(); };
+      if(score===cfg.items.length) confetti(30);
+      return;
+    }
+    const it=cfg.items[i];
+    w.innerHTML=`<h2>${cfg.title}</h2><p class="lead">${cfg.lead}</p><div class="qprog">Предложение ${i+1} из ${cfg.items.length}</div>
+      <div class="qbox"><div class="tiles" id="tt"></div></div>
+      <div class="ctlrow"><button class="btn" id="chk">Проверить</button><button class="btn ghost" id="none">Здесь нет таких слов</button></div><div id="fb"></div>`;
+    const tiles=[];
+    it.toks.forEach((k,idx)=>{
+      const b=document.createElement('button'); b.className='tile'; b.innerHTML=zp(T[k].zh,T[k].py);
+      b.onclick=()=>b.classList.toggle('sel'); tiles.push(b); $('#tt',w).appendChild(b);
+    });
+    function submit(sel){
+      const want=new Set(it.mark); const good=sel.size===want.size && [...sel].every(x=>want.has(x));
+      if(good) score++;
+      tiles.forEach((b,idx)=>{ b.disabled=true; b.classList.remove('sel'); if(want.has(idx)) b.classList.add('ok'); else if(sel.has(idx)) b.classList.add('bad'); });
+      $('#chk',w).disabled=true; $('#none',w).disabled=true;
+      $('#fb',w).innerHTML=`<div class="fb ${good?'good':'no'}">${good?'Верно! ':'Не совсем. '}${it.mark.length?'Зелёным отмечены слова, которые показывают «прямо сейчас».':'Здесь нет 正在, 在 и 呢 — это просто «делаю» вообще.'}<br><b>${it.ru}</b></div>
+        <div class="ctlrow"><button class="btn" id="nq">${i+1<cfg.items.length?'Дальше →':'Результат →'}</button></div>`;
+      $('#nq',w).onclick=()=>{ i++; render(); };
+    }
+    $('#chk',w).onclick=()=>submit(new Set(tiles.map((b,idx)=>b.classList.contains('sel')?idx:-1).filter(x=>x>=0)));
+    $('#none',w).onclick=()=>submit(new Set());
+  }
+  render();
+}
+
+/* --- собери предложение из плиток --- */
+function buildSlide(w,cfg){
+  let i=0,score=0;
+  function render(){
+    if(i>=cfg.items.length){
+      S.scores[cfg.key]=score;
+      w.innerHTML=`<h2>${cfg.title}</h2>${resultBox(score,cfg.items.length,'again')}`;
+      $('#again',w).onclick=()=>{ i=0; score=0; render(); };
+      if(score===cfg.items.length) confetti(30);
+      return;
+    }
+    const it=cfg.items[i];
+    const bank=shuffle([...it.toks,...(it.extra||[])]).map((k,id)=>({k,id}));
+    let ans=[], tries=0, finished=false;
+    w.innerHTML=`<h2>${cfg.title}</h2><p class="lead">${cfg.lead}</p><div class="qprog">Задание ${i+1} из ${cfg.items.length}</div>
+      <div class="qbox">${it.scene?`<div class="scene">${it.scene}</div>`:''}<div class="exru">${it.ru}</div></div>
+      <div class="answerline" id="al"></div><div class="tiles" id="bk"></div>
+      <div class="ctlrow"><button class="btn" id="chk">Проверить</button><button class="btn ghost" id="rst">↻ Сначала</button></div><div id="fb"></div>`;
+    function tile(o,fromAns){
+      const b=document.createElement('button'); b.className='tile'; b.innerHTML=zp(T[o.k].zh,T[o.k].py);
+      b.onclick=()=>{ if(finished) return; if(fromAns) ans=ans.filter(x=>x!==o.id); else ans.push(o.id); $('#al',w).className='answerline'; paint(); };
+      return b;
+    }
+    function paint(){
+      const al=$('#al',w), bk=$('#bk',w); al.innerHTML=''; bk.innerHTML='';
+      ans.forEach(id=>al.appendChild(tile(bank[id],true)));
+      bank.filter(o=>!ans.includes(o.id)).forEach(o=>bk.appendChild(tile(o,false)));
+    }
+    const norm=a=>a.map(k=>k==='zz'?'zai':k).join(',');
+    $('#rst',w).onclick=()=>{ if(finished) return; ans=[]; $('#al',w).className='answerline'; $('#fb',w).innerHTML=''; paint(); };
+    $('#chk',w).onclick=()=>{
+      if(finished||!ans.length) return;
+      tries++; const seq=ans.map(id=>bank[id].k);
+      const good=norm(seq)===norm(it.toks);
+      const al=$('#al',w);
+      if(good){
+        finished=true; if(tries===1) score++;
+        al.className='answerline ok';
+        const sw=seq.join()!==it.toks.join();
+        $('#fb',w).innerHTML=`<div class="fb good">Верно! ${sw?'(正在 и 在 здесь взаимозаменяемы — оба варианта правильные.) ':''}${sentHtml(seq)}<br><b>${it.ru}</b>
+          ${cfg.speak?`<div class="ctlrow"><button class="btn sm gold" id="spk">🔊 Послушать</button><label class="chk"><input type="checkbox"> я сказал(а) это вслух</label></div><div class="mute">Теперь закрой пиньинь тумблером и скажи фразу ещё раз по иероглифам.</div>`:''}</div>
+          <div class="ctlrow"><button class="btn" id="nq">${i+1<cfg.items.length?'Дальше →':'Результат →'}</button></div>`;
+        const sp=$('#spk',w); if(sp) sp.onclick=()=>say(seq.map(k=>T[k].zh).join(''));
+        say(seq.map(k=>T[k].zh).join(''));
+        $('#nq',w).onclick=()=>{ i++; render(); };
+      } else {
+        al.className='answerline bad';
+        $('#fb',w).innerHTML=`<div class="fb no">Почти! Проверь порядок: <span class="rt-s">кто</span> → <span class="rt-m">正在 / 在</span> → <span class="rt-v">что делает</span> → <span class="rt-n">呢</span>. Нажми на плитку в ответе, чтобы убрать её.</div>`;
+      }
+    };
+    paint();
+  }
+  render();
+}
+
+/* ============ 24. ПОНИМАНИЕ ============ */
+const same=(a,b)=>a.join()===b.join();
+slide({title:'Понимание', section:'Практика', render(w){
+  const O=(h,ok)=>({h,ok:!!ok});
+  const S0=SENT[0],S1=SENT[1],S2=SENT[2],S3=SENT[3],S4=SENT[4];
+  quizSlide(w,{key:'q1',title:'Упражнение 1. Понимаем предложения',qs:[
+    {q:`<div class="zh-big">${sentHtml(S0.toks)}</div>Что это значит?`,opts:[O('Я сейчас читаю.',1),O('Я вчера читал(а) книгу.'),O('Мне нужна книга.')],why:'正在 + 看书 + 呢 = «сейчас читаю».'},
+    {q:`<div class="zh-big">${sentHtml(S1.toks)}</div>Что это значит?`,opts:[O('Старшая сестра сейчас сидит в Интернете.',1),O('Старшая сестра потеряла перчатки.'),O('У старшей сестры много открыток.')],why:'姐姐 — старшая сестра, 上网 — сидеть в Интернете.'},
+    {q:`<div class="zh-big">${sentHtml(S2.toks)}</div>Что это значит?`,opts:[O('Мама сейчас болтает.',1),O('Мама знает, что надо.'),O('Мама сначала поест.')],why:'在 перед глаголом = «сейчас», 聊天儿 = болтать.'},
+    {q:`<div class="zh-big">${sentHtml(S3.toks)}</div>Какая картинка подходит?`,emo:true,opts:[O('📄👦',1),O('🍚👦'),O('💬👦')],why:'他在看资料呢 — «Он сейчас смотрит материалы».'},
+    {q:`Какое предложение значит «Я читаю <b>прямо сейчас</b>»?`,opts:[O(sentHtml(['wo','kan','shu']),0),O(sentHtml(S0.toks),1)],why:'Слова 正在 и 呢 показывают, что действие идёт именно сейчас.'},
+    {q:`Что значит <span class="zh-big">${zp('正在','zhèngzài')}</span> ?`,opts:[O('как раз, сейчас',1),O('сперва, во-первых'),O('очень много')],why:'正在 — «как раз сейчас», а 先 — «сперва».'},
+    {q:`Зачем в конце предложения <span class="zh-big">${zp('呢','ne')}</span> ?`,opts:[O('Подчёркивает, что действие идёт прямо сейчас',1),O('Показывает, что действие было вчера'),O('Означает «очень много»')],why:'呢 — частица «в процессе»; без неё предложение тоже правильное.'}
+  ]});
+}});
+
+/* ============ 25. ОТРАБОТКА: найди маркеры ============ */
+slide({title:'Отработка: найди слова-маркеры', section:'Практика', render(w){
+  tapSlide(w,{key:'tap',title:'Упражнение 2. Найди слова «прямо сейчас»',
+    lead:'Нажми на слова, которые показывают, что действие идёт сейчас (正在, 在, 呢), и нажми «Проверить». Если таких слов нет — жми «Здесь нет таких слов».',
+    items:[
+      {toks:SENT[0].toks,mark:[1,4],ru:SENT[0].ru},
+      {toks:SENT[2].toks,mark:[1,3],ru:SENT[2].ru},
+      {toks:['wo','kan','shu'],mark:[],ru:'Я читаю (вообще, как обычно).'},
+      {toks:['jj','zz','sw'],mark:[1],ru:'Старшая сестра сейчас сидит в Интернете.'},
+      {toks:SENT[3].toks,mark:[1,4],ru:SENT[3].ru}
+    ]});
+}});
+
+/* ============ 26. ОТРАБОТКА: собери предложение ============ */
+slide({title:'Отработка: собери предложение', section:'Практика', render(w){
+  buildSlide(w,{key:'build',title:'Упражнение 3. Собери предложение',
+    lead:'Нажимай на плитки по порядку: <b>кто → сейчас → что делает → 呢</b>. Лишняя плитка — для проверки внимания.',
+    items:[
+      {toks:SENT[0].toks,ru:SENT[0].ru,scene:SENT[0].scene,extra:['xian']},
+      {toks:SENT[1].toks,ru:SENT[1].ru,scene:SENT[1].scene,extra:['hd']},
+      {toks:SENT[2].toks,ru:SENT[2].ru,scene:SENT[2].scene,extra:['xy']},
+      {toks:SENT[4].toks,ru:SENT[4].ru,scene:SENT[4].scene,extra:['xian']},
+      {toks:SENT[5].toks,ru:SENT[5].ru,scene:SENT[5].scene,extra:['hd']}
+    ]});
+}});
+
+/* ============ 27. ЗАКРЕПЛЕНИЕ ============ */
+slide({title:'Закрепление', section:'Практика', render(w){
+  const O=(h,ok)=>({h,ok:!!ok}), P=(k)=>zp(T[k].zh,T[k].py);
+  const blank=(a,b)=>`<div class="zh-big">${a}<span style="color:var(--red)"> ＿＿ </span>${b}</div>`;
+  quizSlide(w,{key:'q3',title:'Упражнение 4. Вставь и выбери',qs:[
+    {q:`${blank(zp('我','wǒ'),zp('看','kàn')+zp('书','shū')+zp('呢','ne')+'。')}Я сейчас читаю. Какое слово пропущено?`,opts:[O(P('zz'),1),O(P('xian')),O(P('hd'))],why:'Перед глаголом нужно слово «сейчас» — 正在.'},
+    {q:`${blank(zp('妈妈','māma'),zp('聊天儿','liáotiānr')+zp('呢','ne')+'。')}Мама сейчас болтает. Какое слово пропущено?`,opts:[O(P('zai'),1),O(P('xy')),O(P('xian'))],why:'在 стоит перед глаголом и значит «сейчас».'},
+    {q:`${blank(zp('姐姐','jiějie')+zp('在','zài')+zp('上网','shàngwǎng'),'。')}Какая частица в конце показывает «в процессе»?`,opts:[O(P('ne'),1),O(P('hd')),O(P('xian'))],why:'呢 — частица в конце.'},
+    {q:`Какое предложение составлено правильно?`,opts:[O(sentHtml(['wo','zz','kan','shu','ne']),1),O(sentHtml(['wo','kan','zz','shu','ne'])),O(sentHtml(['zz','wo','kan','shu','ne']))],why:'Порядок: кто → 正在/在 → что делает → 呢.'},
+    {q:`Как сказать: «<b>Мама сейчас болтает</b>»?`,opts:[O(sentHtml(SENT[2].toks),1),O(sentHtml(['mm','xian','lt','ne'])),O(sentHtml(['mm','hd','lt','ne']))],why:'Нужно 在: 先 — «сперва», 很多 — «очень много».'},
+    {q:`Как сказать: «<b>Он сейчас смотрит материалы</b>»?`,opts:[O(sentHtml(SENT[3].toks),1),O(sentHtml(['ta','xian','kan','zl','ne'])),O(sentHtml(['ta','hd','kan','zl','ne']))],why:'他 + 在 + 看资料 + 呢.'},
+    {q:`Какое слово <b>не</b> показывает «прямо сейчас»?`,opts:[O(P('zz')),O(P('zai')),O(P('ne')),O(P('xian'),1)],why:'先 — «сперва», это другое слово.'}
+  ]});
+}});
+
+/* ============ 28. ПИСЬМО: впиши иероглиф ============ */
+slide({title:'Письмо: впиши иероглиф', section:'Практика', render(w){
+  const GL={'正':'как раз, сейчас','在':'сейчас, в процессе','呢':'частица в конце','看':'смотреть, читать','我':'я','写':'писать'};
+  const ITEMS=[[0,1],[1,3],[2,6],[3,2],[4,0],[5,3]].map(([s,ci])=>({s:SENT[s],ci}));
+  let k=0; const done=ITEMS.map(()=>false), shown=ITEMS.map(()=>false);
+  function head(){ return `<h2>Упражнение 5. Впиши пропущенный иероглиф</h2><p class="lead">Проведи линии мышкой прямо в клетке — в правильном порядке черт. Или впиши иероглиф с клавиатуры. Перевод спрятан: нажми на него, если нужна подсказка.</p>`; }
+  function show(){
+    const it=ITEMS[k], chars=[...sentZh(it.s)], target=chars[it.ci];
+    w.innerHTML=head()+`<div class="stepdots" id="sd"></div><div class="wtask">
+      <div class="sentline" id="sl"></div>
+      <div class="pyline py">${sentPy(it.s)}</div>
+      <div class="blurwrap" id="tr"><span class="blur">${it.s.ru}</span><small>нажми, чтобы открыть перевод</small></div>
+      <div class="ctlrow"><button class="btn sm gold" id="hint">💡 Контур</button><button class="btn sm ghost" id="redo">↻ Заново</button><button class="btn sm ghost" id="ans">👁 Показать ответ</button></div>
+      <div id="fb"></div>
+      <div class="ctlrow"><button class="btn ghost" id="pv">← Предыдущее</button><button class="btn" id="nx">Следующее →</button></div></div>`;
+    ITEMS.forEach((_,j)=>{ const d=document.createElement('span'); d.textContent=j+1; d.className=(j===k?'on ':'')+(done[j]?'dn':''); d.onclick=()=>{ k=j; show(); }; $('#sd',w).appendChild(d); });
+    const sl=$('#sl',w);
+    chars.forEach((c,idx)=>{
+      if(idx===it.ci){
+        const cell=document.createElement('div'); cell.className='cell';
+        cell.innerHTML=`<div class="cellbox" id="cb"></div><input class="hzin" id="hin" placeholder="или впиши тут" autocomplete="off"><span class="small">пропущен иероглиф</span>`;
+        sl.appendChild(cell);
+      } else { const s=document.createElement('span'); s.className='sc'; s.textContent=c; sl.appendChild(s); }
+    });
+    $('#tr',w).onclick=()=>{ $('#tr .blur',w).classList.remove('blur'); $('#tr small',w).remove(); };
+    let writer=null;
+    function ok(by){
+      if(!done[k]&&by!=='reveal'){ done[k]=true; }
+      $('#cb',w).classList.add('done'); $('#tr .blur',w)&&$('#tr .blur',w).classList.remove('blur');
+      $('#fb',w).innerHTML=`<div class="fb good">${by==='reveal'?'Вот он: ':'Верно! '}<b>${target}</b> — ${GL[target]||''}. ${sentHtml(it.s.toks)}<br><b>${it.s.ru}</b></div>`;
+      $$('#sd span',w)[k].classList.toggle('dn',done[k]);
+      if(done.every(Boolean)){ S.scores.wr=ITEMS.length; confetti(30); $('#next').classList.add('pulse'); }
+    }
+    function mountWriter(){
+      const box=$('#cb',w); box.innerHTML='';
+      writer=HanziWriter.create(box,target,{width:144,height:144,padding:8,showCharacter:false,showOutline:false,
+        strokeColor:'#241a14',outlineColor:'#d9cdbb',highlightColor:'#c4262e',drawingColor:'#c4262e',drawingWidth:14,showHintAfterMisses:2,leniency:1.15,
+        charDataLoader:(c,okf,bad)=>{ DATA[c]?okf(DATA[c]):bad(); }});
+      writer.quiz({onMistake:()=>{ $('#fb',w).innerHTML='<div class="fb no">Не тот штрих — попробуй ещё раз (подсмотри порядок: 💡 Контур).</div>'; },
+                   onComplete:()=>ok('draw')});
+    }
+    mountWriter();
+    if(done[k]){ writer.cancelQuiz(); writer.showCharacter(); ok('draw'); }
+    $('#hint',w).onclick=()=>writer.showOutline();
+    $('#redo',w).onclick=()=>{ $('#fb',w).innerHTML=''; $('#cb',w).classList.remove('done'); mountWriter(); };
+    $('#ans',w).onclick=()=>{ writer.cancelQuiz(); writer.showCharacter(); writer.animateCharacter(); ok('reveal'); };
+    $('#hin',w).oninput=e=>{ if(e.target.value.includes(target)){ e.target.classList.add('ok'); writer.cancelQuiz(); writer.showCharacter(); ok('type'); } };
+    $('#pv',w).onclick=()=>{ k=(k+ITEMS.length-1)%ITEMS.length; show(); };
+    $('#nx',w).onclick=()=>{ k=(k+1)%ITEMS.length; show(); };
+  }
+  show();
+}});
+
+/* ============ 29. ВЫВОД В РЕЧЬ ============ */
+slide({title:'Говорим сами', section:'Практика', render(w){
+  buildSlide(w,{key:'speech',speak:true,title:'Упражнение 6. Скажи по-китайски',
+    lead:'Посмотри на картинку и русскую фразу. Собери китайское предложение, послушай его и <b>скажи вслух</b>.',
+    items:[
+      {toks:SENT[1].toks,ru:SENT[1].ru,scene:SENT[1].scene,extra:['mm','zai']},
+      {toks:SENT[2].toks,ru:SENT[2].ru,scene:SENT[2].scene,extra:['jj','zz']},
+      {toks:SENT[3].toks,ru:SENT[3].ru,scene:SENT[3].scene,extra:['wo','zz']},
+      {toks:SENT[4].toks,ru:SENT[4].ru,scene:SENT[4].scene,extra:['ta','zz']},
+      {toks:SENT[5].toks,ru:SENT[5].ru,scene:SENT[5].scene,extra:['mm','zz']},
+      {toks:SENT[0].toks,ru:SENT[0].ru,scene:SENT[0].scene,extra:['ta','zai']}
+    ]});
+}});
+
+/* ---- f_final.js ---- */
+/* ============ ИТОГИ ============ */
+slide({title:'Итоги урока', section:'Итоги', render(w){
+  const sc=(k,tot)=> S.scores[k]===undefined ? '<span class="mute">ещё не пройдено</span>' : `<b>${S.scores[k]}${tot?' из '+tot:''}</b>`;
+  const wr=Object.keys(S.written).length;
+  w.innerHTML=`<div class="center"><div class="big-zh" style="font-size:clamp(2.6rem,7vw,4.2rem)">做得好！</div>
+    <h1>Молодец! Что мы теперь умеем</h1><p class="mute">zuò de hǎo — «отлично сделано»</p></div>
+    <div class="sumgrid">
+      <div class="gbox"><h3>Мы умеем</h3><ul class="can">
+        <li>узнавать и читать 16 новых слов</li>
+        <li>писать иероглифы по порядку черт</li>
+        <li>говорить «я сейчас делаю…» через <b>正在 / 在 … 呢</b></li>
+        <li>строить и понимать такие предложения</li>
+        <li>сказать их вслух и вписать пропущенный иероглиф</li>
+      </ul></div>
+      <div class="gbox"><h3>Формула</h3>
+        <div class="formula" style="margin:8px 0">
+          <div class="fpart fp-s" style="min-width:70px"><span class="fz">我</span><span class="fr">КТО</span></div><div class="plus">+</div>
+          <div class="fpart fp-m" style="min-width:70px"><span class="fz">正在/在</span><span class="fr">СЕЙЧАС</span></div><div class="plus">+</div>
+          <div class="fpart fp-v" style="min-width:70px"><span class="fz">看书</span><span class="fr">ДЕЛАЕТ</span></div><div class="plus">+</div>
+          <div class="fpart fp-n" style="min-width:70px"><span class="fz">呢</span><span class="fr">процесс</span></div>
+        </div>
+        <div class="ex">${sentTiles(SENT[1].toks,false)}<div class="exru">${SENT[1].ru}</div></div>
+      </div>
+      <div class="gbox"><h3>Твои результаты</h3>
+        <div class="scorerow"><span>Прописано слов</span><span><b>${wr} из ${WORDS.length}</b></span></div>
+        <div class="scorerow"><span>Пары: китайский ↔ русский</span><span>${sc('m1',8)}</span></div>
+        <div class="scorerow"><span>Мемори (ходов)</span><span>${sc('mem')}</span></div>
+        <div class="scorerow"><span>Эмодзи-викторина</span><span>${sc('emoji',12)}</span></div>
+        <div class="scorerow"><span>Иероглифы ↔ пиньинь</span><span>${sc('m2',8)}</span></div>
+        <div class="scorerow"><span>Понимание</span><span>${sc('q1',7)}</span></div>
+        <div class="scorerow"><span>Маркеры «сейчас»</span><span>${sc('tap',5)}</span></div>
+        <div class="scorerow"><span>Сборка предложений</span><span>${sc('build',5)}</span></div>
+        <div class="scorerow"><span>Закрепление</span><span>${sc('q3',7)}</span></div>
+        <div class="scorerow"><span>Письмо: пропущенный иероглиф</span><span>${sc('wr',6)}</span></div>
+        <div class="scorerow"><span>Говорим сами</span><span>${sc('speech',6)}</span></div>
+      </div>
+    </div>
+    <div class="gbox"><h3>16 слов урока</h3><div class="wordchips" style="margin:6px 0">${WORDS.map(x=>zp(x.zh,x.py)).join('')}</div></div>
+    <div class="gbox"><h3>Мини-задание на дом</h3>
+      <p>Придумай и скажи вслух три предложения по образцу: «Я сейчас …», «Мама сейчас …», «Старшая сестра сейчас …» — используя слова урока.</p></div>
+    <div class="center"><button class="btn big" id="restart">↻ Пройти урок заново</button></div>`;
+  $('#restart',w).onclick=()=>go(0);
+  confetti(40);
+}});
+
+/* ---- boot ---- */
+go(0);
+
+</script>
+</body>
+</html>
